@@ -7,7 +7,7 @@ function studioPanel(title, accent, tagline) {
     "flex-direction:column",
     "gap:8px",
     "width:100%",
-    "min-width:220px",
+    "min-width:0",
     "padding:10px 11px 11px",
     "border-radius:11px",
     "border:1px solid rgba(255,255,255,0.09)",
@@ -18,14 +18,14 @@ function studioPanel(title, accent, tagline) {
     "box-sizing:border-box"
   ].join(";");
   const header = document.createElement("div");
-  header.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;";
+  header.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0;";
   const titleWrap = document.createElement("span");
-  titleWrap.style.cssText = `display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${accent};white-space:nowrap;`;
+  titleWrap.style.cssText = `display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${accent};white-space:nowrap;`;
   const dot = document.createElement("span");
   dot.style.cssText = `width:6px;height:6px;border-radius:50%;background:${accent};box-shadow:0 0 8px ${accent};flex:none;`;
   titleWrap.append(dot, document.createTextNode(title));
   const brand = document.createElement("span");
-  brand.style.cssText = "font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa0;white-space:nowrap;";
+  brand.style.cssText = "flex:none;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa0;white-space:nowrap;";
   brand.textContent = "PocketProd \xB7 WAM 2.0";
   header.append(titleWrap, brand);
   root.appendChild(header);
@@ -172,25 +172,28 @@ async function createGui(plugin) {
   }));
   let selected = 0;
   const root = studioPanel("MAD EQ4", ACCENT, "Double-click the graph to add a band. Drag a node for freq and gain. Scroll or pinch for Q.");
-  root.style.minWidth = "330px";
+  root.style.minWidth = "0";
   root.style.background = "linear-gradient(180deg, rgba(28,24,46,0.97), rgba(11,10,20,0.99))";
   root.style.borderColor = "rgba(167,139,250,0.24)";
   const statusEl = document.createElement("div");
-  statusEl.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 7px;border-radius:7px;border:1px solid rgba(167,139,250,0.16);background:rgba(167,139,250,0.06);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8px;letter-spacing:0.04em;color:#c4b5fd;';
+  statusEl.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:4px 7px;border-radius:7px;border:1px solid rgba(167,139,250,0.16);background:rgba(167,139,250,0.06);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8px;letter-spacing:0.04em;color:#c4b5fd;';
   const bandCountEl = document.createElement("span");
+  bandCountEl.style.cssText = "flex:none;white-space:nowrap;";
   bandCountEl.textContent = "4 / 8 bands";
   const hintEl = document.createElement("span");
-  hintEl.style.cssText = "color:#8d98ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
+  hintEl.style.cssText = "flex:1 1 auto;min-width:0;color:#8d98ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
   hintEl.textContent = "DBL-CLICK: ADD NODE \xB7 SCROLL/PINCH: Q";
   statusEl.append(bandCountEl, hintEl);
   root.appendChild(statusEl);
   const canvas = document.createElement("canvas");
+  canvas.className = "pp-mad-eq-graph";
   canvas.setAttribute("aria-label", "MAD EQ4 spectrum and EQ graph");
   canvas.style.cssText = "display:block;width:100%;height:300px;border-radius:10px;border:1px solid rgba(167,139,250,0.22);background:radial-gradient(120% 100% at 50% 0%, rgba(76,29,149,0.28), rgba(5,6,12,0.97) 72%);touch-action:none;cursor:crosshair;";
   root.appendChild(canvas);
   const ctx = canvas.getContext("2d");
   const chipRow = document.createElement("div");
-  chipRow.style.cssText = "display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;";
+  chipRow.className = "pp-band-chips";
+  chipRow.style.cssText = "display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;min-width:0;";
   const chips = BAND_COLORS.map((color, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -219,7 +222,7 @@ async function createGui(plugin) {
   editorTitleWrap.append(editorDot, editorTitle);
   const onBtn = document.createElement("button");
   onBtn.type = "button";
-  onBtn.style.cssText = "flex:none;min-height:26px;padding:0 10px;border-radius:7px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#d7dce5;font-family:inherit;font-size:9px;font-weight:700;letter-spacing:0.08em;cursor:pointer;touch-action:manipulation;";
+  onBtn.style.cssText = "flex:none;min-width:44px;min-height:34px;padding:0 10px;border-radius:7px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#d7dce5;font-family:inherit;font-size:9px;font-weight:700;letter-spacing:0.08em;cursor:pointer;touch-action:manipulation;";
   onBtn.addEventListener("click", () => {
     const band = bandState[selected];
     band.on = !band.on;
@@ -230,12 +233,12 @@ async function createGui(plugin) {
   editor.appendChild(editorHead);
   const makeChoiceButtons = (labels, accentGetter) => {
     const row = document.createElement("div");
-    row.style.cssText = "display:flex;gap:4px;flex-wrap:wrap;";
+    row.style.cssText = "display:flex;gap:4px;flex-wrap:wrap;min-width:0;";
     const buttons = labels.map((label, index) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = label;
-      btn.style.cssText = "flex:1 1 0;min-width:42px;min-height:27px;padding:0 4px;border-radius:7px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#aab4c5;font-family:inherit;font-size:9px;font-weight:700;cursor:pointer;touch-action:manipulation;";
+      btn.style.cssText = "flex:1 1 44px;min-width:44px;min-height:34px;padding:0 4px;border-radius:7px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#aab4c5;font-family:inherit;font-size:9px;font-weight:700;cursor:pointer;touch-action:manipulation;";
       btn.addEventListener("click", () => index >= 0 ? null : null);
       row.appendChild(btn);
       return { btn, index, label };
@@ -243,6 +246,7 @@ async function createGui(plugin) {
     return { row, buttons, accentGetter };
   };
   const typeGroup = makeChoiceButtons(TYPE_NAMES, () => ACCENT);
+  typeGroup.row.className = "pp-type-grid";
   typeGroup.buttons.forEach(({ btn, index }) => {
     btn.addEventListener("click", () => {
       const band = bandState[selected];
@@ -276,12 +280,12 @@ async function createGui(plugin) {
     const wrap = document.createElement("div");
     wrap.style.cssText = "display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 0;";
     const top = document.createElement("div");
-    top.style.cssText = "display:flex;align-items:baseline;justify-content:space-between;gap:6px;";
+    top.style.cssText = "display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;";
     const name = document.createElement("span");
-    name.style.cssText = "font-size:9px;font-weight:700;color:#b6c0cf;";
+    name.style.cssText = "flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:700;color:#b6c0cf;";
     name.textContent = label;
     const valEl = document.createElement("span");
-    valEl.style.cssText = 'font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;color:#aab4c5;';
+    valEl.style.cssText = 'flex:none;white-space:nowrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;color:#aab4c5;';
     top.append(name, valEl);
     const input = document.createElement("input");
     input.type = "range";
@@ -289,7 +293,7 @@ async function createGui(plugin) {
     input.max = String(max);
     input.step = String(step);
     input.setAttribute("aria-label", label);
-    input.style.cssText = `width:100%;height:22px;margin:0;accent-color:${accent};cursor:pointer;touch-action:pan-y;`;
+    input.style.cssText = `width:100%;min-width:0;height:26px;margin:0;accent-color:${accent};cursor:pointer;touch-action:pan-y;`;
     input.addEventListener("input", () => {
       const value = parseFloat(input.value);
       if (!Number.isFinite(value)) return;
@@ -310,7 +314,7 @@ async function createGui(plugin) {
     };
   };
   const sliderRow = document.createElement("div");
-  sliderRow.style.cssText = "display:flex;gap:10px;";
+  sliderRow.style.cssText = "display:flex;gap:8px;min-width:0;";
   const qSlider = makeSlider("Q", 0, 1e3, ACCENT, 1, (p) => {
     const band = bandState[selected];
     band.q = 0.2 * Math.pow(12 / 0.2, p / 1e3);

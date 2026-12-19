@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.time-melt",
+  "name": "PocketProd TimeMelt",
+  "vendor": "PocketProd Studio",
+  "description": "Half-time effect with a 0.5x circular ring-buffer loop, 1/16 to 2-bar sync windows, Smooth/Fade crossfade, Low/High band split and Mix.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "half time",
+    "halftime",
+    "time",
+    "loop",
+    "pitch",
+    "cableguys",
+    "creative"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

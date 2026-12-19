@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.waveshaper-pro",
+  "name": "PocketProd WaveShaper Pro",
+  "vendor": "PocketProd Studio",
+  "description": "Tempo-synced multi-band LFO shaper with Volume sidechain pump, Filter Cutoff, Pan and Time Stutter curves over an editable curve canvas.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "shaper",
+    "lfo",
+    "sidechain",
+    "pump",
+    "stutter",
+    "filter",
+    "pan"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

@@ -45,7 +45,7 @@ function studioPanel(title, accent, tagline) {
     "flex-direction:column",
     "gap:8px",
     "width:100%",
-    "min-width:220px",
+    "min-width:0",
     "padding:10px 11px 11px",
     "border-radius:11px",
     "border:1px solid rgba(255,255,255,0.09)",
@@ -56,14 +56,14 @@ function studioPanel(title, accent, tagline) {
     "box-sizing:border-box"
   ].join(";");
   const header = document.createElement("div");
-  header.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;";
+  header.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0;";
   const titleWrap = document.createElement("span");
-  titleWrap.style.cssText = `display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${accent};white-space:nowrap;`;
+  titleWrap.style.cssText = `display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${accent};white-space:nowrap;`;
   const dot = document.createElement("span");
   dot.style.cssText = `width:6px;height:6px;border-radius:50%;background:${accent};box-shadow:0 0 8px ${accent};flex:none;`;
   titleWrap.append(dot, document.createTextNode(title));
   const brand = document.createElement("span");
-  brand.style.cssText = "font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa0;white-space:nowrap;";
+  brand.style.cssText = "flex:none;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa0;white-space:nowrap;";
   brand.textContent = "PocketProd \xB7 WAM 2.0";
   header.append(titleWrap, brand);
   root.appendChild(header);
@@ -77,14 +77,14 @@ function studioPanel(title, accent, tagline) {
 }
 function sliderRow(node, info, initial, accent, options = {}) {
   const row = document.createElement("div");
-  row.style.cssText = `display:flex;flex-direction:column;gap:3px;${options.grow ? "min-width:0;flex:1 1 0;" : ""}`;
+  row.style.cssText = `display:flex;flex-direction:column;gap:3px;min-width:0;${options.grow ? "flex:1 1 0;" : ""}`;
   const top = document.createElement("div");
-  top.style.cssText = "display:flex;align-items:baseline;justify-content:space-between;gap:8px;";
+  top.style.cssText = "display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;";
   const label = document.createElement("label");
-  label.style.cssText = "font-size:10.5px;font-weight:600;color:#f2ede2;";
+  label.style.cssText = "flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:600;color:#f2ede2;";
   label.textContent = info.label || info.id;
   const valueEl = document.createElement("span");
-  valueEl.style.cssText = 'font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;color:#aab4c5;';
+  valueEl.style.cssText = 'flex:none;white-space:nowrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;color:#aab4c5;';
   valueEl.textContent = formatParam(info, initial);
   top.append(label, valueEl);
   const input = document.createElement("input");
@@ -95,7 +95,7 @@ function sliderRow(node, info, initial, accent, options = {}) {
   input.step = String(step);
   input.value = String(normalizeParam(info, initial));
   input.setAttribute("aria-label", info.label || info.id);
-  input.style.cssText = `width:100%;height:22px;margin:0;accent-color:${accent};cursor:pointer;touch-action:pan-y;`;
+  input.style.cssText = `width:100%;min-width:0;height:26px;margin:0;accent-color:${accent};cursor:pointer;touch-action:pan-y;`;
   const entry = { info, input, valueEl, value: initial };
   input.addEventListener("input", () => {
     const value = denormalizeParam(info, parseFloat(input.value) || 0);
@@ -146,7 +146,7 @@ async function createGui(plugin) {
     Promise.resolve(node.setParameterValues({ [id]: { id, value, normalized: false } })).catch(() => void 0);
   };
   const root = studioPanel("gritBox Vox", ACCENT, "Underground vocal colour. Preamp grit, radio bandpass, crush and slapback.");
-  root.style.minWidth = "270px";
+  root.style.minWidth = "0";
   root.style.background = "linear-gradient(180deg, rgba(42,33,26,0.97), rgba(16,14,13,0.99))";
   root.style.borderColor = "rgba(251,146,60,0.22)";
   const chain = document.createElement("div");
@@ -173,7 +173,7 @@ async function createGui(plugin) {
   });
   root.appendChild(chain);
   const meterWrap = document.createElement("div");
-  meterWrap.style.cssText = "display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:9px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg, rgba(8,7,6,0.92), rgba(15,12,10,0.96));box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);";
+  meterWrap.style.cssText = "display:flex;align-items:center;gap:7px;min-width:0;padding:7px 8px;border-radius:9px;border:1px solid rgba(255,255,255,0.07);background:linear-gradient(180deg, rgba(8,7,6,0.92), rgba(15,12,10,0.96));box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);";
   const canvas = document.createElement("canvas");
   canvas.width = 520;
   canvas.height = 70;
@@ -181,7 +181,7 @@ async function createGui(plugin) {
   canvas.setAttribute("aria-label", "Output level LED meter");
   const crushLed = document.createElement("button");
   crushLed.type = "button";
-  crushLed.style.cssText = "flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:46px;padding:5px 3px;border-radius:8px;border:1px solid rgba(251,146,60,0.28);background:rgba(251,146,60,0.07);cursor:pointer;touch-action:manipulation;font-family:inherit;";
+  crushLed.style.cssText = "flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:46px;min-height:44px;padding:5px 3px;border-radius:8px;border:1px solid rgba(251,146,60,0.28);background:rgba(251,146,60,0.07);cursor:pointer;touch-action:manipulation;font-family:inherit;";
   const crushDot = document.createElement("span");
   crushDot.style.cssText = "width:9px;height:9px;border-radius:50%;background:#3b2c20;box-shadow:none;transition:all 120ms linear;";
   const crushText = document.createElement("span");
@@ -191,7 +191,7 @@ async function createGui(plugin) {
   root.appendChild(meterWrap);
   const crushToggle = document.createElement("button");
   crushToggle.type = "button";
-  crushToggle.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#e6d8ca;font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:0.06em;cursor:pointer;touch-action:manipulation;";
+  crushToggle.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 10px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#e6d8ca;font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:0.06em;cursor:pointer;touch-action:manipulation;";
   const crushToggleLabel = document.createElement("span");
   crushToggleLabel.textContent = "CRUSH";
   const crushToggleState = document.createElement("span");
@@ -205,7 +205,7 @@ async function createGui(plugin) {
   root.appendChild(crushToggle);
   let crushOn = initial("crush") >= 0.5;
   const grid = document.createElement("div");
-  grid.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;";
+  grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:5px 8px;align-items:start;min-width:0;";
   const controls = [];
   const addSlider = (id, format, grow = true) => {
     const info = infos.get(id);

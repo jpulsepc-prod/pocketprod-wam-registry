@@ -141,6 +141,520 @@
         "Xfer Records OTT",
         "FabFilter Pro-MB"
       ]
+    },
+    {
+      "id": "classic-dexed",
+      "name": "Dexed (DX7 FM Synth)",
+      "vendor": "Faust DX7 / GRAME",
+      "category": "Synths & Instruments",
+      "version": "1.0.0",
+      "description": "Open-source Yamaha DX7 FM synthesizer port for WAM 2.0 using the Faust DX7 engine. Classic DX7-style electric piano, bass and brass tones.",
+      "url": "https://cdn.jsdelivr.net/gh/anouar-bm/wam-plugins@main/community/faustide/dx7/index.js",
+      "isInstrument": true,
+      "keywords": [
+        "synth",
+        "instrument",
+        "fm",
+        "dx7",
+        "dexed",
+        "classic",
+        "polyphonic"
+      ],
+      "equivalents": [
+        "Yamaha DX7",
+        "Dexed",
+        "Arturia DX7 V",
+        "Native Instruments FM8"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community CDN"
+    },
+    {
+      "id": "classic-obxd",
+      "name": "OB-Xd",
+      "vendor": "Jari Kleimola / WebAudioModules",
+      "category": "Synths & Instruments",
+      "version": "1.0.0",
+      "description": "Open-source Oberheim OB-X style analog polysynth WAM 2.0 port with dual oscillators, multimode filter and unison.",
+      "url": "https://cdn.jsdelivr.net/gh/InsomniacGit/WAM-Sampler@main/packages/obxd/index.js",
+      "isInstrument": true,
+      "keywords": [
+        "synth",
+        "instrument",
+        "analog",
+        "poly",
+        "obxd",
+        "oberheim",
+        "classic"
+      ],
+      "equivalents": [
+        "Oberheim OB-X",
+        "discoDSP OB-Xd",
+        "Arturia OB-Xa V"
+      ],
+      "origin": "classic",
+      "sourceLabel": "GitHub CDN"
+    },
+    {
+      "id": "classic-tal-noisemaker",
+      "name": "TAL-NoiseMaker (VA Port)",
+      "vendor": "Creation Studio / LiteSynth",
+      "category": "Synths & Instruments",
+      "version": "1.0.0",
+      "description": "Open-source virtual-analog subtractive synth WAM 2.0 port with oscillators, resonant filter, envelopes and factory presets. TAL-NoiseMaker-style classic VA voice.",
+      "url": "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/litesynth/index.js",
+      "files": [
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/litesynth/descriptor.json",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/litesynth/dsp-meta.json",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/litesynth/dsp-module.wasm",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/litesynth/mixer-module.wasm"
+      ],
+      "isInstrument": true,
+      "keywords": [
+        "synth",
+        "instrument",
+        "analog",
+        "virtual analog",
+        "subtractive",
+        "tal",
+        "noisemaker",
+        "classic"
+      ],
+      "equivalents": [
+        "TAL-NoiseMaker",
+        "TAL NoizeM4k3r",
+        "Nord Lead",
+        "LennarDigital Sylenth1"
+      ],
+      "origin": "classic",
+      "sourceLabel": "GitHub CDN"
+    },
+    {
+      "id": "classic-yoshimi",
+      "name": "Yoshimi (Additive Synth)",
+      "vendor": "Faust AdditiveSynth / GRAME",
+      "category": "Synths & Instruments",
+      "version": "1.0.0",
+      "description": "Open-source additive synthesizer port for WAM 2.0 using the Faust AdditiveSynth engine. Yoshimi/ZynAddSubFX-style rich harmonic tones.",
+      "url": "https://cdn.jsdelivr.net/gh/anouar-bm/wam-plugins@main/community/faustide/additivesynth/index.js",
+      "isInstrument": true,
+      "keywords": [
+        "synth",
+        "instrument",
+        "additive",
+        "subtractive",
+        "yoshimi",
+        "zynaddsubfx",
+        "classic"
+      ],
+      "equivalents": [
+        "Yoshimi",
+        "ZynAddSubFX",
+        "Native Instruments Absynth"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community CDN"
+    },
+    {
+      "id": "classic-cz101",
+      "name": "CZ-101 (Phase Distortion)",
+      "vendor": "Faust WaveSynth / GRAME",
+      "category": "Synths & Instruments",
+      "version": "1.0.0",
+      "description": "Open-source digital wave synth port for WAM 2.0 using the Faust WaveSynth engine. Casio CZ-101-style phase-distortion leads, basses and digital tones.",
+      "url": "https://cdn.jsdelivr.net/gh/anouar-bm/wam-plugins@main/community/faustide/wavesynth/index.js",
+      "isInstrument": true,
+      "keywords": [
+        "synth",
+        "instrument",
+        "phase distortion",
+        "digital",
+        "cz101",
+        "cz-101",
+        "casio",
+        "classic"
+      ],
+      "equivalents": [
+        "Casio CZ-101",
+        "Casio CZ-1000",
+        "Arturia CZ V"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community CDN"
+    },
+    {
+      "id": "classic-wam-sampler",
+      "name": "WAM-Sampler",
+      "vendor": "DS4H / WAM-Sampler",
+      "category": "Samplers & Utilities",
+      "version": "1.0.0",
+      "description": "Open-source multi-pad sampler instrument for WAM 2.0 with pad GUI, preset manager and MIDI input.",
+      "url": "https://cdn.jsdelivr.net/gh/P13R04/WAM-Sampler-DS4H@main/samplerPlugin/src/index.js",
+      "isInstrument": true,
+      "keywords": [
+        "sampler",
+        "instrument",
+        "drums",
+        "pads",
+        "multi-pad",
+        "midi"
+      ],
+      "equivalents": [
+        "Native Instruments Kontakt",
+        "Ableton Drum Rack",
+        "Decent Sampler"
+      ],
+      "origin": "classic",
+      "sourceLabel": "GitHub CDN"
+    },
+    {
+      "id": "classic-zita-rev1",
+      "name": "Zita-Rev1",
+      "vendor": "Fons Adriaensen / Creation Studio Faust port",
+      "category": "Delay & Reverb",
+      "version": "0.2.0",
+      "description": "Algorithmic studio reverb WAM 2.0 port based on Fons Adriaensen's zita-rev1. Smooth halls, rooms and plates with low CPU use.",
+      "url": "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/zita/index.js",
+      "files": [
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/zita/descriptor.json",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/zita/dsp-meta.json",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/zita/dsp-module.wasm",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/zita/dsp-module-shared.wasm"
+      ],
+      "isInstrument": false,
+      "keywords": [
+        "reverb",
+        "studio",
+        "algorithmic",
+        "zita",
+        "zita-rev1",
+        "effect"
+      ],
+      "equivalents": [
+        "Zita-Rev1 VST",
+        "Fons Adriaensen Zita-Rev1",
+        "Valhalla VintageVerb",
+        "FabFilter Pro-R"
+      ],
+      "origin": "classic",
+      "sourceLabel": "GitHub CDN"
+    },
+    {
+      "id": "classic-dragonfly-reverb",
+      "name": "Dragonfly Reverb",
+      "vendor": "Faust Freeverb / GRAME",
+      "category": "Delay & Reverb",
+      "version": "1.0.0",
+      "description": "Open-source Freeverb-family hall reverb WAM 2.0 port with a spacious Dragonfly Reverb-style tail.",
+      "url": "https://cdn.jsdelivr.net/gh/anouar-bm/wam-plugins@main/community/faustide/freeverb/index.js",
+      "isInstrument": false,
+      "keywords": [
+        "reverb",
+        "hall",
+        "freeverb",
+        "dragonfly",
+        "studio",
+        "effect"
+      ],
+      "equivalents": [
+        "Dragonfly Reverb",
+        "Freeverb",
+        "Valhalla Room"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community CDN"
+    },
+    {
+      "id": "classic-stone-phaser",
+      "name": "Stone-Phaser",
+      "vendor": "Wimmics / WAM Community",
+      "category": "Delay & Reverb",
+      "version": "1.0.0",
+      "description": "Analog-style phaser WAM 2.0 port inspired by classic Small Stone pedals.",
+      "url": "https://www.webaudiomodules.com/community/plugins/wimmics/stonephaser/index.js",
+      "isInstrument": false,
+      "keywords": [
+        "phaser",
+        "modulation",
+        "stone",
+        "wam-community",
+        "effect"
+      ],
+      "equivalents": [
+        "Electro-Harmonix Small Stone",
+        "StonePhaser",
+        "MXR Phase 90"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community"
+    },
+    {
+      "id": "classic-aida-x",
+      "name": "Aida-X (Amp Modeler)",
+      "vendor": "Wimmics / WAM Community",
+      "category": "Distortion & Amp",
+      "version": "1.0.0",
+      "description": "Open-source tube guitar amp simulator WAM 2.0 port (Vox Amp 30 engine), a compact amp-modeling alternative to Aida-X.",
+      "url": "https://www.webaudiomodules.com/community/plugins/wimmics/GuitarAmpSim60s/index.js",
+      "isInstrument": false,
+      "keywords": [
+        "amp",
+        "amplifier",
+        "amp modeler",
+        "guitar",
+        "aida-x",
+        "neural",
+        "wam-community"
+      ],
+      "equivalents": [
+        "Aida-X",
+        "Neural Amp Modeler",
+        "AmpliTube",
+        "Guitar Rig"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community"
+    },
+    {
+      "id": "classic-studio-eq",
+      "name": "Studio EQ",
+      "vendor": "Sequencer Party / WAM Community",
+      "category": "EQ & Filters",
+      "version": "1.0.0",
+      "description": "Three-band studio equalizer WAM 2.0 effect from wam-community.",
+      "url": "https://www.webaudiomodules.com/community/plugins/burns-audio/simpleEQ/index.js",
+      "isInstrument": false,
+      "keywords": [
+        "eq",
+        "equalizer",
+        "studio",
+        "three-band",
+        "wam-community",
+        "effect"
+      ],
+      "equivalents": [
+        "Studio EQ",
+        "Waves Q10",
+        "FabFilter Pro-Q",
+        "Simple EQ"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community"
+    },
+    {
+      "id": "classic-graphic-eq",
+      "name": "Graphic EQ",
+      "vendor": "Wimmics / WAM Community",
+      "category": "EQ & Filters",
+      "version": "1.0.0",
+      "description": "Graphic equalizer with a draggable filter bank from wam-community.",
+      "url": "https://www.webaudiomodules.com/community/plugins/wimmics/graphicEqualizer/index.js",
+      "isInstrument": false,
+      "keywords": [
+        "eq",
+        "equalizer",
+        "graphic",
+        "studio",
+        "wam-community"
+      ],
+      "equivalents": [
+        "Graphic EQ",
+        "Waves GEQ",
+        "FabFilter Pro-Q"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community"
+    },
+    {
+      "id": "classic-multiband-compressor",
+      "name": "Pro Multiband",
+      "vendor": "Creation Studio",
+      "category": "Dynamics",
+      "version": "0.2.0",
+      "description": "Multiband studio compressor WAM 2.0 effect with independent band dynamics and Pro-MB-style control.",
+      "url": "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/promb/index.js",
+      "files": [
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/promb/descriptor.json",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/promb/dsp-meta.json",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/promb/dsp-module.wasm",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/promb/dsp-module-shared.wasm"
+      ],
+      "isInstrument": false,
+      "keywords": [
+        "compressor",
+        "multiband",
+        "multi-band",
+        "dynamics",
+        "studio",
+        "effect"
+      ],
+      "equivalents": [
+        "FabFilter Pro-MB",
+        "Waves C6",
+        "Multiband Compressor",
+        "Xfer Records OTT"
+      ],
+      "origin": "classic",
+      "sourceLabel": "GitHub CDN"
+    },
+    {
+      "id": "classic-chorus",
+      "name": "Studio Chorus",
+      "vendor": "Creation Studio",
+      "category": "Delay & Reverb",
+      "version": "0.2.0",
+      "description": "Stereo chorus modulation effect for WAM 2.0 with classic studio chorus depth and width.",
+      "url": "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/chorus/index.js",
+      "files": [
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/chorus/descriptor.json",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/chorus/dsp-meta.json",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/chorus/dsp-module.wasm",
+        "https://cdn.jsdelivr.net/gh/verbalogicproject-creator/creation-studio@master/apps/web/public/wam/chorus/dsp-module-shared.wasm"
+      ],
+      "isInstrument": false,
+      "keywords": [
+        "chorus",
+        "modulation",
+        "studio",
+        "effect",
+        "stereo"
+      ],
+      "equivalents": [
+        "TAL Chorus",
+        "Roland Juno Chorus",
+        "Waves Chorus"
+      ],
+      "origin": "classic",
+      "sourceLabel": "GitHub CDN"
+    },
+    {
+      "id": "classic-delay",
+      "name": "Studio Delay",
+      "vendor": "Sequencer Party / WAM Community",
+      "category": "Delay & Reverb",
+      "version": "1.0.0",
+      "description": "Simple stereo filtered studio delay WAM 2.0 effect from wam-community.",
+      "url": "https://www.webaudiomodules.com/community/plugins/burns-audio/delay/index.js",
+      "isInstrument": false,
+      "keywords": [
+        "delay",
+        "echo",
+        "studio",
+        "wam-community",
+        "effect"
+      ],
+      "equivalents": [
+        "Studio Delay",
+        "Waves H-Delay",
+        "Soundtoys EchoBoy",
+        "Simple Delay"
+      ],
+      "origin": "classic",
+      "sourceLabel": "WAM Community"
+    },
+    {
+      "id": "time-melt",
+      "name": "PocketProd TimeMelt",
+      "vendor": "PocketProd Studio",
+      "category": "Creative / Half-Time",
+      "version": "1.0.0",
+      "description": "Half-time effect with a 0.5x circular ring-buffer loop, 1/16 to 2-bar sync windows, Smooth/Fade crossfade, Low/High band split and Mix.",
+      "url": "./plugins/time-melt/index.js",
+      "equivalents": [
+        "HalfTime",
+        "Cableguys"
+      ]
+    },
+    {
+      "id": "beatgate-matrix",
+      "name": "PocketProd BeatGate Matrix",
+      "vendor": "PocketProd Studio",
+      "category": "Creative / Gate Sequencer",
+      "version": "1.0.0",
+      "description": "Tempo-synced 16-step volume gating, reverse buffer playback and pitch-envelope scratch curves with Gross Beat style pattern presets.",
+      "url": "./plugins/beatgate-matrix/index.js",
+      "equivalents": [
+        "Gross Beat",
+        "Stutter"
+      ]
+    },
+    {
+      "id": "retro-colorist",
+      "name": "PocketProd Retro Colorist",
+      "vendor": "PocketProd Studio",
+      "category": "Lo-Fi / Multi-Effect",
+      "version": "1.0.0",
+      "description": "Six-module serial lo-fi chain: vinyl/tape noise, wobble, tube distortion, digital crush, spring/plate space reverb and magnetic volume drop, with per-module toggles and master Magnitude.",
+      "url": "./plugins/retro-colorist/index.js",
+      "equivalents": [
+        "RC-20",
+        "Retro Color"
+      ]
+    },
+    {
+      "id": "dusty-platter",
+      "name": "PocketProd Dusty Platter",
+      "vendor": "PocketProd Studio",
+      "category": "Lo-Fi / Vinyl",
+      "version": "1.0.0",
+      "description": "Vinyl emulation with an 8-decade EQ curve, mechanical noise, wear, dust/crackle impulse generator and warp depth.",
+      "url": "./plugins/dusty-platter/index.js",
+      "equivalents": [
+        "iZotope Vinyl",
+        "Lo-Fi"
+      ]
+    },
+    {
+      "id": "vhs-dream",
+      "name": "PocketProd VHS Dream",
+      "vendor": "PocketProd Studio",
+      "category": "Lo-Fi / Tape",
+      "version": "1.0.0",
+      "description": "VHS and tape dream machine: 1980s drift LFO, static noise, wash hall reverb, magic dark stereo chorus and heat saturation.",
+      "url": "./plugins/vhs-dream/index.js",
+      "equivalents": [
+        "Super VHS",
+        "Baby Audio"
+      ]
+    },
+    {
+      "id": "waveshaper-pro",
+      "name": "PocketProd WaveShaper Pro",
+      "vendor": "PocketProd Studio",
+      "category": "Creative / LFO Shaper",
+      "version": "1.0.0",
+      "description": "Tempo-synced multi-band LFO shaper with Volume sidechain pump, Filter Cutoff, Pan and Time Stutter curves over an editable curve canvas.",
+      "url": "./plugins/waveshaper-pro/index.js",
+      "equivalents": [
+        "ShaperBox",
+        "Sidechain"
+      ]
+    },
+    {
+      "id": "portal-grain",
+      "name": "PocketProd Portal Grain",
+      "vendor": "PocketProd Studio",
+      "category": "Creative / Granular",
+      "version": "1.0.0",
+      "description": "Real-time granular delay with pitch-shifted (-12 to +12 st), reversed and stereo-scattered micro-grains, grain size, density, feedback and mix.",
+      "url": "./plugins/portal-grain/index.js",
+      "equivalents": [
+        "Output Portal",
+        "Granular"
+      ]
+    },
+    {
+      "id": "sliceloop-16",
+      "name": "PocketProd SliceLoop 16",
+      "vendor": "PocketProd Studio",
+      "category": "Creative / Buffer Slicer",
+      "version": "1.0.0",
+      "description": "Tempo-synced 16-step buffer slicer with Normal, Reverse, 1/32 Stutter, Tape Stop and Bandpass Filter effects per step.",
+      "url": "./plugins/sliceloop-16/index.js",
+      "equivalents": [
+        "Looperator",
+        "Glitch"
+      ]
     }
   ]
 }

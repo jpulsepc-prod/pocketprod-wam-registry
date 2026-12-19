@@ -45,7 +45,7 @@ function studioPanel(title, accent, tagline) {
     "flex-direction:column",
     "gap:8px",
     "width:100%",
-    "min-width:220px",
+    "min-width:0",
     "padding:10px 11px 11px",
     "border-radius:11px",
     "border:1px solid rgba(255,255,255,0.09)",
@@ -56,14 +56,14 @@ function studioPanel(title, accent, tagline) {
     "box-sizing:border-box"
   ].join(";");
   const header = document.createElement("div");
-  header.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;";
+  header.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0;";
   const titleWrap = document.createElement("span");
-  titleWrap.style.cssText = `display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${accent};white-space:nowrap;`;
+  titleWrap.style.cssText = `display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${accent};white-space:nowrap;`;
   const dot = document.createElement("span");
   dot.style.cssText = `width:6px;height:6px;border-radius:50%;background:${accent};box-shadow:0 0 8px ${accent};flex:none;`;
   titleWrap.append(dot, document.createTextNode(title));
   const brand = document.createElement("span");
-  brand.style.cssText = "font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa0;white-space:nowrap;";
+  brand.style.cssText = "flex:none;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa0;white-space:nowrap;";
   brand.textContent = "PocketProd \xB7 WAM 2.0";
   header.append(titleWrap, brand);
   root.appendChild(header);
@@ -77,14 +77,14 @@ function studioPanel(title, accent, tagline) {
 }
 function sliderRow(node, info, initial, accent, options = {}) {
   const row = document.createElement("div");
-  row.style.cssText = `display:flex;flex-direction:column;gap:3px;${options.grow ? "min-width:0;flex:1 1 0;" : ""}`;
+  row.style.cssText = `display:flex;flex-direction:column;gap:3px;min-width:0;${options.grow ? "flex:1 1 0;" : ""}`;
   const top = document.createElement("div");
-  top.style.cssText = "display:flex;align-items:baseline;justify-content:space-between;gap:8px;";
+  top.style.cssText = "display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;";
   const label = document.createElement("label");
-  label.style.cssText = "font-size:10.5px;font-weight:600;color:#f2ede2;";
+  label.style.cssText = "flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:600;color:#f2ede2;";
   label.textContent = info.label || info.id;
   const valueEl = document.createElement("span");
-  valueEl.style.cssText = 'font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;color:#aab4c5;';
+  valueEl.style.cssText = 'flex:none;white-space:nowrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;color:#aab4c5;';
   valueEl.textContent = formatParam(info, initial);
   top.append(label, valueEl);
   const input = document.createElement("input");
@@ -95,7 +95,7 @@ function sliderRow(node, info, initial, accent, options = {}) {
   input.step = String(step);
   input.value = String(normalizeParam(info, initial));
   input.setAttribute("aria-label", info.label || info.id);
-  input.style.cssText = `width:100%;height:22px;margin:0;accent-color:${accent};cursor:pointer;touch-action:pan-y;`;
+  input.style.cssText = `width:100%;min-width:0;height:26px;margin:0;accent-color:${accent};cursor:pointer;touch-action:pan-y;`;
   const entry = { info, input, valueEl, value: initial };
   input.addEventListener("input", () => {
     const value = denormalizeParam(info, parseFloat(input.value) || 0);
@@ -118,20 +118,20 @@ function sliderRow(node, info, initial, accent, options = {}) {
 }
 function choiceRow(label, choices, activeIndex, accent, onPick) {
   const wrap = document.createElement("div");
-  wrap.style.cssText = "display:flex;flex-direction:column;gap:3px;";
+  wrap.style.cssText = "display:flex;flex-direction:column;gap:3px;min-width:0;";
   const head = document.createElement("span");
   head.style.cssText = "font-size:10px;font-weight:600;color:#aab4c5;";
   head.textContent = label;
   wrap.appendChild(head);
   const group = document.createElement("div");
-  group.style.cssText = "display:flex;gap:4px;flex-wrap:wrap;";
+  group.style.cssText = "display:flex;gap:4px;flex-wrap:wrap;min-width:0;";
   const buttons = [];
   choices.forEach((choice, index) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.textContent = choice;
     btn.style.cssText = [
-      "flex:1 1 0",
+      "flex:1 1 44px",
       "min-width:44px",
       "min-height:30px",
       "padding:0 8px",
@@ -199,7 +199,7 @@ async function createGui(plugin) {
     Promise.resolve(node.setParameterValues({ [id]: { id, value, normalized: false } })).catch(() => void 0);
   };
   const root = studioPanel("Unison Synth", ACCENT, "7-voice unison + sub. Input audio opens the envelope.");
-  root.style.minWidth = "250px";
+  root.style.minWidth = "0";
   const oscInfo = infos.get("osc");
   let waveChooser = null;
   if (oscInfo && Array.isArray(oscInfo.choices) && oscInfo.choices.length > 0) {
@@ -207,7 +207,7 @@ async function createGui(plugin) {
     root.appendChild(waveChooser.el);
   }
   const grid = document.createElement("div");
-  grid.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;";
+  grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:5px 8px;align-items:start;min-width:0;";
   const controls = [];
   const addSlider = (id, accent = ACCENT, format) => {
     const info = infos.get(id);
@@ -230,7 +230,7 @@ async function createGui(plugin) {
   envLabel.textContent = "Amp / Filter Envelope";
   root.appendChild(envLabel);
   const envGrid = document.createElement("div");
-  envGrid.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;";
+  envGrid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:5px 8px;align-items:start;min-width:0;";
   const addEnv = (id, format) => {
     const info = infos.get(id);
     if (!info) return;
@@ -250,7 +250,7 @@ async function createGui(plugin) {
     root.appendChild(chooser.el);
   }
   const lfoWrap = document.createElement("div");
-  lfoWrap.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;align-items:end;";
+  lfoWrap.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:5px 8px;align-items:end;min-width:0;";
   const lfoRateInfo = infos.get("lfoRate");
   if (lfoRateInfo) {
     lfoRateInfo.format = (v) => `${v.toFixed(2)} Hz`;

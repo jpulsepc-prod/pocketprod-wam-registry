@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.beatgate-matrix",
+  "name": "PocketProd BeatGate Matrix",
+  "vendor": "PocketProd Studio",
+  "description": "Tempo-synced 16-step volume gating, reverse buffer playback and pitch-envelope scratch curves with Gross Beat style pattern presets.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "gate",
+    "trance gate",
+    "stutter",
+    "gross beat",
+    "reverse",
+    "scratch",
+    "creative"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

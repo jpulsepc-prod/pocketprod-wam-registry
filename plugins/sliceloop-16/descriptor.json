@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.sliceloop-16",
+  "name": "PocketProd SliceLoop 16",
+  "vendor": "PocketProd Studio",
+  "description": "Tempo-synced 16-step buffer slicer with Normal, Reverse, 1/32 Stutter, Tape Stop and Bandpass Filter effects per step.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "slicer",
+    "glitch",
+    "stutter",
+    "reverse",
+    "tape stop",
+    "looperator",
+    "16 step"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

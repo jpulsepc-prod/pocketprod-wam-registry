@@ -36,7 +36,7 @@ async function createGui(plugin) {
     "flex-direction:column",
     "gap:10px",
     "width:100%",
-    "min-width:330px",
+    "min-width:0",
     "padding:12px 13px 13px",
     "border-radius:12px",
     "border:1px solid rgba(40,38,32,0.55)",
@@ -104,7 +104,7 @@ async function createGui(plugin) {
   meterBezel.appendChild(canvas);
   root.appendChild(meterBezel);
   const meterRow = document.createElement("div");
-  meterRow.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;";
+  meterRow.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;padding:0 2px;";
   const meterHint = document.createElement("span");
   meterHint.textContent = "VU METER";
   meterHint.style.cssText = `font-size:8px;font-weight:700;letter-spacing:0.18em;color:${ENGRAVE_SOFT};`;
@@ -163,7 +163,8 @@ async function createGui(plugin) {
     const step = Number.isFinite(info.discreteStep) && info.discreteStep > 0 ? info.discreteStep : 0;
     const span = max - min || 1;
     const wrap = document.createElement("div");
-    wrap.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:1px;";
+    wrap.className = "pp-water-knob";
+    wrap.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;";
     const cvs = document.createElement("canvas");
     const DPR = 2;
     cvs.width = size * DPR;
@@ -173,10 +174,12 @@ async function createGui(plugin) {
     cvs.setAttribute("role", "slider");
     cvs.setAttribute("aria-label", label);
     const labelEl = document.createElement("span");
+    labelEl.className = "pp-water-knob-label";
     labelEl.textContent = label.toUpperCase();
-    labelEl.style.cssText = `margin-top:1px;font-size:8.5px;font-weight:700;letter-spacing:0.13em;color:${ENGRAVE};text-shadow:0 1px 0 rgba(255,255,255,0.6);white-space:nowrap;`;
+    labelEl.style.cssText = `margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:8.5px;font-weight:700;letter-spacing:0.13em;color:${ENGRAVE};text-shadow:0 1px 0 rgba(255,255,255,0.6);white-space:nowrap;`;
     const valueEl = document.createElement("span");
-    valueEl.style.cssText = 'min-width:52px;padding:1px 5px;border-radius:4px;background:rgba(25,22,18,0.82);color:#ffcf7d;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;text-align:center;box-shadow:inset 0 1px 2px rgba(0,0,0,0.6);';
+    valueEl.className = "pp-water-knob-value";
+    valueEl.style.cssText = 'min-width:0;max-width:100%;white-space:nowrap;padding:1px 5px;border-radius:4px;background:rgba(25,22,18,0.82);color:#ffcf7d;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;text-align:center;box-shadow:inset 0 1px 2px rgba(0,0,0,0.6);';
     wrap.append(cvs, labelEl, valueEl);
     const ctx2 = cvs.getContext("2d");
     const quant = (raw) => {
@@ -356,7 +359,8 @@ async function createGui(plugin) {
     };
   };
   const knobRow = document.createElement("div");
-  knobRow.style.cssText = "display:flex;align-items:flex-end;justify-content:space-around;gap:10px;padding:4px 2px 0;";
+  knobRow.className = "pp-water-knob-row";
+  knobRow.style.cssText = "display:flex;align-items:flex-end;justify-content:space-around;gap:10px;min-width:0;padding:4px 2px 0;";
   const peakKnob = createKnob("peakReduction", "Peak Reduction", 82, (v) => v.toFixed(1));
   const gainKnob = createKnob("gain", "Gain", 82, (v) => `${v.toFixed(1)} dB`);
   const hfKnob = createKnob("hfEmphasis", "HF Emphasis", 60, (v) => v.toFixed(1));
@@ -366,7 +370,8 @@ async function createGui(plugin) {
   knobRow.append(peakKnob.el, gainKnob.el, hfKnob.el);
   root.appendChild(knobRow);
   const switchRow = document.createElement("div");
-  switchRow.style.cssText = "display:flex;align-items:center;justify-content:center;gap:8px;padding-top:2px;";
+  switchRow.className = "pp-water-switch-row";
+  switchRow.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;min-width:0;padding-top:2px;";
   const switchLabel = document.createElement("span");
   switchLabel.textContent = "MODE";
   switchLabel.style.cssText = `font-size:8px;font-weight:700;letter-spacing:0.18em;color:${ENGRAVE_SOFT};`;
