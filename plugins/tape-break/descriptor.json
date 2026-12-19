@@ -1,0 +1,31 @@
+{
+  "identifier": "com.riffbox.wam.tape-break",
+  "name": "PocketProd Tape Break",
+  "vendor": "PocketProd Studio",
+  "description": "Turntable and tape-stop effect with pitch ramp, curve slope and lo-fi slowdown filter sweep.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "tape stop",
+    "turntable",
+    "pitch",
+    "brake",
+    "lofi"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

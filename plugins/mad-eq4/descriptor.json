@@ -1,0 +1,30 @@
+{
+  "identifier": "com.riffbox.wam.mad-eq4",
+  "name": "PocketProd MAD EQ4",
+  "vendor": "PocketProd Studio",
+  "description": "Eight-band parametric and dynamic EQ with draggable nodes on a high-resolution live spectrum analyzer.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "eq",
+    "equalizer",
+    "parametric",
+    "dynamic"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

@@ -1,0 +1,146 @@
+{
+  "name": "PocketProd WAM Registry",
+  "vendor": "PocketProd Studio",
+  "plugins": [
+    {
+      "id": "moon-tune",
+      "name": "PocketProd Moon Tune",
+      "vendor": "PocketProd Studio",
+      "category": "Pitch & Vocal",
+      "version": "1.0.0",
+      "description": "Real-time YIN pitch correction with scale lock, formant shift and stereo doubler.",
+      "url": "./plugins/moon-tune/index.js",
+      "equivalents": [
+        "Antares Auto-Tune",
+        "MetaTune"
+      ]
+    },
+    {
+      "id": "planterra-tune",
+      "name": "PocketProd Planterra Tune",
+      "vendor": "PocketProd Studio",
+      "category": "Pitch & Vocal",
+      "version": "1.0.0",
+      "description": "Hard-tune-inspired fast pitch quantizer with brushed-metal pitch graph and Classic/Modern tracking.",
+      "url": "./plugins/planterra-tune/index.js",
+      "equivalents": [
+        "Antares Auto-Tune",
+        "Waves Tune Real-Time"
+      ]
+    },
+    {
+      "id": "clearshift-vocal",
+      "name": "PocketProd ClearShift Vocal Pitch",
+      "vendor": "PocketProd Studio",
+      "category": "Pitch & Vocal",
+      "version": "1.0.0",
+      "description": "Clarity-preserving granular pitch and formant shifter with formant lock.",
+      "url": "./plugins/clearshift-vocal/index.js",
+      "equivalents": [
+        "Celemony Melodyne",
+        "Soundtoys Little AlterBoy"
+      ]
+    },
+    {
+      "id": "ghost-layer",
+      "name": "PocketProd Ghost Layer",
+      "vendor": "PocketProd Studio",
+      "category": "Vocal / Stereo",
+      "version": "1.0.0",
+      "description": "Underground vocal doubler and widener with detuned voices, Haas offset and mono-safe spread.",
+      "url": "./plugins/ghost-layer/index.js",
+      "equivalents": [
+        "Waves Doubler",
+        "Soundtoys MicroShift"
+      ]
+    },
+    {
+      "id": "gritbox-vox",
+      "name": "PocketProd gritBox Vox",
+      "vendor": "PocketProd Studio",
+      "category": "Vocal / Lo-Fi",
+      "version": "1.0.0",
+      "description": "Lo-fi vocal colour with preamp saturation, radio bandpass, crush toggle and slapback delay.",
+      "url": "./plugins/gritbox-vox/index.js",
+      "equivalents": [
+        "iZotope Trash",
+        "XLN Audio RC-20 Retro Color"
+      ]
+    },
+    {
+      "id": "mad-eq4",
+      "name": "PocketProd MAD EQ4",
+      "vendor": "PocketProd Studio",
+      "category": "EQ / Dynamic EQ",
+      "version": "1.0.0",
+      "description": "Eight-band parametric and dynamic EQ with draggable nodes on a high-resolution live spectrum analyzer.",
+      "url": "./plugins/mad-eq4/index.js",
+      "equivalents": [
+        "FabFilter Pro-Q4"
+      ]
+    },
+    {
+      "id": "water-2a",
+      "name": "PocketProd Water 2A",
+      "vendor": "PocketProd Studio",
+      "category": "Compressor / Optical",
+      "version": "1.0.0",
+      "description": "Optical T4 photocell leveling amplifier with soft-knee compression, tube warmth, HF emphasis and an analog VU meter.",
+      "url": "./plugins/water-2a/index.js",
+      "equivalents": [
+        "Waves CLA-2A"
+      ]
+    },
+    {
+      "id": "tape-break",
+      "name": "PocketProd Tape Break",
+      "vendor": "PocketProd Studio",
+      "category": "Creative / Tape Stop",
+      "version": "1.0.0",
+      "description": "Turntable and tape-stop effect with pitch ramp, curve slope and lo-fi slowdown filter sweep.",
+      "url": "./plugins/tape-break/index.js",
+      "equivalents": [
+        "Kilohearts Tape Stop"
+      ]
+    },
+    {
+      "id": "unison",
+      "name": "PocketProd Unison Synth",
+      "vendor": "PocketProd Studio",
+      "category": "Instrument / Synth",
+      "version": "1.0.0",
+      "description": "Dual-oscillator 7-voice unison synth layer with sub, resonant filter, ADSR and LFO.",
+      "url": "./plugins/unison/index.js",
+      "equivalents": [
+        "Xfer Records Serum",
+        "Vital"
+      ]
+    },
+    {
+      "id": "eq4",
+      "name": "PocketProd EQ-4",
+      "vendor": "PocketProd Studio",
+      "category": "EQ / Parametric",
+      "version": "1.0.0",
+      "description": "Four-band parametric EQ with high-pass filter and live spectrum analyzer.",
+      "url": "./plugins/eq4/index.js",
+      "equivalents": [
+        "FabFilter Pro-Q4",
+        "Waves Q10"
+      ]
+    },
+    {
+      "id": "crush-comp",
+      "name": "PocketProd Crush Comp",
+      "vendor": "PocketProd Studio",
+      "category": "Compressor / Multiband",
+      "version": "1.0.0",
+      "description": "Three-band OTT-style compressor with upward/downward depth and gain-reduction meters.",
+      "url": "./plugins/crush-comp/index.js",
+      "equivalents": [
+        "Xfer Records OTT",
+        "FabFilter Pro-MB"
+      ]
+    }
+  ]
+}

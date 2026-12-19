@@ -1,0 +1,30 @@
+{
+  "identifier": "com.riffbox.wam.crush-comp",
+  "name": "PocketProd Crush Comp",
+  "vendor": "PocketProd Studio",
+  "description": "Three-band OTT-style compressor with upward/downward depth and gain-reduction meters.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "compressor",
+    "multiband",
+    "ott",
+    "dynamics"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

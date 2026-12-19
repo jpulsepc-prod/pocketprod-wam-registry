@@ -1,0 +1,30 @@
+{
+  "identifier": "com.riffbox.wam.moon-tune",
+  "name": "PocketProd Moon Tune",
+  "vendor": "PocketProd Studio",
+  "description": "Real-time YIN pitch correction with scale lock, formant shift and stereo doubler.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "vocal",
+    "pitch",
+    "tune",
+    "correction"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

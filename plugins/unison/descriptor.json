@@ -1,0 +1,30 @@
+{
+  "identifier": "com.riffbox.wam.unison",
+  "name": "PocketProd Unison Synth",
+  "vendor": "PocketProd Studio",
+  "description": "Dual-oscillator 7-voice unison synth layer with sub, resonant filter, ADSR and LFO.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "instrument",
+    "synth",
+    "unison",
+    "oscillator"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

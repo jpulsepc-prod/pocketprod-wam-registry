@@ -1,0 +1,30 @@
+{
+  "identifier": "com.riffbox.wam.clearshift-vocal",
+  "name": "PocketProd ClearShift Vocal Pitch",
+  "vendor": "PocketProd Studio",
+  "description": "Clarity-preserving granular pitch and formant shifter with formant lock.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "pitch",
+    "formant",
+    "vocal",
+    "shifter"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}
