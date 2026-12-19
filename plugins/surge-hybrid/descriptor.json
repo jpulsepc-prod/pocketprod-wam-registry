@@ -1,0 +1,31 @@
+{
+  "identifier": "com.riffbox.wam.surge-hybrid",
+  "name": "PocketProd SurgeHybrid",
+  "vendor": "PocketProd Studio",
+  "description": "Dual-scene hybrid polyphonic synth with Classic, FM2, FM3 and Wavetable oscillators, dual state-variable filters and Waveshaper drive.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "instrument",
+    "synth",
+    "hybrid",
+    "fm",
+    "wavetable",
+    "surge"
+  ],
+  "isInstrument": true,
+  "website": "",
+  "hasAudioInput": false,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": true,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

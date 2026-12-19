@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.master-maximizer",
+  "name": "PocketProd Master Maximizer",
+  "vendor": "PocketProd Studio",
+  "description": "IRC-style transparent brickwall lookahead limiter with Threshold, Ceiling, Fast/Smooth character and true-peak clip protection.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "mastering",
+    "limiter",
+    "maximizer",
+    "loudness",
+    "brickwall",
+    "true-peak",
+    "ozone"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.stereoscope-imager",
+  "name": "PocketProd StereoScope Imager",
+  "vendor": "PocketProd Studio",
+  "description": "Mid/Side stereo width controller with live Lissajous vectorscope, correlation meter and phase-safe Stereoize micro-diffuser.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "stereo",
+    "imaging",
+    "mid-side",
+    "vectorscope",
+    "width",
+    "correlation",
+    "mastering"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

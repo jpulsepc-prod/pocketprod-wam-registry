@@ -810,6 +810,120 @@
       "equivalents": [
         "Vocal Bender"
       ]
+    },
+    {
+      "id": "vintage-space",
+      "name": "PocketProd VintageSpace",
+      "vendor": "PocketProd Studio",
+      "category": "Reverb / Algorithmic",
+      "version": "1.0.0",
+      "description": "Modulated 8-line FDN algorithmic reverb with Concert Hall, Plate, Chamber and Massive Warp modes, 1970s/1980s/Now color, Decay, Pre-Delay, Mod, EQ and Mix.",
+      "url": "./plugins/vintage-space/index.js",
+      "equivalents": [
+        "Valhalla VintageVerb",
+        "Supermassive"
+      ]
+    },
+    {
+      "id": "echotape-boy",
+      "name": "PocketProd EchoTape Boy",
+      "vendor": "PocketProd Studio",
+      "category": "Delay / Tape Echo",
+      "version": "1.0.0",
+      "description": "Tempo-synced stereo / ping-pong tape echo with note divisions, Tape Saturation, Wow/Flutter, Lo-Fi filter switch, Feedback and Mix.",
+      "url": "./plugins/echotape-boy/index.js",
+      "equivalents": [
+        "EchoBoy",
+        "H-Delay"
+      ]
+    },
+    {
+      "id": "stereoscope-imager",
+      "name": "PocketProd StereoScope Imager",
+      "vendor": "PocketProd Studio",
+      "category": "Stereo / Imaging",
+      "version": "1.0.0",
+      "description": "Mid/Side stereo width controller with live Lissajous vectorscope, correlation meter and phase-safe Stereoize micro-diffuser.",
+      "url": "./plugins/stereoscope-imager/index.js",
+      "equivalents": [
+        "Ozone Imager",
+        "Stereo Widener"
+      ]
+    },
+    {
+      "id": "master-maximizer",
+      "name": "PocketProd Master Maximizer",
+      "vendor": "PocketProd Studio",
+      "category": "Mastering / Limiter",
+      "version": "1.0.0",
+      "description": "IRC-style transparent brickwall lookahead limiter with Threshold, Ceiling, Fast/Smooth character and true-peak clip protection.",
+      "url": "./plugins/master-maximizer/index.js",
+      "equivalents": [
+        "Ozone Maximizer",
+        "Mastering Limiter"
+      ]
+    },
+    {
+      "id": "serum-wave",
+      "name": "PocketProd SerumWave",
+      "vendor": "PocketProd Studio",
+      "category": "Instrument / Wavetable",
+      "version": "1.0.0",
+      "description": "Dual morphing wavetable polyphonic synth with 8-voice unison, sub oscillator, multi-mode filter, 3 envelopes, 3 tempo-synced LFOs and FX rack.",
+      "url": "./plugins/serum-wave/index.js",
+      "equivalents": [
+        "Serum",
+        "Serum 2"
+      ]
+    },
+    {
+      "id": "vital-spectral",
+      "name": "PocketProd VitalSpectral",
+      "vendor": "PocketProd Studio",
+      "category": "Instrument / Spectral Wavetable",
+      "version": "1.0.0",
+      "description": "Dual wavetable polyphonic synth with spectral warp modes, unison spread, dual filters and modulation routing.",
+      "url": "./plugins/vital-spectral/index.js",
+      "equivalents": [
+        "Vital"
+      ]
+    },
+    {
+      "id": "sylenth-analog-4",
+      "name": "PocketProd Sylenth Analog 4",
+      "vendor": "PocketProd Studio",
+      "category": "Instrument / Virtual Analog",
+      "version": "1.0.0",
+      "description": "Four-oscillator virtual analog polyphonic synth with Part A / Part B layers, resonant LP/BP/HP filters, Amp/Mod envelopes and step arpeggiator.",
+      "url": "./plugins/sylenth-analog-4/index.js",
+      "equivalents": [
+        "Sylenth1"
+      ]
+    },
+    {
+      "id": "surge-hybrid",
+      "name": "PocketProd SurgeHybrid",
+      "vendor": "PocketProd Studio",
+      "category": "Instrument / Hybrid",
+      "version": "1.0.0",
+      "description": "Dual-scene hybrid polyphonic synth with Classic, FM2, FM3 and Wavetable oscillators, dual state-variable filters and Waveshaper drive.",
+      "url": "./plugins/surge-hybrid/index.js",
+      "equivalents": [
+        "Surge XT"
+      ]
+    },
+    {
+      "id": "pigment-grain",
+      "name": "PocketProd PigmentGrain",
+      "vendor": "PocketProd Studio",
+      "category": "Instrument / Granular",
+      "version": "1.0.0",
+      "description": "Hybrid wavetable and granular polyphonic synth with stock/custom sample loading, grain cloud, analog sub-oscillator and dual filters.",
+      "url": "./plugins/pigment-grain/index.js",
+      "equivalents": [
+        "Pigments",
+        "Granular Synth"
+      ]
     }
   ]
 }

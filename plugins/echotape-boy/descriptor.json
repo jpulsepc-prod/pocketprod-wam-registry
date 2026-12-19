@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.echotape-boy",
+  "name": "PocketProd EchoTape Boy",
+  "vendor": "PocketProd Studio",
+  "description": "Tempo-synced stereo / ping-pong tape echo with note divisions, Tape Saturation, Wow/Flutter, Lo-Fi filter switch, Feedback and Mix.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "delay",
+    "echo",
+    "tape",
+    "ping pong",
+    "echoboy",
+    "wow",
+    "flutter"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

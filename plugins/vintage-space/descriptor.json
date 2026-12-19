@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.vintage-space",
+  "name": "PocketProd VintageSpace",
+  "vendor": "PocketProd Studio",
+  "description": "Modulated 8-line FDN algorithmic reverb with Concert Hall, Plate, Chamber and Massive Warp modes, 1970s/1980s/Now color, Decay, Pre-Delay, Mod, EQ and Mix.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "reverb",
+    "hall",
+    "plate",
+    "chamber",
+    "fdn",
+    "valhalla",
+    "ambience"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

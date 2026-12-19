@@ -1,0 +1,31 @@
+{
+  "identifier": "com.riffbox.wam.sylenth-analog-4",
+  "name": "PocketProd Sylenth Analog 4",
+  "vendor": "PocketProd Studio",
+  "description": "Four-oscillator virtual analog polyphonic synth with Part A / Part B layers, resonant LP/BP/HP filters, Amp/Mod envelopes and step arpeggiator.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "instrument",
+    "synth",
+    "analog",
+    "virtual analog",
+    "arpeggiator",
+    "sylenth"
+  ],
+  "isInstrument": true,
+  "website": "",
+  "hasAudioInput": false,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": true,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

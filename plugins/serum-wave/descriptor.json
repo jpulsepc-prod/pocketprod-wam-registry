@@ -1,0 +1,31 @@
+{
+  "identifier": "com.riffbox.wam.serum-wave",
+  "name": "PocketProd SerumWave",
+  "vendor": "PocketProd Studio",
+  "description": "Dual morphing wavetable polyphonic synth with 8-voice unison, sub oscillator, multi-mode filter, 3 envelopes, 3 tempo-synced LFOs and FX rack.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "instrument",
+    "synth",
+    "wavetable",
+    "unison",
+    "serum",
+    "polyphonic"
+  ],
+  "isInstrument": true,
+  "website": "",
+  "hasAudioInput": false,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": true,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

@@ -1,0 +1,31 @@
+{
+  "identifier": "com.riffbox.wam.pigment-grain",
+  "name": "PocketProd PigmentGrain",
+  "vendor": "PocketProd Studio",
+  "description": "Hybrid wavetable and granular polyphonic synth with stock/custom sample loading, grain cloud, analog sub-oscillator and dual filters.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "instrument",
+    "synth",
+    "granular",
+    "wavetable",
+    "sample",
+    "pigments"
+  ],
+  "isInstrument": true,
+  "website": "",
+  "hasAudioInput": false,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": true,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

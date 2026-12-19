@@ -1,0 +1,31 @@
+{
+  "identifier": "com.riffbox.wam.vital-spectral",
+  "name": "PocketProd VitalSpectral",
+  "vendor": "PocketProd Studio",
+  "description": "Dual wavetable polyphonic synth with spectral warp modes, unison spread, dual filters and modulation routing.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "instrument",
+    "synth",
+    "wavetable",
+    "spectral",
+    "vital",
+    "polyphonic"
+  ],
+  "isInstrument": true,
+  "website": "",
+  "hasAudioInput": false,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": true,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}
