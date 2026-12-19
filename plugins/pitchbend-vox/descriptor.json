@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.pitchbend-vox",
+  "name": "PocketProd PitchBend Vox",
+  "vendor": "PocketProd Studio",
+  "description": "Zero-latency real-time Pitch and Formant shifter with 2 assignable LFO/envelope modulators for live pitch sweeps and Mix.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "vocal",
+    "pitch",
+    "formant",
+    "bender",
+    "lfo",
+    "envelope",
+    "shifter"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

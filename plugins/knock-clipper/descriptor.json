@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.knock-clipper",
+  "name": "PocketProd Knock Clipper",
+  "vendor": "PocketProd Studio",
+  "description": "Oversampled soft-knee clipper with Threshold, Softness/Knee, Input Drive and Ceiling plus a live transfer curve visualizer.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "clipper",
+    "soft clipper",
+    "saturation",
+    "soft knee",
+    "ceiling",
+    "drive",
+    "initial clipper"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

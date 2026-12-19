@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.altervox",
+  "name": "PocketProd AlterVox",
+  "vendor": "PocketProd Studio",
+  "description": "PSOLA/granular Pitch (-12 to +12 st) and Formant (-12 to +12 st) shifter with Quantize / Robot pitch-lock mode, tube Drive and Mix.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "vocal",
+    "pitch",
+    "formant",
+    "alterboy",
+    "robot",
+    "quantize",
+    "shifter"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

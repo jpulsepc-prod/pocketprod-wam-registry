@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.decap-drive",
+  "name": "PocketProd Decap Drive",
+  "vendor": "PocketProd Studio",
+  "description": "Oversampled analog saturation with five A/E/N/T/P console and tube styles, Drive, Punish +20 dB, Thump, Tone tilt and Mix.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "saturation",
+    "analog",
+    "drive",
+    "distortion",
+    "tube",
+    "console",
+    "decapitator"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

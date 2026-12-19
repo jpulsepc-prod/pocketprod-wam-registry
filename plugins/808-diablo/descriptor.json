@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.808-diablo",
+  "name": "PocketProd 808 Diablo",
+  "vendor": "PocketProd Studio",
+  "description": "Dual-envelope transient designer with Punch attack boost, Sustain body, selectable Soft/Hard 808 clipper and Sub Boost.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "808",
+    "transient",
+    "punch",
+    "sustain",
+    "clipper",
+    "sub",
+    "diablo"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

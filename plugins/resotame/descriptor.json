@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.resotame",
+  "name": "PocketProd ResoTame",
+  "vendor": "PocketProd Studio",
+  "description": "Multi-band FFT dynamic resonance suppressor that attenuates harsh 2-10 kHz peaks with Depth, Sharpness, Selectivity and a live suppression curve graph.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "resonance",
+    "suppressor",
+    "soothe",
+    "dynamic eq",
+    "fft",
+    "harsh",
+    "de-ess"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

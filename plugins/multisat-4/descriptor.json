@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.multisat-4",
+  "name": "PocketProd MultiSat 4",
+  "vendor": "PocketProd Studio",
+  "description": "Four-band crossover distortion and saturation with per-band Drive, Dynamics, Level and Warm Tape, Clean Tube, Crunch or Destroy style.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "multiband",
+    "saturation",
+    "distortion",
+    "crossover",
+    "saturn",
+    "dynamics",
+    "creative"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

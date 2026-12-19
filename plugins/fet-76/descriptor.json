@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.fet-76",
+  "name": "PocketProd FET-76 Limiter",
+  "vendor": "PocketProd Studio",
+  "description": "Ultra-fast FET compressor with Input, Output, 20-800 us Attack, 50-1100 ms Release, 4:1 to 20:1 plus ALL ratio buttons and needle GR meter.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "compressor",
+    "fet",
+    "limiter",
+    "1176",
+    "dynamics",
+    "attack",
+    "release"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

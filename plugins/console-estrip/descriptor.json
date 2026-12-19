@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.console-estrip",
+  "name": "PocketProd Console E-Strip",
+  "vendor": "PocketProd Studio",
+  "description": "Complete mixing strip with HPF/LPF filters, 4-band parametric console EQ (LF, LMF, HMF, HF) and a smooth VCA Compressor/Gate.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "channel strip",
+    "console",
+    "eq",
+    "compressor",
+    "gate",
+    "vca",
+    "ssl"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

@@ -1,0 +1,33 @@
+{
+  "identifier": "com.riffbox.wam.warmth-iv",
+  "name": "PocketProd Warmth IV",
+  "vendor": "PocketProd Studio",
+  "description": "Dynamic asymmetric saturation with Drive, Asym Mix, frequency-dependent Response harmonic bias and Output Trim.",
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "thumbnail": "",
+  "keywords": [
+    "effect",
+    "saturation",
+    "warmth",
+    "asymmetric",
+    "dynamic",
+    "ivgi",
+    "harmonics",
+    "analog"
+  ],
+  "isInstrument": false,
+  "website": "",
+  "hasAudioInput": true,
+  "hasAudioOutput": true,
+  "hasAutomationInput": true,
+  "hasAutomationOutput": false,
+  "hasMidiInput": false,
+  "hasMidiOutput": false,
+  "hasOscInput": false,
+  "hasOscOutput": false,
+  "hasSysexInput": false,
+  "hasSysexOutput": false,
+  "hasMpeInput": false,
+  "hasMpeOutput": false
+}

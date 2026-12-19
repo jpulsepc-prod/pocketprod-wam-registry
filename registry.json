@@ -655,6 +655,161 @@
         "Looperator",
         "Glitch"
       ]
+    },
+    {
+      "id": "knock-clipper",
+      "name": "PocketProd Knock Clipper",
+      "vendor": "PocketProd Studio",
+      "category": "Saturation / Clipper",
+      "version": "1.0.0",
+      "description": "Oversampled soft-knee clipper with Threshold, Softness/Knee, Input Drive and Ceiling plus a live transfer curve visualizer.",
+      "url": "./plugins/knock-clipper/index.js",
+      "equivalents": [
+        "Soft Clipper",
+        "Initial Clipper"
+      ]
+    },
+    {
+      "id": "808-diablo",
+      "name": "PocketProd 808 Diablo",
+      "vendor": "PocketProd Studio",
+      "category": "Dynamics / Transient Shaper",
+      "version": "1.0.0",
+      "description": "Dual-envelope transient designer with Punch attack boost, Sustain body, selectable Soft/Hard 808 clipper and Sub Boost.",
+      "url": "./plugins/808-diablo/index.js",
+      "equivalents": [
+        "Diablo",
+        "Transient Shaper"
+      ]
+    },
+    {
+      "id": "decap-drive",
+      "name": "PocketProd Decap Drive",
+      "vendor": "PocketProd Studio",
+      "category": "Saturation / Analog Drive",
+      "version": "1.0.0",
+      "description": "Oversampled analog saturation with five A/E/N/T/P console and tube styles, Drive, Punish +20 dB, Thump, Tone tilt and Mix.",
+      "url": "./plugins/decap-drive/index.js",
+      "equivalents": [
+        "Decapitator",
+        "Soundtoys"
+      ]
+    },
+    {
+      "id": "multisat-4",
+      "name": "PocketProd MultiSat 4",
+      "vendor": "PocketProd Studio",
+      "category": "Saturation / Multiband",
+      "version": "1.0.0",
+      "description": "Four-band crossover distortion and saturation with per-band Drive, Dynamics, Level and Warm Tape, Clean Tube, Crunch or Destroy style.",
+      "url": "./plugins/multisat-4/index.js",
+      "equivalents": [
+        "Saturn 2",
+        "Multiband Distortion"
+      ]
+    },
+    {
+      "id": "warmth-iv",
+      "name": "PocketProd Warmth IV",
+      "vendor": "PocketProd Studio",
+      "category": "Saturation / Dynamic",
+      "version": "1.0.0",
+      "description": "Dynamic asymmetric saturation with Drive, Asym Mix, frequency-dependent Response harmonic bias and Output Trim.",
+      "url": "./plugins/warmth-iv/index.js",
+      "equivalents": [
+        "IVGI",
+        "Dynamic Saturation"
+      ]
+    },
+    {
+      "id": "air-sheen",
+      "name": "PocketProd Air Sheen",
+      "vendor": "PocketProd Studio",
+      "category": "EQ / Exciter",
+      "version": "1.0.0",
+      "description": "Dual-band high-frequency harmonic exciter with large Mid Air and High Air presence knobs plus Trim.",
+      "url": "./plugins/air-sheen/index.js",
+      "equivalents": [
+        "Fresh Air",
+        "Vocal Exciter"
+      ]
+    },
+    {
+      "id": "fet-76",
+      "name": "PocketProd FET-76 Limiter",
+      "vendor": "PocketProd Studio",
+      "category": "Compressor / FET",
+      "version": "1.0.0",
+      "description": "Ultra-fast FET compressor with Input, Output, 20-800 us Attack, 50-1100 ms Release, 4:1 to 20:1 plus ALL ratio buttons and needle GR meter.",
+      "url": "./plugins/fet-76/index.js",
+      "equivalents": [
+        "1176",
+        "FET Compressor"
+      ]
+    },
+    {
+      "id": "voxfront",
+      "name": "PocketProd VoxFront",
+      "vendor": "PocketProd Studio",
+      "category": "Dynamics / Vocal",
+      "version": "1.0.0",
+      "description": "Clean 3-slider vocal dynamics processor with Gate, Comp, automatic makeup gain, Gain ceiling and center attenuation metering.",
+      "url": "./plugins/voxfront/index.js",
+      "equivalents": [
+        "R-Vox",
+        "Vocal Compressor"
+      ]
+    },
+    {
+      "id": "console-estrip",
+      "name": "PocketProd Console E-Strip",
+      "vendor": "PocketProd Studio",
+      "category": "Channel Strip / Console",
+      "version": "1.0.0",
+      "description": "Complete mixing strip with HPF/LPF filters, 4-band parametric console EQ (LF, LMF, HMF, HF) and a smooth VCA Compressor/Gate.",
+      "url": "./plugins/console-estrip/index.js",
+      "equivalents": [
+        "SSL E-Channel",
+        "Channel Strip"
+      ]
+    },
+    {
+      "id": "resotame",
+      "name": "PocketProd ResoTame",
+      "vendor": "PocketProd Studio",
+      "category": "EQ / Resonance Suppressor",
+      "version": "1.0.0",
+      "description": "Multi-band FFT dynamic resonance suppressor that attenuates harsh 2-10 kHz peaks with Depth, Sharpness, Selectivity and a live suppression curve graph.",
+      "url": "./plugins/resotame/index.js",
+      "equivalents": [
+        "Soothe2",
+        "Resonance Suppressor"
+      ]
+    },
+    {
+      "id": "altervox",
+      "name": "PocketProd AlterVox",
+      "vendor": "PocketProd Studio",
+      "category": "Pitch & Vocal",
+      "version": "1.0.0",
+      "description": "PSOLA/granular Pitch (-12 to +12 st) and Formant (-12 to +12 st) shifter with Quantize / Robot pitch-lock mode, tube Drive and Mix.",
+      "url": "./plugins/altervox/index.js",
+      "equivalents": [
+        "Little AlterBoy",
+        "Formant Shifter"
+      ]
+    },
+    {
+      "id": "pitchbend-vox",
+      "name": "PocketProd PitchBend Vox",
+      "vendor": "PocketProd Studio",
+      "category": "Pitch & Vocal",
+      "version": "1.0.0",
+      "description": "Zero-latency real-time Pitch and Formant shifter with 2 assignable LFO/envelope modulators for live pitch sweeps and Mix.",
+      "url": "./plugins/pitchbend-vox/index.js",
+      "equivalents": [
+        "Vocal Bender"
+      ]
     }
   ]
 }
