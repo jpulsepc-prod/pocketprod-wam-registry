@@ -1,32 +1,49 @@
-// plugins-src/studio-gui.js
+// src/audio/wamGuiKit.ts
 var clamp01 = (value) => Math.max(0, Math.min(1, value));
-var normExp = (x, e) => e === 0 ? x : Math.pow(x, Math.pow(1.5, -e));
-var denormExp = (x, e) => e === 0 ? x : Math.pow(x, Math.pow(1.5, e));
+var clamp = (value, lo, hi) => value < lo ? lo : value > hi ? hi : value;
+function ensureGuiStyles(id, css) {
+  if (typeof document === "undefined") return null;
+  let el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement("style");
+    el.id = id;
+    el.textContent = css;
+    (document.head || document.documentElement).appendChild(el);
+  }
+  return el;
+}
 function normalizeParam(info, value) {
   if (!Number.isFinite(value)) return 0;
-  const exponent = Number.isFinite(info.exponent) ? info.exponent : 0;
-  if (info.minValue === 0 && info.maxValue === 1) return clamp01(normExp(value, exponent));
-  const scaled = (value - info.minValue) / (info.maxValue - info.minValue);
-  return clamp01(normExp(Number.isFinite(scaled) ? scaled : 0, exponent));
+  const exponent = Number.isFinite(info.exponent) ? Number(info.exponent) : 0;
+  const min = Number.isFinite(info.minValue) ? Number(info.minValue) : 0;
+  const max = Number.isFinite(info.maxValue) ? Number(info.maxValue) : 1;
+  const normExp = (x) => exponent === 0 ? x : Math.pow(x, Math.pow(1.5, -exponent));
+  if (min === 0 && max === 1) return clamp01(normExp(value));
+  const scaled = (value - min) / (max - min || 1);
+  return clamp01(normExp(Number.isFinite(scaled) ? scaled : 0));
 }
 function denormalizeParam(info, normalized) {
   const n = clamp01(normalized);
-  const exponent = Number.isFinite(info.exponent) ? info.exponent : 0;
-  const raw = info.minValue === 0 && info.maxValue === 1 ? denormExp(n, exponent) : denormExp(n, exponent) * (info.maxValue - info.minValue) + info.minValue;
-  const step = Number.isFinite(info.discreteStep) && info.discreteStep > 0 ? info.discreteStep : 0;
+  const exponent = Number.isFinite(info.exponent) ? Number(info.exponent) : 0;
+  const min = Number.isFinite(info.minValue) ? Number(info.minValue) : 0;
+  const max = Number.isFinite(info.maxValue) ? Number(info.maxValue) : 1;
+  const denormExp = (x) => exponent === 0 ? x : Math.pow(x, Math.pow(1.5, exponent));
+  const raw = min === 0 && max === 1 ? denormExp(n) : denormExp(n) * (max - min) + min;
+  const step = Number.isFinite(info.discreteStep) && Number(info.discreteStep) > 0 ? Number(info.discreteStep) : 0;
   let value = raw;
-  if (step > 0) {
-    value = info.minValue + Math.round((raw - info.minValue) / step) * step;
-  }
-  return Math.min(info.maxValue, Math.max(info.minValue, value));
+  if (step > 0) value = min + Math.round((raw - min) / step) * step;
+  return clamp(value, min, max);
 }
 function formatParam(info, value) {
   if (typeof info.format === "function") return info.format(value);
   if (info.type === "boolean") return value >= 0.5 ? "On" : "Off";
   if (Array.isArray(info.choices) && info.choices.length > 0) {
-    return info.choices[Math.round(value - info.minValue)] ?? String(Math.round(value));
+    const min2 = Number.isFinite(info.minValue) ? Number(info.minValue) : 0;
+    return info.choices[Math.round(value - min2)] ?? String(Math.round(value));
   }
-  const range = info.maxValue - info.minValue;
+  const min = Number.isFinite(info.minValue) ? Number(info.minValue) : 0;
+  const max = Number.isFinite(info.maxValue) ? Number(info.maxValue) : 1;
+  const range = max - min;
   const absValue = Math.abs(value);
   let decimals = 2;
   if (range >= 500) decimals = 0;
@@ -37,139 +54,593 @@ function formatParam(info, value) {
   if (text.includes(".")) text = text.replace(/0+$/, "").replace(/\.$/, "");
   return info.units ? `${text} ${info.units}` : text;
 }
-function studioPanel(title, accent, tagline) {
-  const root = document.createElement("div");
-  root.className = "pp-studio-gui";
-  root.style.cssText = [
-    "display:flex",
-    "flex-direction:column",
-    "gap:8px",
-    "width:100%",
-    "min-width:0",
-    "padding:10px 11px 11px",
-    "border-radius:11px",
-    "border:1px solid rgba(255,255,255,0.09)",
-    "background:linear-gradient(180deg, rgba(33,42,58,0.96), rgba(17,23,33,0.98))",
-    "box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 6px 16px rgba(0,0,0,0.28)",
-    "color:#f2ede2",
-    'font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif',
-    "box-sizing:border-box"
-  ].join(";");
-  const header = document.createElement("div");
-  header.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0;";
-  const titleWrap = document.createElement("span");
-  titleWrap.style.cssText = `display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${accent};white-space:nowrap;`;
-  const dot = document.createElement("span");
-  dot.style.cssText = `width:6px;height:6px;border-radius:50%;background:${accent};box-shadow:0 0 8px ${accent};flex:none;`;
-  titleWrap.append(dot, document.createTextNode(title));
-  const brand = document.createElement("span");
-  brand.style.cssText = "flex:none;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#7e8aa0;white-space:nowrap;";
-  brand.textContent = "PocketProd \xB7 WAM 2.0";
-  header.append(titleWrap, brand);
-  root.appendChild(header);
-  if (tagline) {
-    const line = document.createElement("div");
-    line.style.cssText = "margin-top:-3px;font-size:9.5px;line-height:1.3;color:#8d98ab;";
-    line.textContent = tagline;
-    root.appendChild(line);
-  }
-  return root;
+function sendParameter(node, id, value) {
+  if (!node || typeof node.setParameterValues !== "function" || !id) return;
+  Promise.resolve(node.setParameterValues({ [id]: { id, value, normalized: false } })).catch(() => void 0);
 }
-function sectionLabel(text, accent) {
-  const el = document.createElement("div");
-  el.style.cssText = `display:flex;align-items:center;gap:6px;margin-top:2px;font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:${accent};`;
+function centeredText(text) {
+  const el = document.createElement("span");
   el.textContent = text;
   return el;
 }
-function sliderRow(node, info, initial, accent, options = {}) {
-  const row = document.createElement("div");
-  row.style.cssText = `display:flex;flex-direction:column;gap:3px;min-width:0;${options.grow ? "flex:1 1 0;" : ""}`;
-  const top = document.createElement("div");
-  top.style.cssText = "display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;";
-  const label = document.createElement("label");
-  label.style.cssText = "flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:600;color:#f2ede2;";
-  label.textContent = info.label || info.id;
-  const valueEl = document.createElement("span");
-  valueEl.style.cssText = 'flex:none;white-space:nowrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;color:#aab4c5;';
-  valueEl.textContent = formatParam(info, initial);
-  top.append(label, valueEl);
-  const input = document.createElement("input");
-  input.type = "range";
-  input.min = "0";
-  input.max = "1";
-  const step = Number.isFinite(info.discreteStep) && info.discreteStep > 0 && info.maxValue > info.minValue ? Math.max(1e-3, Math.min(0.25, info.discreteStep / (info.maxValue - info.minValue))) : 1e-3;
-  input.step = String(step);
-  input.value = String(normalizeParam(info, initial));
-  input.setAttribute("aria-label", info.label || info.id);
-  input.style.cssText = `width:100%;min-width:0;height:26px;margin:0;accent-color:${accent};cursor:pointer;touch-action:pan-y;`;
-  const entry = { info, input, valueEl, value: initial };
-  input.addEventListener("input", () => {
-    const value = denormalizeParam(info, parseFloat(input.value) || 0);
-    entry.value = value;
-    valueEl.textContent = formatParam(info, value);
-    const payload = { [info.id]: { id: info.id, value, normalized: false } };
-    Promise.resolve(node.setParameterValues(payload)).catch(() => void 0);
+var BASE_CSS = `
+.pp-wgk {
+  --wgk-ink: #e8eef7;
+  --wgk-ink-soft: #8c98ab;
+  --wgk-line: rgba(255, 255, 255, 0.09);
+  --wgk-inset: rgba(2, 5, 9, 0.38);
+  --wgk-value-bg: rgba(0, 0, 0, 0.36);
+  --wgk-accent: #22d3ee;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 15px 13px 13px;
+  border-radius: 16px;
+  border: 1px solid var(--wgk-line);
+  color: var(--wgk-ink);
+  font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.45), 0 10px 24px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.pp-wgk *, .pp-wgk *::before, .pp-wgk *::after { box-sizing: border-box; }
+.pp-wgk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.035) 16%, transparent 34%, rgba(255,255,255,0.025) 68%, transparent 82%);
+  opacity: 0.7;
+}
+.pp-wgk--obsidian {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0 1px, rgba(0,0,0,0.06) 1px 2px, transparent 2px 4px),
+    radial-gradient(120% 90% at 18% 0%, rgba(52, 78, 98, 0.24), transparent 55%),
+    linear-gradient(155deg, #161b22 0%, #080a0e 46%, #10141b 78%, #06080b 100%);
+  --wgk-line: rgba(255,255,255,0.09);
+}
+.pp-wgk--black {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 1px, rgba(0,0,0,0.07) 1px 3px),
+    radial-gradient(130% 90% at 20% 0%, rgba(88, 96, 110, 0.16), transparent 50%),
+    linear-gradient(160deg, #17191d 0%, #090a0c 52%, #101216 100%);
+  --wgk-line: rgba(255,255,255,0.08);
+}
+.pp-wgk--aluminum {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.24) 0 1px, rgba(0,0,0,0.045) 1px 2px, rgba(255,255,255,0.08) 2px 3px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, rgba(0,0,0,0.025) 1px 3px),
+    linear-gradient(180deg, #f0ede4 0%, #d6d2c6 27%, #bdb8aa 54%, #9f9a8c 81%, #8c887c 100%);
+  --wgk-ink: #24231f;
+  --wgk-ink-soft: #4f4a40;
+  --wgk-line: rgba(40, 36, 28, 0.35);
+  --wgk-inset: rgba(40, 36, 28, 0.16);
+  --wgk-value-bg: rgba(28, 25, 20, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 4px rgba(0,0,0,0.3), 0 10px 24px rgba(0,0,0,0.4);
+}
+.pp-wgk--silver {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.26) 0 1px, rgba(0,0,0,0.05) 1px 2px, rgba(255,255,255,0.09) 2px 4px),
+    linear-gradient(180deg, #eceff3 0%, #cdd2da 30%, #aeb5c0 61%, #8d95a2 86%, #7b8390 100%);
+  --wgk-ink: #0f1c33;
+  --wgk-ink-soft: #3d4d68;
+  --wgk-line: rgba(12, 25, 48, 0.28);
+  --wgk-inset: rgba(8, 20, 42, 0.14);
+  --wgk-value-bg: rgba(9, 19, 39, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -2px 4px rgba(0,0,0,0.32), 0 10px 24px rgba(0,0,0,0.42);
+}
+.pp-wgk--slate {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, rgba(0,0,0,0.05) 1px 3px),
+    linear-gradient(180deg, #2b333e 0%, #1a2029 40%, #10151c 100%);
+  --wgk-line: rgba(255,255,255,0.09);
+}
+.pp-wgk--purple {
+  background:
+    radial-gradient(120% 100% at 15% 0%, rgba(124, 58, 237, 0.26), transparent 54%),
+    radial-gradient(100% 85% at 92% 10%, rgba(34, 211, 238, 0.14), transparent 58%),
+    linear-gradient(155deg, #211636 0%, #0e0a18 48%, #171126 100%);
+  --wgk-line: rgba(196, 181, 253, 0.2);
+}
+.pp-wgk--glass {
+  background:
+    radial-gradient(100% 85% at 50% 0%, rgba(76, 29, 149, 0.22), transparent 62%),
+    linear-gradient(180deg, rgba(15, 18, 30, 0.7), rgba(4, 6, 12, 0.92));
+  --wgk-line: rgba(167, 139, 250, 0.2);
+}
+.pp-wgk--console {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, rgba(0,0,0,0.05) 1px 2px, transparent 2px 4px),
+    linear-gradient(180deg, #34312c 0%, #211f1c 34%, #171614 100%);
+  --wgk-line: rgba(255,255,255,0.1);
+}
+.pp-wgk--borderless {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.pp-wgk--borderless::before { display: none; }
+.pp-wgk--borderless .pp-wgk-screw { display: none; }
+.pp-wgk-screw {
+  position: absolute;
+  z-index: 3;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1eee6, #8c8a82 52%, #3d3a35);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), 0 1px 2px rgba(0,0,0,0.55);
+  pointer-events: none;
+  opacity: 0.85;
+}
+.pp-wgk-screw::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 3.4px;
+  height: 1.2px;
+  background: rgba(25, 24, 22, 0.7);
+  transform: rotate(-28deg);
+}
+.pp-wgk-screw--tl { top: 6px; left: 6px; }
+.pp-wgk-screw--tr { top: 6px; right: 6px; }
+.pp-wgk-screw--bl { bottom: 6px; left: 6px; }
+.pp-wgk-screw--br { bottom: 6px; right: 6px; }
+.pp-wgk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3px 10px;
+  min-width: 0;
+}
+.pp-wgk-title-wrap { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 130px; }
+.pp-wgk-kicker { font-size: 7.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--wgk-ink-soft); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-wgk-title { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-size: 21px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.1; color: var(--wgk-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-wgk-title-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--wgk-accent); box-shadow: 0 0 10px var(--wgk-accent); }
+.pp-wgk-subtitle { flex: 0 1 auto; max-width: 100%; font-size: 8px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wgk-accent); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+.pp-wgk-tagline { margin-top: -3px; font-size: 9px; line-height: 1.35; color: var(--wgk-ink-soft); }
+.pp-wgk-body { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.pp-wgk-section { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 8px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wgk-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-wgk-section::after { content: ""; flex: 1 1 auto; min-width: 12px; height: 1px; background: linear-gradient(90deg, var(--wgk-line), transparent); }
+.pp-wgk-panel { min-width: 0; padding: 8px; border-radius: 11px; border: 1px solid var(--wgk-line); background: var(--wgk-inset); box-shadow: inset 0 1px 0 rgba(255,255,255,0.05); }
+.pp-wgk-panel--navy { border-color: rgba(56, 189, 248, 0.3); background: radial-gradient(120% 120% at 20% 0%, #172b4d 0%, #0a162b 54%, #050c19 100%); color: #e2edff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -2px 6px rgba(0,0,0,0.55), 0 3px 8px rgba(0,0,0,0.35); }
+.pp-wgk-grid { display: grid; grid-template-columns: repeat(var(--wgk-cols, 2), minmax(0, 1fr)); gap: var(--wgk-gap, 8px); align-items: start; min-width: 0; }
+@media (max-width: 330px) {
+  .pp-wgk-grid[data-narrow="true"] { grid-template-columns: repeat(var(--wgk-narrow, 1), minmax(0, 1fr)); }
+}
+.pp-wgk-knob { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; min-width: 0; user-select: none; -webkit-user-select: none; }
+.pp-wgk-knob-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wgk-ink-soft); line-height: 1.25; }
+.pp-wgk-knob-stage { width: 100%; max-width: var(--wgk-knob-size, 72px); aspect-ratio: 1 / 1; border-radius: 50%; touch-action: none; cursor: ns-resize; outline: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35)); }
+.pp-wgk-knob-stage:focus-visible { box-shadow: 0 0 0 2px var(--wgk-accent), 0 0 12px var(--wgk-accent); }
+.pp-wgk-knob-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pp-wgk-knob-value { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 5px; border-radius: 4px; background: var(--wgk-value-bg); color: var(--wgk-accent); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; font-weight: 700; line-height: 1.4; text-align: center; box-shadow: inset 0 1px 2px rgba(0,0,0,0.45); }
+.pp-wgk-fader { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; user-select: none; -webkit-user-select: none; }
+.pp-wgk-fader-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wgk-ink-soft); line-height: 1.25; }
+.pp-wgk-fader-stage { position: relative; width: 46px; max-width: 100%; height: var(--wgk-fader-h, 160px); border-radius: 12px; border: 1px solid var(--wgk-line); background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(255,255,255,0.04) 50%, rgba(0,0,0,0.35)); box-shadow: inset 0 2px 6px rgba(0,0,0,0.55); touch-action: none; cursor: ns-resize; outline: none; }
+.pp-wgk-fader-stage:focus-visible { box-shadow: 0 0 0 2px var(--wgk-accent), inset 0 2px 6px rgba(0,0,0,0.55); }
+.pp-wgk-fader-slot { position: absolute; left: 50%; top: 12px; bottom: 12px; width: 5px; margin-left: -2.5px; border-radius: 3px; background: #06080c; box-shadow: inset 0 1px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08); overflow: hidden; }
+.pp-wgk-fader-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; border-radius: 3px; background: linear-gradient(0deg, var(--wgk-accent), color-mix(in srgb, var(--wgk-accent) 38%, #0b1220)); box-shadow: 0 0 10px var(--wgk-accent); opacity: 0.85; }
+.pp-wgk-fader-ticks { position: absolute; inset: 10px 4px; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 14px, var(--wgk-line) 14px 15px); opacity: 0.55; }
+.pp-wgk-fader-thumb { position: absolute; left: 50%; width: 36px; height: 22px; margin-left: -18px; margin-bottom: -11px; bottom: 50%; border-radius: 6px; border: 1px solid rgba(255,255,255,0.28); background: linear-gradient(180deg, #f0f3f7 0%, #a9b1bc 38%, #4d5663 46%, #2a3039 62%, #6a7480 100%); box-shadow: 0 3px 7px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.65); pointer-events: none; }
+.pp-wgk-fader-thumb::after { content: ""; position: absolute; left: 7px; right: 7px; top: 10px; height: 2px; border-radius: 1px; background: var(--wgk-accent); box-shadow: 0 0 7px var(--wgk-accent); }
+.pp-wgk-fader-value { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 5px; border-radius: 4px; background: var(--wgk-value-bg); color: var(--wgk-accent); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; font-weight: 700; line-height: 1.4; text-align: center; }
+.pp-wgk-switch { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pp-wgk-switch-label { font-size: 8px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wgk-ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-wgk-switch-btn { display: flex; align-items: center; justify-content: space-between; gap: 7px; width: 100%; min-width: 0; min-height: 38px; padding: 5px 8px; border-radius: 9px; border: 1px solid var(--wgk-line); background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(0,0,0,0.24)); color: var(--wgk-ink); font-family: inherit; cursor: pointer; touch-action: manipulation; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 2px 4px rgba(0,0,0,0.28); }
+.pp-wgk-switch-btn:focus-visible { outline: 2px solid var(--wgk-accent); outline-offset: 2px; }
+.pp-wgk-switch-rail { position: relative; flex: none; width: 40px; height: 21px; border-radius: 999px; background: linear-gradient(180deg, #10141b, #262d38); box-shadow: inset 0 2px 4px rgba(0,0,0,0.7), 0 1px 0 rgba(255,255,255,0.12); transition: background 140ms ease, box-shadow 140ms ease; }
+.pp-wgk-switch-knob { position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #b6bdc8 55%, #535c69); box-shadow: 0 2px 4px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.8); transition: transform 140ms ease; }
+.pp-wgk-switch-btn[aria-checked="true"] .pp-wgk-switch-knob { transform: translateX(19px); }
+.pp-wgk-switch-btn[aria-checked="true"] .pp-wgk-switch-rail { background: color-mix(in srgb, var(--wgk-accent) 55%, #0a1320); box-shadow: inset 0 2px 4px rgba(0,0,0,0.45), 0 0 9px color-mix(in srgb, var(--wgk-accent) 48%, transparent); }
+.pp-wgk-switch-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wgk-ink); }
+.pp-wgk-btns { display: grid; grid-template-columns: repeat(var(--wgk-btn-cols, 2), minmax(0, 1fr)); gap: 4px; min-width: 0; }
+.pp-wgk-btn { min-width: 0; min-height: 34px; padding: 0 4px; border-radius: 8px; border: 1px solid var(--wgk-line); background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(0,0,0,0.2)); color: var(--wgk-ink-soft); font-family: inherit; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; touch-action: manipulation; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 2px 4px rgba(0,0,0,0.24); }
+.pp-wgk-btn:focus-visible { outline: 2px solid var(--wgk-accent); outline-offset: 1px; }
+.pp-wgk-btns--pill .pp-wgk-btn { border-radius: 999px; }
+.pp-wgk-btns--key .pp-wgk-btn { min-height: 31px; border-radius: 6px; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.pp-wgk-btns--push .pp-wgk-btn { min-height: 41px; border-radius: 5px; padding: 0 2px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; letter-spacing: 0.02em; border-color: rgba(255,255,255,0.16); background: linear-gradient(180deg, #3a3f47 0%, #1c2026 45%, #0d0f12 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 3px 5px rgba(0,0,0,0.55); }
+.pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] { background: linear-gradient(180deg, color-mix(in srgb, var(--wgk-accent) 72%, #fff 8%), color-mix(in srgb, var(--wgk-accent) 52%, #000 25%)); border-color: var(--wgk-accent); color: #061018; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 0 12px color-mix(in srgb, var(--wgk-accent) 55%, transparent); }
+.pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] span { color: #061018; }
+.pp-wgk-ledmeter { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.pp-wgk-ledmeter-label { font-size: 7.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wgk-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pp-wgk-ledmeter-track { display: flex; gap: 2px; padding: 3px; border-radius: 5px; border: 1px solid var(--wgk-line); background: rgba(0,0,0,0.46); box-shadow: inset 0 2px 5px rgba(0,0,0,0.7); }
+.pp-wgk-ledmeter--vertical .pp-wgk-ledmeter-track { flex-direction: column-reverse; width: var(--wgk-led-w, 18px); }
+.pp-wgk-ledmeter--vertical .pp-wgk-led { width: 100%; height: 4px; border-radius: 1px; }
+.pp-wgk-ledmeter--horizontal .pp-wgk-ledmeter-track { flex-direction: row; height: var(--wgk-led-h, 14px); }
+.pp-wgk-ledmeter--horizontal .pp-wgk-led { flex: 1 1 0; min-width: 2px; height: 100%; border-radius: 1px; }
+`;
+var CAP_STOPS = {
+  obsidian: ["#556174", "#1c232d", "#06090d"],
+  black: ["#3a3f47", "#171a1f", "#040506"],
+  bakelite: ["#6a4934", "#2c1a10", "#0c0704"],
+  aluminum: ["#ffffff", "#cdd2d8", "#767e88"],
+  red: ["#ffb0a1", "#b72820", "#490b08"],
+  blue: ["#a8ddff", "#2063b6", "#081d3f"],
+  green: ["#a5f4b8", "#1e8a49", "#073318"],
+  navy: ["#6a82b1", "#152646", "#060c19"],
+  cream: ["#fff9ea", "#ddcba8", "#7e6e55"]
+};
+function polar(cx, cy, radius, deg) {
+  const rad = (deg - 90) * Math.PI / 180;
+  return { x: cx + Math.cos(rad) * radius, y: cy + Math.sin(rad) * radius };
+}
+function arcPath(cx, cy, radius, startDeg, endDeg) {
+  const start = polar(cx, cy, radius, startDeg);
+  const end = polar(cx, cy, radius, endDeg);
+  const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${radius} ${radius} 0 ${large} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+}
+function makeKnobSvg(cap, accent, pointerColor, uid) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("class", "pp-wgk-knob-svg");
+  svg.setAttribute("aria-hidden", "true");
+  const stops = CAP_STOPS[cap] || CAP_STOPS.obsidian;
+  const ticks = [];
+  for (let i = 0; i <= 12; i++) {
+    const deg = -135 + 270 * i / 12;
+    const major = i % 2 === 0;
+    const p0 = polar(50, 50, major ? 45.5 : 46.2, deg);
+    const p1 = polar(50, 50, major ? 49 : 48.2, deg);
+    ticks.push(`<line x1="${p0.x.toFixed(2)}" y1="${p0.y.toFixed(2)}" x2="${p1.x.toFixed(2)}" y2="${p1.y.toFixed(2)}" stroke="rgba(160,175,195,${major ? 0.42 : 0.22})" stroke-width="${major ? 1.5 : 1}" stroke-linecap="round"/>`);
+  }
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="wgk-body-${uid}" cx="34%" cy="28%" r="78%">
+        <stop offset="0%" stop-color="${stops[0]}"/>
+        <stop offset="46%" stop-color="${stops[1]}"/>
+        <stop offset="100%" stop-color="${stops[2]}"/>
+      </radialGradient>
+      <filter id="wgk-glow-${uid}" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="2.3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <circle cx="50" cy="50" r="41.5" fill="rgba(0,0,0,0.2)"/>
+    <g>${ticks.join("")}</g>
+    <path d="${arcPath(50, 50, 41.5, -135, 135)}" fill="none" stroke="rgba(140,155,175,0.24)" stroke-width="4" stroke-linecap="round"/>
+    <path class="pp-wgk-knob-arc-glow" d="" fill="none" stroke="${accent}" stroke-width="5.2" stroke-linecap="round" filter="url(#wgk-glow-${uid})" opacity="0.72"/>
+    <path class="pp-wgk-knob-arc" d="" fill="none" stroke="${accent}" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="29" fill="rgba(0,0,0,0.45)"/>
+    <circle cx="50" cy="50" r="27.5" fill="url(#wgk-body-${uid})" stroke="rgba(0,0,0,0.6)" stroke-width="1.2"/>
+    <circle cx="50" cy="50" r="27.5" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
+    <circle cx="50" cy="50" r="20.5" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="0.8"/>
+    <g class="pp-wgk-knob-pointer" transform="rotate(-135 50 50)">
+      <line x1="50" y1="25.5" x2="50" y2="36.5" stroke="${pointerColor}" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="50" cy="24.2" r="2.2" fill="${accent}"/>
+    </g>
+  `;
+  return svg;
+}
+function createFaceplate(options) {
+  ensureGuiStyles("pp-wgk-base", BASE_CSS);
+  const root = document.createElement("div");
+  root.className = `pp-wgk pp-wgk--${options.variant || "obsidian"}${options.borderless ? " pp-wgk--borderless" : ""}`;
+  if (options.accent) root.style.setProperty("--wgk-accent", options.accent);
+  if (options.screws !== false && !options.borderless) {
+    for (const corner of ["tl", "tr", "bl", "br"]) {
+      const screw = document.createElement("span");
+      screw.className = `pp-wgk-screw pp-wgk-screw--${corner}`;
+      root.appendChild(screw);
+    }
+  }
+  const header = document.createElement("div");
+  header.className = "pp-wgk-head";
+  const titleWrap = document.createElement("div");
+  titleWrap.className = "pp-wgk-title-wrap";
+  if (options.title) {
+    const kicker = document.createElement("span");
+    kicker.className = "pp-wgk-kicker";
+    kicker.textContent = options.brand || "PocketProd \xB7 WAM 2.0";
+    titleWrap.appendChild(kicker);
+  }
+  const titleEl = document.createElement("span");
+  titleEl.className = "pp-wgk-title";
+  const dot = document.createElement("span");
+  dot.className = "pp-wgk-title-dot";
+  const titleText = document.createElement("span");
+  titleText.textContent = options.title;
+  titleText.style.minWidth = "0";
+  titleText.style.overflow = "hidden";
+  titleText.style.textOverflow = "ellipsis";
+  titleEl.append(dot, titleText);
+  titleWrap.appendChild(titleEl);
+  header.appendChild(titleWrap);
+  if (options.subtitle) {
+    const subtitle = centeredText(options.subtitle);
+    subtitle.className = "pp-wgk-subtitle";
+    header.appendChild(subtitle);
+  }
+  root.appendChild(header);
+  let taglineEl = null;
+  if (options.tagline) {
+    taglineEl = document.createElement("div");
+    taglineEl.className = "pp-wgk-tagline";
+    taglineEl.textContent = options.tagline;
+    root.appendChild(taglineEl);
+  }
+  const body = document.createElement("div");
+  body.className = "pp-wgk-body";
+  root.appendChild(body);
+  return { root, body, header, titleEl, taglineEl };
+}
+function createGrid(columns = 2, options = {}) {
+  ensureGuiStyles("pp-wgk-base", BASE_CSS);
+  const grid = document.createElement("div");
+  grid.className = "pp-wgk-grid";
+  grid.style.setProperty("--wgk-cols", String(columns));
+  if (options.gap) grid.style.setProperty("--wgk-gap", options.gap);
+  if (options.narrowCols) {
+    grid.dataset.narrow = "true";
+    grid.style.setProperty("--wgk-narrow", String(options.narrowCols));
+  }
+  return grid;
+}
+function createPanel(className = "") {
+  ensureGuiStyles("pp-wgk-base", BASE_CSS);
+  const el = document.createElement("div");
+  el.className = `pp-wgk-panel${className ? ` ${className}` : ""}`;
+  return el;
+}
+var knobUid = 0;
+function createKnob(node, rawInfo, initialValue, options = {}) {
+  ensureGuiStyles("pp-wgk-base", BASE_CSS);
+  knobUid += 1;
+  const info = {
+    ...rawInfo || {},
+    id: rawInfo && typeof rawInfo.id === "string" && rawInfo.id || `param-${knobUid}`,
+    minValue: Number.isFinite(rawInfo?.minValue) ? rawInfo?.minValue : 0,
+    maxValue: Number.isFinite(rawInfo?.maxValue) ? rawInfo?.maxValue : 1,
+    defaultValue: Number.isFinite(rawInfo?.defaultValue) ? rawInfo?.defaultValue : 0
+  };
+  if (options.label) info.label = options.label;
+  if (options.format) info.format = options.format;
+  const accent = options.accent || "#22d3ee";
+  const size = options.size || 70;
+  const cap = options.cap || "obsidian";
+  const pointerColor = options.pointerColor || (cap === "aluminum" || cap === "cream" ? "#1b2028" : "#f1f5fb");
+  const label = info.label || info.id;
+  const wrap = document.createElement("div");
+  wrap.className = "pp-wgk-knob";
+  wrap.style.setProperty("--wgk-knob-size", `${size}px`);
+  wrap.style.setProperty("--wgk-accent", accent);
+  if (options.showLabel !== false) {
+    const labelEl = centeredText(label.toUpperCase());
+    labelEl.className = "pp-wgk-knob-label";
+    labelEl.title = label;
+    wrap.appendChild(labelEl);
+  }
+  const stage = document.createElement("div");
+  stage.className = "pp-wgk-knob-stage";
+  stage.tabIndex = 0;
+  stage.setAttribute("role", "slider");
+  stage.setAttribute("aria-label", label);
+  const svg = makeKnobSvg(cap, accent, pointerColor, knobUid);
+  stage.appendChild(svg);
+  wrap.appendChild(stage);
+  let valueEl = null;
+  if (options.showValue !== false) {
+    valueEl = centeredText("");
+    valueEl.className = "pp-wgk-knob-value";
+    wrap.appendChild(valueEl);
+  }
+  const arcEl = svg.querySelector(".pp-wgk-knob-arc");
+  const glowEl = svg.querySelector(".pp-wgk-knob-arc-glow");
+  const pointerEl = svg.querySelector(".pp-wgk-knob-pointer");
+  const min = Number(info.minValue);
+  const max = Number(info.maxValue);
+  const def = Number(info.defaultValue);
+  let value = denormalizeParam(info, normalizeParam(info, Number.isFinite(initialValue) ? initialValue : def));
+  const paint = () => {
+    const norm = normalizeParam(info, value);
+    const angle = -135 + norm * 270;
+    if (arcEl && glowEl) {
+      if (norm > 4e-3) {
+        const d = arcPath(50, 50, 41.5, -135, angle);
+        arcEl.setAttribute("d", d);
+        glowEl.setAttribute("d", d);
+        arcEl.style.opacity = "1";
+        glowEl.style.opacity = "0.7";
+      } else {
+        arcEl.setAttribute("d", "");
+        glowEl.setAttribute("d", "");
+      }
+    }
+    if (pointerEl) pointerEl.setAttribute("transform", `rotate(${angle.toFixed(2)} 50 50)`);
+    if (valueEl) valueEl.textContent = formatParam(info, value);
+    stage.setAttribute("aria-valuemin", String(min));
+    stage.setAttribute("aria-valuemax", String(max));
+    stage.setAttribute("aria-valuenow", String(value));
+    stage.setAttribute("aria-valuetext", formatParam(info, value));
+  };
+  const setValue = (next, write = false) => {
+    if (!Number.isFinite(next)) return;
+    const quant = denormalizeParam(info, normalizeParam(info, next));
+    if (!write && Math.abs(quant - value) < 1e-12) {
+      paint();
+      return;
+    }
+    value = quant;
+    paint();
+    if (write) {
+      if (options.onInput) options.onInput(value);
+      else sendParameter(node, info.id, value);
+    }
+  };
+  const changeNorm = (norm, write = false) => setValue(denormalizeParam(info, clamp01(norm)), write);
+  let drag = null;
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.button !== void 0 && event.button !== 0) return;
+    drag = { pointerId: event.pointerId, startY: event.clientY, startNorm: normalizeParam(info, value) };
+    try {
+      stage.setPointerCapture(event.pointerId);
+    } catch {
+    }
+    stage.style.cursor = "grabbing";
+    stage.focus({ preventScroll: true });
+    event.preventDefault();
   });
-  row.append(top, input);
+  stage.addEventListener("pointermove", (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const range = event.shiftKey ? 480 : 150;
+    changeNorm(drag.startNorm + (drag.startY - event.clientY) / range, true);
+  });
+  const endDrag = (event) => {
+    if (!drag || event && drag.pointerId !== event.pointerId) return;
+    drag = null;
+    stage.style.cursor = "ns-resize";
+  };
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("lostpointercapture", endDrag);
+  stage.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      const norm = normalizeParam(info, value);
+      const delta = (event.deltaY < 0 ? 1 : -1) * (event.shiftKey ? 8e-3 : 0.025);
+      changeNorm(norm + delta, true);
+    },
+    { passive: false }
+  );
+  stage.addEventListener("dblclick", () => setValue(def, true));
+  stage.addEventListener("keydown", (event) => {
+    let norm = normalizeParam(info, value);
+    if (event.key === "ArrowUp" || event.key === "ArrowRight") norm += event.shiftKey ? 0.1 : 0.02;
+    else if (event.key === "ArrowDown" || event.key === "ArrowLeft") norm -= event.shiftKey ? 0.1 : 0.02;
+    else if (event.key === "PageUp") norm += 0.1;
+    else if (event.key === "PageDown") norm -= 0.1;
+    else if (event.key === "Home") norm = 0;
+    else if (event.key === "End") norm = 1;
+    else return;
+    event.preventDefault();
+    changeNorm(norm, true);
+  });
+  paint();
   return {
-    el: row,
-    entry,
-    setValue(value) {
-      if (!Number.isFinite(value)) return;
-      entry.value = value;
-      if (document.activeElement !== input) input.value = String(normalizeParam(info, value));
-      valueEl.textContent = formatParam(info, value);
+    el: wrap,
+    info,
+    getValue: () => value,
+    setValue,
+    setFromCode: (next) => {
+      if (!Number.isFinite(next)) return;
+      value = denormalizeParam(info, normalizeParam(info, next));
+      paint();
     }
   };
 }
-function choiceRow(label, choices, activeIndex, accent, onPick) {
+function createSwitch(label, choices, initialIndex, options = {}) {
+  ensureGuiStyles("pp-wgk-base", BASE_CSS);
+  const accent = options.accent || "#22d3ee";
+  const list = choices.length ? choices : ["Off", "On"];
+  let index = clamp(Math.round(initialIndex), 0, list.length - 1);
   const wrap = document.createElement("div");
-  wrap.style.cssText = "display:flex;flex-direction:column;gap:3px;min-width:0;";
-  const head = document.createElement("span");
-  head.style.cssText = "font-size:10px;font-weight:600;color:#aab4c5;";
-  head.textContent = label;
-  wrap.appendChild(head);
-  const group = document.createElement("div");
-  group.style.cssText = "display:flex;gap:4px;flex-wrap:wrap;min-width:0;";
-  const buttons = [];
-  choices.forEach((choice, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = choice;
-    btn.style.cssText = [
-      "flex:1 1 44px",
-      "min-width:44px",
-      "min-height:30px",
-      "padding:0 8px",
-      "border-radius:8px",
-      "border:1px solid rgba(255,255,255,0.1)",
-      "background:rgba(255,255,255,0.04)",
-      "color:#aab4c5",
-      "font-family:inherit",
-      "font-size:10px",
-      "font-weight:700",
-      "cursor:pointer",
-      "touch-action:manipulation"
-    ].join(";");
-    const paint = (on) => {
-      btn.style.borderColor = on ? accent : "rgba(255,255,255,0.1)";
-      btn.style.background = on ? `color-mix(in srgb, ${accent} 22%, transparent)` : "rgba(255,255,255,0.04)";
-      btn.style.color = on ? "#fff" : "#aab4c5";
-      btn.setAttribute("aria-pressed", String(on));
-    };
-    paint(index === activeIndex);
-    btn.addEventListener("click", () => {
-      buttons.forEach((item, i) => item.paint(i === index));
-      onPick(index);
-    });
-    buttons.push({ btn, paint });
-    group.appendChild(btn);
+  wrap.className = "pp-wgk-switch";
+  wrap.style.setProperty("--wgk-accent", accent);
+  const labelEl = centeredText(label.toUpperCase());
+  labelEl.className = "pp-wgk-switch-label";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "pp-wgk-switch-btn";
+  btn.setAttribute("role", "switch");
+  btn.setAttribute("aria-label", options.ariaLabel || label);
+  const rail = document.createElement("span");
+  rail.className = "pp-wgk-switch-rail";
+  const knob = document.createElement("span");
+  knob.className = "pp-wgk-switch-knob";
+  rail.appendChild(knob);
+  const text = document.createElement("span");
+  text.className = "pp-wgk-switch-text";
+  btn.append(rail, text);
+  wrap.append(labelEl, btn);
+  const paint = () => {
+    const on = list.length === 2 ? index === 1 : index > 0;
+    btn.setAttribute("aria-checked", String(on));
+    text.textContent = list[index] || "";
+    const next = list.length === 2 ? list[1 - index] : list[(index + 1) % list.length];
+    btn.title = next ? `Switch to ${next}` : label;
+  };
+  btn.addEventListener("click", () => {
+    index = list.length === 2 ? 1 - index : (index + 1) % list.length;
+    paint();
+    if (options.onChange) options.onChange(index);
   });
-  wrap.appendChild(group);
+  paint();
   return {
     el: wrap,
-    setIndex(index) {
-      buttons.forEach((item, i) => item.paint(i === index));
+    getIndex: () => index,
+    setIndex: (next, fire = false) => {
+      const clamped = clamp(Math.round(next), 0, list.length - 1);
+      if (clamped === index) {
+        paint();
+        return;
+      }
+      index = clamped;
+      paint();
+      if (fire && options.onChange) options.onChange(index);
+    }
+  };
+}
+function createButtonRow(labels, initialIndex, options = {}) {
+  ensureGuiStyles("pp-wgk-base", BASE_CSS);
+  const accent = options.accent || "#22d3ee";
+  const row = document.createElement("div");
+  row.className = `pp-wgk-btns pp-wgk-btns--${options.variant || "segment"}`;
+  row.style.setProperty("--wgk-accent", accent);
+  const columns = Math.max(1, options.columns || labels.length || 1);
+  row.style.setProperty("--wgk-btn-cols", String(columns));
+  if (options.ariaLabel) row.setAttribute("role", "group");
+  if (options.ariaLabel) row.setAttribute("aria-label", options.ariaLabel);
+  const buttons = [];
+  let index = clamp(Math.round(initialIndex), 0, Math.max(0, labels.length - 1));
+  const paint = () => {
+    buttons.forEach((btn, i) => {
+      const on = i === index;
+      btn.setAttribute("aria-pressed", String(on));
+      btn.style.borderColor = on ? accent : "";
+      btn.style.background = on ? options.variant === "push" ? "" : `color-mix(in srgb, ${accent} 24%, rgba(12,16,22,0.78))` : "";
+      btn.style.color = on ? options.variant === "push" ? "" : "#ffffff" : "";
+      btn.style.boxShadow = on && options.variant !== "push" ? `0 0 12px color-mix(in srgb, ${accent} 36%, transparent), inset 0 1px 0 rgba(255,255,255,0.22)` : "";
+    });
+  };
+  labels.forEach((label, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pp-wgk-btn";
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
+    const span = centeredText(label);
+    span.style.display = "block";
+    span.style.overflow = "hidden";
+    span.style.textOverflow = "ellipsis";
+    span.style.whiteSpace = "nowrap";
+    btn.appendChild(span);
+    btn.addEventListener("click", () => {
+      if (index === i) return;
+      index = i;
+      paint();
+      if (options.onChange) options.onChange(index);
+    });
+    buttons.push(btn);
+    row.appendChild(btn);
+  });
+  paint();
+  return {
+    el: row,
+    getIndex: () => index,
+    setIndex: (next) => {
+      index = clamp(Math.round(next), 0, Math.max(0, labels.length - 1));
+      paint();
     }
   };
 }
@@ -209,127 +680,169 @@ async function createGui(plugin) {
     if (!infos.get(id)) return;
     Promise.resolve(node.setParameterValues({ [id]: { id, value, normalized: false } })).catch(() => void 0);
   };
-  const root = studioPanel("Retro Colorist", ACCENT, "Six-module serial lo-fi chain with master Magnitude.");
-  root.style.minWidth = "0";
-  root.style.background = "linear-gradient(180deg, rgba(34,27,20,0.98), rgba(13,11,9,0.99))";
-  root.style.borderColor = "rgba(245,158,11,0.24)";
-  const chainStrip = document.createElement("div");
-  chainStrip.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;padding:6px 7px;border-radius:8px;border:1px solid rgba(245,158,11,0.16);background:rgba(0,0,0,0.28);";
-  const chipEls = /* @__PURE__ */ new Map();
-  MODULE_DEFS.forEach((def, index) => {
-    if (index > 0) {
-      const arrow = document.createElement("span");
-      arrow.textContent = "\u203A";
-      arrow.style.cssText = "font-size:10px;color:#6f6255;font-weight:700;";
-      chainStrip.appendChild(arrow);
-    }
-    const chip = document.createElement("span");
-    chip.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.03);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:7.5px;font-weight:700;letter-spacing:0.04em;color:#8b7d6d;white-space:nowrap;';
-    const led = document.createElement("i");
-    led.style.cssText = "display:block;width:5px;height:5px;border-radius:50%;background:#3b332b;flex:none;";
-    chip.append(led, document.createTextNode(def.title.toUpperCase()));
-    chainStrip.appendChild(chip);
-    chipEls.set(def.id, { chip, led, color: def.color });
+  const plate = createFaceplate({
+    title: "Retro Colorist",
+    subtitle: "6-MODULE RACK",
+    tagline: "Six color-coded lo-fi modules in a serial rack strip. Flip the glowing bypass switches to build the chain.",
+    accent: ACCENT,
+    variant: "obsidian",
+    screws: true
   });
-  root.appendChild(chainStrip);
-  const masterWrap = document.createElement("div");
-  masterWrap.style.cssText = "padding:7px 9px 6px;border-radius:10px;border:1px solid rgba(245,158,11,0.22);background:rgba(245,158,11,0.06);min-width:0;";
-  if (infos.get("magnitude")) infos.get("magnitude").format = (v) => `${Math.round(v * 100)}%`;
-  const masterRow = sliderRow(node, infos.get("magnitude"), initial("magnitude"), ACCENT, { grow: true });
-  masterWrap.appendChild(masterRow.el);
-  root.appendChild(masterWrap);
-  root.appendChild(sectionLabel("Modules", "#a99b8d"));
-  const controls = [];
-  const rows = /* @__PURE__ */ new Map();
-  const toggles = /* @__PURE__ */ new Map();
-  const choices = /* @__PURE__ */ new Map();
+  const root = plate.root;
+  const body = plate.body;
+  root.style.background = "repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, rgba(0,0,0,0.08) 1px 3px, transparent 3px 6px), radial-gradient(120% 90% at 20% 0%, rgba(245,158,11,0.2), transparent 56%), linear-gradient(160deg, #241b12 0%, #0d0a07 50%, #1a130d 100%)";
+  ensureGuiStyles(
+    "pp-rc-style",
+    `.pp-rc-card{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px 8px 9px 12px;border-radius:11px;border:1px solid rgba(255,255,255,0.09);background:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(0,0,0,0.22));overflow:hidden;transition:border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;}
+.pp-rc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rc-color);opacity:0.6;box-shadow:0 0 8px var(--rc-color);}
+.pp-rc-card.is-on{border-color:var(--rc-color);background:linear-gradient(180deg, color-mix(in srgb, var(--rc-color) 13%, rgba(255,255,255,0.04)), rgba(0,0,0,0.24));box-shadow:0 0 16px color-mix(in srgb, var(--rc-color) 28%, transparent), inset 0 1px 0 rgba(255,255,255,0.12);}
+.pp-rc-card.is-on::before{opacity:1;}
+.pp-rc-head{display:flex;align-items:center;gap:5px;min-width:0;}
+.pp-rc-led{width:6px;height:6px;border-radius:50%;flex:none;background:#3b332b;}
+.pp-rc-title{font-size:10.5px;font-weight:700;letter-spacing:0.03em;color:#d9cdbd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.pp-rc-sub{font-size:7.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#8f8172;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pp-rc-knobwrap{display:flex;align-items:center;justify-content:center;min-width:0;}
+.pp-rc-master{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-width:0;padding:8px 10px;}
+.pp-rc-master-knob{flex:0 0 auto;width:78px;}
+.pp-rc-master-text{flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.pp-rc-master-title{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#fbbf24;}
+.pp-rc-master-desc{font-size:8.5px;line-height:1.4;color:#9c8f80;}
+.pp-rc-chain{display:flex;flex-wrap:wrap;gap:3px 4px;margin-top:3px;}
+.pp-rc-chip{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:7px;font-weight:700;letter-spacing:0.05em;padding:2px 4px;border-radius:4px;border:1px solid rgba(255,255,255,0.08);color:#7a6e61;background:rgba(0,0,0,0.2);white-space:nowrap;}`
+  );
+  const controlMap = /* @__PURE__ */ new Map();
   let curMagnitude = initial("magnitude");
   const moduleState = {};
   MODULE_DEFS.forEach((def) => {
-    const active = initial(`${def.id}On`) >= 0.5;
-    moduleState[def.id] = { on: active, choice: def.typeId ? Math.round(initial(def.typeId)) : 0 };
-  });
-  const paintChain = () => {
-    MODULE_DEFS.forEach((def) => {
-      const state = moduleState[def.id];
-      const item = chipEls.get(def.id);
-      if (!item) return;
-      item.chip.style.color = state.on ? "#fff3dc" : "#74685b";
-      item.chip.style.borderColor = state.on ? "rgba(245,158,11,0.42)" : "rgba(255,255,255,0.07)";
-      item.chip.style.background = state.on ? "rgba(245,158,11,0.14)" : "rgba(255,255,255,0.02)";
-      item.led.style.background = state.on ? item.color : "#3b332b";
-      item.led.style.boxShadow = state.on ? `0 0 6px ${item.color}` : "none";
-    });
-  };
-  MODULE_DEFS.forEach((def) => {
-    const card = document.createElement("section");
-    card.style.cssText = "display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px 9px 9px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(0,0,0,0.14));";
-    card.setAttribute("aria-label", `${def.title} module`);
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:36px;padding:7px 9px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#f2ede2;font-family:inherit;font-size:10.5px;font-weight:700;cursor:pointer;touch-action:manipulation;text-align:left;";
-    const titleWrap = document.createElement("span");
-    titleWrap.style.cssText = "display:flex;flex-direction:column;gap:1px;min-width:0;";
-    const title = document.createElement("span");
-    title.textContent = def.title;
-    title.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
-    const sub = document.createElement("span");
-    sub.textContent = def.sub;
-    sub.style.cssText = "font-size:8.5px;font-weight:500;color:#9c8f80;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
-    titleWrap.append(title, sub);
-    const stateWrap = document.createElement("span");
-    stateWrap.style.cssText = 'display:inline-flex;align-items:center;gap:5px;flex:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.5px;font-weight:700;letter-spacing:0.06em;';
-    const dot = document.createElement("span");
-    dot.style.cssText = "width:7px;height:7px;border-radius:50%;background:#3b332b;flex:none;";
-    const stateText = document.createElement("span");
-    stateText.textContent = "OFF";
-    stateWrap.append(dot, stateText);
-    toggle.append(titleWrap, stateWrap);
-    const paintToggle = () => {
-      const on = moduleState[def.id].on;
-      toggle.style.borderColor = on ? def.color : "rgba(255,255,255,0.1)";
-      toggle.style.background = on ? "color-mix(in srgb, " + def.color + " 14%, transparent)" : "rgba(255,255,255,0.04)";
-      toggle.style.color = on ? "#fff7ed" : "#b8aa9c";
-      toggle.setAttribute("aria-pressed", String(on));
-      stateText.textContent = on ? "ON" : "OFF";
-      stateText.style.color = on ? def.color : "#8a7d6f";
-      dot.style.background = on ? def.color : "#3b332b";
-      dot.style.boxShadow = on ? `0 0 7px ${def.color}` : "none";
-      card.style.borderColor = on ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.06)";
+    moduleState[def.id] = {
+      on: initial(`${def.id}On`) >= 0.5,
+      choice: def.typeId ? Math.max(0, Math.min(1, Math.round(initial(def.typeId)))) : 0
     };
-    toggle.addEventListener("click", () => {
-      moduleState[def.id].on = !moduleState[def.id].on;
-      send(`${def.id}On`, moduleState[def.id].on ? 1 : 0);
-      paintToggle();
-      paintChain();
+  });
+  if (infos.get("magnitude")) infos.get("magnitude").format = (v) => `${Math.round(v * 100)}%`;
+  const masterPanel = createPanel("pp-rc-master");
+  const masterKnob = createKnob(node, infos.get("magnitude"), curMagnitude, {
+    accent: "#fbbf24",
+    size: 64,
+    cap: "bakelite",
+    label: "Magnitude"
+  });
+  masterKnob.el.classList.add("pp-rc-master-knob");
+  const masterText = document.createElement("div");
+  masterText.className = "pp-rc-master-text";
+  const masterTitle = document.createElement("span");
+  masterTitle.className = "pp-rc-master-title";
+  masterTitle.textContent = "Master Magnitude";
+  const masterDesc = document.createElement("span");
+  masterDesc.className = "pp-rc-master-desc";
+  masterDesc.textContent = "Global wet amount across all six color modules.";
+  const chain = document.createElement("div");
+  chain.className = "pp-rc-chain";
+  const chipEls = /* @__PURE__ */ new Map();
+  MODULE_DEFS.forEach((def) => {
+    const chip = document.createElement("span");
+    chip.className = "pp-rc-chip";
+    chip.textContent = def.title.toUpperCase();
+    chipEls.set(def.id, chip);
+    chain.appendChild(chip);
+  });
+  masterText.append(masterTitle, masterDesc, chain);
+  masterPanel.append(masterKnob.el, masterText);
+  body.appendChild(masterPanel);
+  controlMap.set("magnitude", { kind: "knob", knob: masterKnob });
+  const grid = createGrid(2, { gap: "6px", narrowCols: 1 });
+  MODULE_DEFS.forEach((def) => {
+    const state = moduleState[def.id];
+    const card = createPanel("pp-rc-card");
+    card.style.setProperty("--rc-color", def.color);
+    card.setAttribute("aria-label", `${def.title} module`);
+    const head = document.createElement("div");
+    head.className = "pp-rc-head";
+    const led = document.createElement("span");
+    led.className = "pp-rc-led";
+    const title = document.createElement("span");
+    title.className = "pp-rc-title";
+    title.textContent = def.title;
+    head.append(led, title);
+    const sub = document.createElement("span");
+    sub.className = "pp-rc-sub";
+    sub.textContent = def.sub;
+    const bypass = createSwitch("Bypass", ["Bypass", "Active"], state.on ? 1 : 0, {
+      accent: def.color,
+      ariaLabel: `${def.title} bypass`,
+      onChange: (index) => {
+        moduleState[def.id].on = index === 1;
+        send(`${def.id}On`, index);
+        paintCard();
+        paintChips();
+      }
     });
-    toggles.set(`${def.id}On`, { paint: paintToggle, set: (value) => moduleState[def.id].on = value >= 0.5 });
-    card.appendChild(toggle);
-    if (infos.get(def.id)) infos.get(def.id).format = (v) => `${Math.round(v * 100)}%`;
-    const sliderInfo = infos.get(def.id);
-    if (sliderInfo) {
-      const row = sliderRow(node, sliderInfo, initial(def.id), def.color, { grow: true });
-      controls.push(row);
-      rows.set(def.id, row);
-      card.appendChild(row.el);
+    card.append(head, sub, bypass.el);
+    controlMap.set(`${def.id}On`, { kind: "switch", sw: bypass, def });
+    const amountInfo = infos.get(def.id);
+    if (amountInfo) {
+      const amountKnob = createKnob(node, amountInfo, initial(def.id), {
+        accent: def.color,
+        size: 50,
+        cap: "obsidian",
+        label: "Amount",
+        format: (v) => `${Math.round(v * 100)}%`
+      });
+      const knobWrap = document.createElement("div");
+      knobWrap.className = "pp-rc-knobwrap";
+      knobWrap.appendChild(amountKnob.el);
+      card.appendChild(knobWrap);
+      controlMap.set(def.id, { kind: "knob", knob: amountKnob });
     }
     if (def.typeId && infos.get(def.typeId)) {
-      const chooser = choiceRow(def.typeChoices ? "Type" : "Mode", def.typeChoices, moduleState[def.id].choice, def.color, (index) => {
-        moduleState[def.id].choice = index;
-        send(def.typeId, index);
-      });
-      choices.set(def.typeId, {
-        chooser,
-        set: (value) => {
-          moduleState[def.id].choice = Math.max(0, Math.min(1, Math.round(value)));
+      const choices = infos.get(def.typeId).choices && infos.get(def.typeId).choices.length ? infos.get(def.typeId).choices : def.typeChoices || [];
+      const row = createButtonRow(choices, state.choice, {
+        accent: def.color,
+        variant: "key",
+        columns: Math.max(2, choices.length),
+        ariaLabel: `${def.title} type`,
+        onChange: (index) => {
+          moduleState[def.id].choice = index;
+          send(def.typeId, index);
+          updateChips();
         }
       });
-      card.appendChild(chooser.el);
+      card.appendChild(row.el);
+      controlMap.set(def.typeId, { kind: "row", row, def });
     }
-    root.appendChild(card);
-    paintToggle();
+    const paintCard = () => {
+      const on = moduleState[def.id].on;
+      card.classList.toggle("is-on", on);
+      led.style.background = on ? def.color : "#3b332b";
+      led.style.boxShadow = on ? `0 0 8px ${def.color}` : "none";
+      title.style.color = on ? "#fff7ed" : "#b8aa9c";
+    };
+    const paintChips = () => {
+      MODULE_DEFS.forEach((d) => {
+        const chip = chipEls.get(d.id);
+        if (!chip) return;
+        const on = moduleState[d.id].on;
+        chip.style.color = on ? "#fff3dc" : "#7a6e61";
+        chip.style.borderColor = on ? d.color : "rgba(255,255,255,0.08)";
+        chip.style.background = on ? "color-mix(in srgb, " + d.color + " 16%, transparent)" : "rgba(0,0,0,0.2)";
+      });
+    };
+    card.paintCard = paintCard;
+    grid.appendChild(card);
+    paintCard();
   });
-  paintChain();
+  const updateChips = () => {
+    MODULE_DEFS.forEach((d) => {
+      const chip = chipEls.get(d.id);
+      if (!chip) return;
+      const on = moduleState[d.id].on;
+      chip.style.color = on ? "#fff3dc" : "#7a6e61";
+      chip.style.borderColor = on ? d.color : "rgba(255,255,255,0.08)";
+      chip.style.background = on ? "color-mix(in srgb, " + d.color + " 16%, transparent)" : "rgba(0,0,0,0.2)";
+    });
+  };
+  body.appendChild(grid);
+  updateChips();
   const onAutomation = (event) => {
     const data = event && event.detail && event.detail.data;
     if (!data || !data.id) return;
@@ -338,20 +851,32 @@ async function createGui(plugin) {
     let value = Number(data.value);
     if (!Number.isFinite(value)) return;
     if (data.normalized) value = info.minValue + value * (info.maxValue - info.minValue);
-    for (const row of controls) {
-      if (row.entry.info.id === data.id) row.setValue(value);
-    }
-    if (data.id === "magnitude") {
-      curMagnitude = value;
-    } else if (toggles.has(data.id)) {
-      const entry = toggles.get(data.id);
-      entry.set(value);
-      entry.paint();
-      paintChain();
-    } else if (choices.has(data.id)) {
-      const entry = choices.get(data.id);
-      entry.set(value);
-      entry.chooser.setIndex(moduleState[data.id === "noiseType" ? "noise" : "space"].choice);
+    const entry = controlMap.get(data.id);
+    if (!entry) return;
+    if (entry.kind === "knob") {
+      entry.knob.setFromCode(value);
+      if (data.id === "magnitude") curMagnitude = value;
+    } else if (entry.kind === "switch") {
+      const on = value >= 0.5;
+      moduleState[entry.def.id].on = on;
+      entry.sw.setIndex(on ? 1 : 0);
+      const card = entry.sw.el.closest(".pp-rc-card");
+      if (card) {
+        card.classList.toggle("is-on", on);
+        const def = entry.def;
+        const led = card.querySelector(".pp-rc-led");
+        const title = card.querySelector(".pp-rc-title");
+        if (led) {
+          led.style.background = on ? def.color : "#3b332b";
+          led.style.boxShadow = on ? `0 0 8px ${def.color}` : "none";
+        }
+        if (title) title.style.color = on ? "#fff7ed" : "#b8aa9c";
+      }
+      updateChips();
+    } else if (entry.kind === "row") {
+      const index = Math.max(0, Math.min(1, Math.round(value)));
+      moduleState[entry.def.id].choice = index;
+      entry.row.setIndex(index);
     }
   };
   node.addEventListener("wam-automation", onAutomation);
