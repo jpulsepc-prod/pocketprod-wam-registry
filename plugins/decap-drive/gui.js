@@ -220,9 +220,11 @@ var BASE_CSS = `
 }
 .pp-wgk-knob { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; min-width: 0; user-select: none; -webkit-user-select: none; }
 .pp-wgk-knob-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wgk-ink-soft); line-height: 1.25; }
-.pp-wgk-knob-stage { width: 100%; max-width: var(--wgk-knob-size, 72px); aspect-ratio: 1 / 1; border-radius: 50%; touch-action: none; cursor: ns-resize; outline: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35)); }
+.pp-wgk-knob-stage { position: relative; width: 100%; max-width: var(--wgk-knob-size, 72px); aspect-ratio: 1 / 1; border-radius: 50%; touch-action: none; cursor: ns-resize; outline: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35)); --wgk-pulse: 0; --wgk-spring: 0; }
 .pp-wgk-knob-stage:focus-visible { box-shadow: 0 0 0 2px var(--wgk-accent), 0 0 12px var(--wgk-accent); }
-.pp-wgk-knob-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pp-wgk-knob-stage.is-hot { filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35)) drop-shadow(0 0 calc(5px + var(--wgk-pulse, 0) * 13px) color-mix(in srgb, var(--wgk-accent) 72%, transparent)); }
+.pp-wgk-knob-aura { position: absolute; inset: -9%; z-index: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--wgk-accent) 72%, transparent) 0%, color-mix(in srgb, var(--wgk-accent) 34%, transparent) 42%, transparent 70%); opacity: calc(0.13 + var(--wgk-pulse, 0) * 0.72); transform: scale(calc(0.9 + var(--wgk-spring, 0) * 0.24)); filter: blur(5px); }
+.pp-wgk-knob-svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: visible; }
 .pp-wgk-knob-value { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 5px; border-radius: 4px; background: var(--wgk-value-bg); color: var(--wgk-accent); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; font-weight: 700; line-height: 1.4; text-align: center; box-shadow: inset 0 1px 2px rgba(0,0,0,0.45); }
 .pp-wgk-fader { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; user-select: none; -webkit-user-select: none; }
 .pp-wgk-fader-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wgk-ink-soft); line-height: 1.25; }
@@ -251,7 +253,11 @@ var BASE_CSS = `
 .pp-wgk-btns--push .pp-wgk-btn { min-height: 41px; border-radius: 5px; padding: 0 2px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; letter-spacing: 0.02em; border-color: rgba(255,255,255,0.16); background: linear-gradient(180deg, #3a3f47 0%, #1c2026 45%, #0d0f12 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 3px 5px rgba(0,0,0,0.55); }
 .pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] { background: linear-gradient(180deg, color-mix(in srgb, var(--wgk-accent) 72%, #fff 8%), color-mix(in srgb, var(--wgk-accent) 52%, #000 25%)); border-color: var(--wgk-accent); color: #061018; box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 0 12px color-mix(in srgb, var(--wgk-accent) 55%, transparent); }
 .pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] span { color: #061018; }
-.pp-wgk-ledmeter { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.pp-wgk-ledmeter { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.pp-wgk-reactive-wrap { position: relative; display: block; width: 100%; min-width: 0; line-height: 0; }
+.pp-wgk-reactive-trail { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; pointer-events: none; mix-blend-mode: screen; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: inherit; opacity: calc(0.46 + var(--wgk-peak, 0) * 0.3); }
+.pp-wgk--live .pp-wgk-title-dot { animation: pp-wgk-dot-breathe 1.2s ease-in-out infinite; }
+@keyframes pp-wgk-dot-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
 .pp-wgk-ledmeter-label { font-size: 7.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wgk-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .pp-wgk-ledmeter-track { display: flex; gap: 2px; padding: 3px; border-radius: 5px; border: 1px solid var(--wgk-line); background: rgba(0,0,0,0.46); box-shadow: inset 0 2px 5px rgba(0,0,0,0.7); }
 .pp-wgk-ledmeter--vertical .pp-wgk-ledmeter-track { flex-direction: column-reverse; width: var(--wgk-led-w, 18px); }
@@ -438,6 +444,11 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
   const arcEl = svg.querySelector(".pp-wgk-knob-arc");
   const glowEl = svg.querySelector(".pp-wgk-knob-arc-glow");
   const pointerEl = svg.querySelector(".pp-wgk-knob-pointer");
+  const auraEl = document.createElement("span");
+  auraEl.className = "pp-wgk-knob-aura";
+  auraEl.setAttribute("aria-hidden", "true");
+  stage.insertBefore(auraEl, svg);
+  if (node) registerReactiveKnob(node, wrap, stage, glowEl, arcEl, accent);
   const min = Number(info.minValue);
   const max = Number(info.maxValue);
   const def = Number(info.defaultValue);
@@ -593,6 +604,464 @@ function createButtonRow(labels, initialIndex, options = {}) {
     }
   };
 }
+var SPECTRUM_BINS = 32;
+var WAVE_POINTS = 64;
+var reactiveEngines = /* @__PURE__ */ new WeakMap();
+function perfNow() {
+  return typeof performance !== "undefined" && typeof performance.now === "function" ? performance.now() : Date.now();
+}
+function finiteClamp(value, lo = 0, hi = 1) {
+  const n = Number(value);
+  return Number.isFinite(n) ? clamp(n, lo, hi) : lo;
+}
+function createEngine(node) {
+  const state = {
+    level: 0,
+    rms: 0,
+    peak: 0,
+    transient: 0,
+    spring: 0,
+    kick: 0,
+    bass: 0,
+    mid: 0,
+    high: 0,
+    spectrum: new Float32Array(SPECTRUM_BINS),
+    wave: new Float32Array(WAVE_POINTS),
+    active: false,
+    analyser: null,
+    time: 0
+  };
+  return {
+    node,
+    state,
+    analyser: null,
+    freq: null,
+    timeBytes: null,
+    timeFloat: null,
+    triedAnalyser: false,
+    lastSample: 0,
+    prevPeak: 0,
+    slowLevel: 0,
+    spring: 0,
+    springVel: 0,
+    kick: 0,
+    lastKick: 0,
+    meterLevel: 0,
+    meterPeak: 0,
+    meterAt: 0,
+    rawWave: []
+  };
+}
+function attachAnalyser(engine) {
+  if (engine.triedAnalyser) return;
+  engine.triedAnalyser = true;
+  const node = engine.node;
+  let analyser = null;
+  try {
+    if (node && typeof node.getAnalyser === "function") {
+      const provided = node.getAnalyser();
+      if (provided && typeof provided.getByteFrequencyData === "function") analyser = provided;
+    }
+  } catch {
+  }
+  if (!analyser) {
+    try {
+      const ctx = node && node.context;
+      if (ctx && typeof ctx.createAnalyser === "function" && typeof node.connect === "function") {
+        const created = ctx.createAnalyser();
+        created.fftSize = 512;
+        created.smoothingTimeConstant = 0.78;
+        created.minDecibels = -92;
+        created.maxDecibels = -8;
+        node.connect(created);
+        analyser = created;
+      }
+    } catch {
+      analyser = null;
+    }
+  }
+  if (analyser) {
+    engine.analyser = analyser;
+    try {
+      engine.freq = new Uint8Array(analyser.frequencyBinCount);
+      engine.timeBytes = new Uint8Array(analyser.fftSize);
+      engine.timeFloat = new Float32Array(analyser.fftSize);
+    } catch {
+      engine.analyser = null;
+    }
+  }
+}
+function readMeterLevels(engine, now) {
+  if (now - engine.meterAt < 30) return;
+  engine.meterAt = now;
+  const node = engine.node;
+  let state = null;
+  try {
+    if (node && typeof node.getMeterState === "function") state = node.getMeterState();
+  } catch {
+    state = null;
+  }
+  if (!state || typeof state !== "object") {
+    engine.meterLevel = 0;
+    engine.meterPeak = 0;
+    return;
+  }
+  let level = 0;
+  let peak = 0;
+  const levelKeys = ["level", "fast", "slow", "left", "right", "outPeak", "outRms", "rms", "input", "env", "mid", "side", "l", "r", "peakL", "peakR"];
+  for (const key of levelKeys) {
+    const value = Number(state[key]);
+    if (Number.isFinite(value) && value >= 0) level = Math.max(level, Math.min(1.5, value));
+  }
+  const peakKeys = ["peak", "transient", "clipped", "clip", "hit", "trigger", "gateEnv"];
+  for (const key of peakKeys) {
+    const value = Number(state[key]);
+    if (Number.isFinite(value) && value >= 0) peak = Math.max(peak, Math.min(1.5, value));
+  }
+  if (peak === 0 && level > 0) peak = Math.min(1, level * 0.85);
+  engine.meterLevel = finiteClamp(level);
+  engine.meterPeak = finiteClamp(peak);
+}
+function sampleEngine(engine, now) {
+  const state = engine.state;
+  if (engine.lastSample > 0 && now - engine.lastSample < 5) return state;
+  const dt = engine.lastSample > 0 ? clamp((now - engine.lastSample) / 1e3, 4e-3, 0.05) : 0.016;
+  engine.lastSample = now;
+  attachAnalyser(engine);
+  readMeterLevels(engine, now);
+  let rms = 0;
+  let instPeak = 0;
+  let bass = 0;
+  let mid = 0;
+  let high = 0;
+  const analyser = engine.analyser;
+  if (analyser) {
+    try {
+      if (engine.timeFloat) {
+        analyser.getFloatTimeDomainData(engine.timeFloat);
+        const data = engine.timeFloat;
+        let sum = 0;
+        let peak = 0;
+        for (let i = 0; i < data.length; i++) {
+          const v = data[i];
+          sum += v * v;
+          const a = v < 0 ? -v : v;
+          if (a > peak) peak = a;
+        }
+        rms = Math.sqrt(sum / Math.max(1, data.length));
+        instPeak = peak;
+        const step = Math.max(1, Math.floor(data.length / WAVE_POINTS));
+        for (let i = 0; i < WAVE_POINTS; i++) state.wave[i] = clamp(data[Math.min(data.length - 1, i * step)] || 0, -1, 1);
+      } else if (engine.timeBytes) {
+        analyser.getByteTimeDomainData(engine.timeBytes);
+        const data = engine.timeBytes;
+        let sum = 0;
+        let peak = 0;
+        for (let i = 0; i < data.length; i++) {
+          const v = (data[i] - 128) / 128;
+          sum += v * v;
+          const a = v < 0 ? -v : v;
+          if (a > peak) peak = a;
+        }
+        rms = Math.sqrt(sum / Math.max(1, data.length));
+        instPeak = peak;
+        const step = Math.max(1, Math.floor(data.length / WAVE_POINTS));
+        for (let i = 0; i < WAVE_POINTS; i++) state.wave[i] = clamp(((data[Math.min(data.length - 1, i * step)] || 128) - 128) / 128, -1, 1);
+      }
+      if (engine.freq) {
+        analyser.getByteFrequencyData(engine.freq);
+        const bins = engine.freq.length;
+        const bassEnd = Math.max(2, Math.floor(bins * 0.06));
+        const midEnd = Math.max(bassEnd + 1, Math.floor(bins * 0.28));
+        const highEnd = Math.max(midEnd + 1, Math.floor(bins * 0.82));
+        const avg = (from, to) => {
+          let sum = 0;
+          const end = Math.min(bins, to);
+          for (let i = from; i < end; i++) sum += engine.freq[i];
+          return end > from ? sum / (end - from) / 255 : 0;
+        };
+        bass = avg(1, bassEnd);
+        mid = avg(bassEnd, midEnd);
+        high = avg(midEnd, highEnd);
+        for (let i = 0; i < SPECTRUM_BINS; i++) {
+          const u0 = i / SPECTRUM_BINS;
+          const u1 = (i + 1) / SPECTRUM_BINS;
+          const b0 = Math.max(1, Math.floor(1 + Math.pow(u0, 1.8) * (bins - 2)));
+          const b1 = Math.max(b0 + 1, Math.floor(1 + Math.pow(u1, 1.8) * (bins - 2)));
+          let top = 0;
+          for (let b = b0; b < Math.min(bins, b1); b++) top = Math.max(top, engine.freq[b]);
+          state.spectrum[i] = Math.pow(top / 255, 0.82);
+        }
+      }
+    } catch {
+    }
+  }
+  const rawLevel = clamp01(Math.max(rms * 2.8, engine.meterLevel));
+  instPeak = clamp01(Math.max(instPeak * 1.35, engine.meterPeak, rawLevel * 0.82));
+  const active = rawLevel > 0.014 || instPeak > 0.03;
+  if (!analyser) {
+    for (let i = 0; i < SPECTRUM_BINS; i++) {
+      const target2 = active ? instPeak * Math.pow(1 - i / SPECTRUM_BINS, 0.8) * (0.55 + 0.45 * Math.sin(now * 4e-3 + i * 0.7)) : 0;
+      state.spectrum[i] += (Math.max(0, target2) - state.spectrum[i]) * 0.25;
+    }
+  }
+  const attack = clamp(dt * 28, 0.05, 0.7);
+  const release = clamp(dt * 6.5, 0.02, 0.25);
+  state.level += (rawLevel - state.level) * (rawLevel > state.level ? attack : release);
+  state.rms = rms;
+  state.peak = Math.max(instPeak, state.peak * Math.exp(-dt * 5.2));
+  state.bass += (clamp01(bass * 1.25) - state.bass) * (bass > state.bass ? 0.45 : 0.16);
+  state.mid += (clamp01(mid * 1.2) - state.mid) * (mid > state.mid ? 0.45 : 0.16);
+  state.high += (clamp01(high * 1.35) - state.high) * (high > state.high ? 0.45 : 0.16);
+  state.active = active;
+  state.time = now / 1e3;
+  engine.slowLevel += (rawLevel - engine.slowLevel) * (rawLevel > engine.slowLevel ? 0.12 : 0.045);
+  const rise = Math.max(0, instPeak - engine.prevPeak);
+  engine.prevPeak += (instPeak - engine.prevPeak) * (instPeak > engine.prevPeak ? 0.5 : 0.06);
+  const transient = clamp01(Math.max(rise * 2.2, (instPeak - engine.slowLevel * 0.55) * 1.15));
+  state.transient = transient;
+  if (transient > 0.22 && now - engine.lastKick > 90) {
+    engine.lastKick = now;
+    engine.kick = Math.max(engine.kick, Math.min(1, transient * 1.15));
+    engine.springVel += transient * 6.5;
+  }
+  engine.kick *= Math.exp(-dt * 4.8);
+  const target = active ? state.level * 0.55 + state.peak * 0.65 : 0;
+  engine.springVel += (target - engine.spring) * 170 * dt;
+  engine.springVel *= Math.exp(-11 * dt);
+  engine.spring += engine.springVel * dt;
+  if (engine.spring < 0) {
+    engine.spring = 0;
+    engine.springVel = 0;
+  } else if (engine.spring > 1.8) {
+    engine.spring = 1.8;
+  }
+  state.spring = engine.spring;
+  state.kick = clamp01(Math.max(engine.kick, engine.spring * 0.55));
+  return state;
+}
+function ensureEngine(node) {
+  if (!node || typeof node !== "object" && typeof node !== "function") {
+    const fallback = createEngine(node);
+    fallback.triedAnalyser = true;
+    return fallback;
+  }
+  let engine = reactiveEngines.get(node);
+  if (!engine) {
+    engine = createEngine(node);
+    reactiveEngines.set(node, engine);
+  }
+  return engine;
+}
+function getReactiveAudio(node) {
+  const engine = ensureEngine(node);
+  return sampleEngine(engine, perfNow());
+}
+var reactiveKnobs = [];
+var reactiveMeterHandles = /* @__PURE__ */ new WeakMap();
+var reactiveOverlayByCanvas = /* @__PURE__ */ new WeakMap();
+var reactiveRoots = /* @__PURE__ */ new WeakMap();
+var reactiveUiRaf = 0;
+var reactiveUiIdleFrames = 0;
+function registerReactiveKnob(node, el, stage, glowEl, arcEl, accent) {
+  reactiveKnobs.push({ node, el, stage, glowEl, arcEl, accent, deadFrames: 0 });
+  startReactiveUi();
+}
+function parseAccent(accent) {
+  const value = (accent || "#22d3ee").trim();
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
+  if (hex) {
+    const raw = hex[1];
+    if (raw.length === 3) return [parseInt(raw[0] + raw[0], 16), parseInt(raw[1] + raw[1], 16), parseInt(raw[2] + raw[2], 16)];
+    return [parseInt(raw.slice(0, 2), 16), parseInt(raw.slice(2, 4), 16), parseInt(raw.slice(4, 6), 16)];
+  }
+  const rgb = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(value);
+  if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
+  return [34, 211, 238];
+}
+function rgba(accent, alpha) {
+  const [r, g, b] = parseAccent(accent);
+  return `rgba(${r},${g},${b},${clamp01(alpha).toFixed(3)})`;
+}
+function wrapCanvasReactive(canvas, binding) {
+  if (!canvas || reactiveOverlayByCanvas.has(canvas) || canvas.dataset.ppReactive === "1" || canvas.classList.contains("pp-wgk-reactive-trail")) return;
+  const parent = canvas.parentNode;
+  if (!parent) return;
+  canvas.dataset.ppReactive = "1";
+  const wrap = document.createElement("div");
+  wrap.className = "pp-wgk-reactive-wrap";
+  parent.insertBefore(wrap, canvas);
+  wrap.appendChild(canvas);
+  const overlay = document.createElement("canvas");
+  overlay.className = "pp-wgk-reactive-trail";
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.width = Math.max(1, canvas.width || 480);
+  overlay.height = Math.max(1, canvas.height || 200);
+  wrap.appendChild(overlay);
+  const item = {
+    canvas,
+    overlay,
+    ctx: overlay.getContext("2d"),
+    node: binding.node,
+    accent: binding.accent,
+    trails: [new Float32Array(WAVE_POINTS), new Float32Array(WAVE_POINTS), new Float32Array(WAVE_POINTS)],
+    deadFrames: 0
+  };
+  binding.overlayList.push(item);
+  reactiveOverlayByCanvas.set(canvas, item);
+}
+function bindReactiveRoot(root, node, accent, now) {
+  let binding = reactiveRoots.get(root);
+  if (!binding) {
+    binding = { node, accent, lastScan: 0, childCount: -1, overlayList: [], meterList: [] };
+    reactiveRoots.set(root, binding);
+    root.classList.add("pp-wgk--reactive");
+  } else {
+    binding.node = node;
+  }
+  if (now - binding.lastScan > 350 || binding.childCount !== root.childElementCount) {
+    binding.lastScan = now;
+    binding.childCount = root.childElementCount;
+    root.querySelectorAll("canvas").forEach((canvas) => wrapCanvasReactive(canvas, binding));
+    binding.meterList = Array.from(root.querySelectorAll(".pp-wgk-ledmeter"));
+  }
+  binding.overlayList = binding.overlayList.filter((item) => item.canvas.isConnected && item.overlay.isConnected);
+  return binding;
+}
+function drawReactiveOverlay(item, state, now) {
+  const canvas = item.canvas;
+  const overlay = item.overlay;
+  const ctx = item.ctx;
+  if (!ctx || !overlay.isConnected) return;
+  if (overlay.width !== canvas.width || overlay.height !== canvas.height) {
+    overlay.width = Math.max(1, canvas.width || 480);
+    overlay.height = Math.max(1, canvas.height || 200);
+  }
+  const w = overlay.width;
+  const h = overlay.height;
+  ctx.clearRect(0, 0, w, h);
+  const t = now / 1e3;
+  const level = state.level;
+  const peak = state.peak;
+  const spring = Math.min(1.4, state.spring);
+  const energy = clamp01(level * 0.62 + spring * 0.48 + peak * 0.18);
+  const accent = item.accent || "#22d3ee";
+  item.trails.pop();
+  const fresh = new Float32Array(WAVE_POINTS);
+  for (let i = 0; i < WAVE_POINTS; i++) {
+    const real = state.wave[i] || 0;
+    const idle = Math.sin(t * 2.2 + i * 0.36) * 0.14 + Math.sin(t * 3.7 + i * 0.91) * 0.05;
+    fresh[i] = real * (0.35 + peak * 0.9 + spring * 0.35) + idle * (state.active ? 0.25 : 0.55);
+  }
+  item.trails.unshift(fresh);
+  if (item.trails.length > 3) item.trails.length = 3;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  const midY = h * 0.58;
+  const amp = h * (0.04 + Math.min(0.14, energy * 0.1 + peak * 0.055));
+  for (let layer = item.trails.length - 1; layer >= 0; layer--) {
+    const trail = item.trails[layer];
+    const alpha = (0.1 + energy * 0.32) * (1 - layer * 0.3);
+    ctx.beginPath();
+    for (let i = 0; i < WAVE_POINTS; i++) {
+      const x = i / (WAVE_POINTS - 1) * w;
+      const y = midY + trail[i] * amp;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = rgba(accent, alpha);
+    ctx.lineWidth = Math.max(0.7, (0.8 + energy * 1.35) * (1 - layer * 0.2) * (w / 480));
+    ctx.lineJoin = "round";
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = 4 + peak * 8 + spring * 5;
+    ctx.stroke();
+  }
+  const bars = SPECTRUM_BINS;
+  const gap = Math.max(1, w * 35e-4);
+  const barW = Math.max(1.2, (w - gap * (bars - 1)) / bars - gap);
+  const maxBar = h * (0.06 + Math.min(0.2, energy * 0.15 + spring * 0.06));
+  for (let i = 0; i < bars; i++) {
+    let s = state.spectrum[i] || 0;
+    if (!state.active && s < 0.01) s = 0.05 + 0.05 * Math.max(0, Math.sin(t * 2.4 + i * 0.55));
+    const shaped = Math.pow(clamp01(s), 0.85) * (0.35 + energy * 0.75);
+    const bh = Math.max(1, shaped * maxBar);
+    const x = i * (barW + gap);
+    const grad = ctx.createLinearGradient(0, h, 0, h - bh);
+    grad.addColorStop(0, rgba(accent, 0.08 + energy * 0.18));
+    grad.addColorStop(0.65, rgba(accent, 0.25 + energy * 0.32));
+    grad.addColorStop(1, `rgba(255,255,255,${(0.12 + energy * 0.36).toFixed(3)})`);
+    ctx.fillStyle = grad;
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = 2 + peak * 5;
+    ctx.fillRect(x, h - bh, barW, bh);
+  }
+  ctx.restore();
+}
+function tickReactiveUi(now) {
+  reactiveUiRaf = 0;
+  let connected = false;
+  for (let i = reactiveKnobs.length - 1; i >= 0; i--) {
+    const item = reactiveKnobs[i];
+    if (!item.el.isConnected) {
+      item.deadFrames += 1;
+      if (item.deadFrames > 90) reactiveKnobs.splice(i, 1);
+      continue;
+    }
+    item.deadFrames = 0;
+    connected = true;
+    const root = item.el.closest(".pp-wgk");
+    if (root) bindReactiveRoot(root, item.node, item.accent, now);
+    const state = getReactiveAudio(item.node);
+    const pulse = clamp01(state.level * 0.52 + state.peak * 0.42 + state.kick * 0.55);
+    const spring = clamp(state.spring, 0, 1.4);
+    item.stage.style.setProperty("--wgk-pulse", pulse.toFixed(3));
+    item.stage.style.setProperty("--wgk-spring", spring.toFixed(3));
+    item.stage.classList.toggle("is-hot", pulse > 0.3 || state.kick > 0.25);
+    if (item.glowEl) {
+      item.glowEl.style.opacity = clamp(0.28 + state.level * 0.32 + spring * 0.45, 0, 1).toFixed(3);
+      item.glowEl.style.strokeWidth = (4.4 + Math.min(3.6, spring * 2.6)).toFixed(2);
+    }
+    if (item.arcEl) item.arcEl.style.filter = spring > 0.15 ? `drop-shadow(0 0 ${(2 + spring * 6).toFixed(1)}px ${item.accent})` : "";
+  }
+  reactiveKnobs.forEach((item) => {
+    if (!item.el.isConnected) return;
+    const root = item.el.closest(".pp-wgk");
+    if (!root) return;
+    const binding = reactiveRoots.get(root);
+    if (!binding) return;
+    const state = getReactiveAudio(binding.node);
+    root.style.setProperty("--wgk-level", state.level.toFixed(3));
+    root.style.setProperty("--wgk-peak", state.peak.toFixed(3));
+    root.classList.toggle("pp-wgk--live", state.active);
+    for (const overlayItem of binding.overlayList) {
+      if (!overlayItem.overlay.isConnected) continue;
+      if (overlayItem.canvas.offsetParent === null) continue;
+      connected = true;
+      drawReactiveOverlay(overlayItem, state, now);
+    }
+    for (const meterEl of binding.meterList) {
+      if (!meterEl.isConnected) continue;
+      const handle = reactiveMeterHandles.get(meterEl);
+      if (!handle) continue;
+      const lastSet = Number(meterEl.dataset.ppSet || "0");
+      if (now - lastSet > 160) handle.set(state.level, Math.max(state.peak, state.kick));
+      meterEl.style.setProperty("--wgk-pulse", clamp01(state.level * 0.5 + state.kick * 0.7).toFixed(3));
+    }
+  });
+  if (connected) {
+    reactiveUiIdleFrames = 0;
+    reactiveUiRaf = requestAnimationFrame(tickReactiveUi);
+  } else {
+    reactiveUiIdleFrames += 1;
+    if (reactiveUiIdleFrames < 40) reactiveUiRaf = requestAnimationFrame(tickReactiveUi);
+  }
+}
+function startReactiveUi() {
+  if (typeof requestAnimationFrame !== "function") return;
+  if (reactiveUiRaf) return;
+  reactiveUiIdleFrames = 0;
+  reactiveUiRaf = requestAnimationFrame(tickReactiveUi);
+}
 
 // plugins-src/decap-drive-gui.js
 var ACCENT = "#eab308";
@@ -648,6 +1117,7 @@ async function createGui(plugin) {
 .pp-dd-main{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;font-weight:700;color:#fef9c3;}
 .pp-dd-tag{flex:none;white-space:nowrap;font-size:8px;font-weight:700;color:#eab308;letter-spacing:0.08em;}
 .pp-dd-canvas{display:block;width:100%;height:auto;border-radius:13px;border:1px solid rgba(234,179,8,0.28);background:#0d0c08;box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 22px rgba(0,0,0,0.46);}
+.pp-dd-mascot{display:block;width:100%;height:auto;border-radius:13px;border:1px solid rgba(234,179,8,0.32);background:#100e09;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 22px rgba(0,0,0,0.46);}
 .pp-dd-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;}`
   );
   const readout = document.createElement("div");
@@ -658,6 +1128,13 @@ async function createGui(plugin) {
   readoutTag.className = "pp-dd-tag";
   readout.append(readoutMain, readoutTag);
   body.appendChild(readout);
+  const mascotCanvas = document.createElement("canvas");
+  mascotCanvas.width = 480;
+  mascotCanvas.height = 250;
+  mascotCanvas.className = "pp-dd-mascot";
+  mascotCanvas.setAttribute("aria-label", "Decap Drive amp-head robot with VU meter eyes and vibrating speaker mouth");
+  body.appendChild(mascotCanvas);
+  const mctx = mascotCanvas.getContext("2d");
   const canvas = document.createElement("canvas");
   canvas.width = 480;
   canvas.height = 224;
@@ -887,10 +1364,237 @@ async function createGui(plugin) {
     ctx.fill();
     ctx.shadowBlur = 0;
   };
+  const mRound = (x, y, w, h, r) => {
+    mctx.beginPath();
+    if (mctx.roundRect) {
+      mctx.roundRect(x, y, w, h, r);
+      return;
+    }
+    mctx.moveTo(x + r, y);
+    mctx.arcTo(x + w, y, x + w, y + h, r);
+    mctx.arcTo(x + w, y + h, x, y + h, r);
+    mctx.arcTo(x, y + h, x, y, r);
+    mctx.arcTo(x, y, x + w, y, r);
+    mctx.closePath();
+  };
+  const drawMascot = (audio, drive, hotPunish) => {
+    if (!mctx) return;
+    const w = mascotCanvas.width;
+    const h = mascotCanvas.height;
+    const cx = w * 0.5;
+    mctx.clearRect(0, 0, w, h);
+    const bg = mctx.createRadialGradient(cx, h * 0.46, 12, cx, h * 0.46, w * 0.62);
+    bg.addColorStop(0, `rgba(120,92,20,${0.4 + drive * 0.25 + audio.level * 0.1})`);
+    bg.addColorStop(0.52, "#100e09");
+    bg.addColorStop(1, "#070604");
+    mctx.fillStyle = bg;
+    mctx.fillRect(0, 0, w, h);
+    mctx.strokeStyle = "rgba(234,179,8,0.08)";
+    mctx.lineWidth = 1;
+    for (let x = 40; x < w; x += 56) {
+      mctx.beginPath();
+      mctx.moveTo(x, 20);
+      mctx.lineTo(x, h - 18);
+      mctx.stroke();
+    }
+    const heat = clamp012(drive * 0.72 + (hotPunish ? 0.4 : 0) + audio.level * 0.35 + audio.spring * 0.35);
+    const sparkAmt = clamp012(drive * 0.55 + (hotPunish ? 0.5 : 0) + audio.transient * 0.7 + audio.spring * 0.45);
+    const shakeX = audio.kick > 0.1 ? Math.sin(t * 70) * audio.kick * 2.4 : 0;
+    mctx.save();
+    mctx.translate(shakeX, 0);
+    for (const [ax, dir] of [[cx - 56, -1], [cx + 56, 1]]) {
+      mctx.strokeStyle = "#6b5b2a";
+      mctx.lineWidth = 4;
+      mctx.lineCap = "round";
+      mctx.beginPath();
+      mctx.moveTo(ax, 64);
+      mctx.lineTo(ax + dir * 12, 34);
+      mctx.stroke();
+      const tipGlow = 0.45 + audio.peak * 0.5 + heat * 0.3;
+      mctx.fillStyle = `rgba(251,191,36,${tipGlow})`;
+      mctx.shadowColor = "#fbbf24";
+      mctx.shadowBlur = 8 + audio.spring * 14;
+      mctx.beginPath();
+      mctx.arc(ax + dir * 12, 32, 5 + audio.spring * 2.4, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.shadowBlur = 0;
+    }
+    const caseGrad = mctx.createLinearGradient(0, 58, 0, 198);
+    caseGrad.addColorStop(0, "#4a4332");
+    caseGrad.addColorStop(0.42, "#262217");
+    caseGrad.addColorStop(1, "#131009");
+    mctx.fillStyle = caseGrad;
+    mRound(cx - 132, 58, 264, 138, 22);
+    mctx.fill();
+    mctx.strokeStyle = `rgba(234,179,8,${0.45 + heat * 0.4})`;
+    mctx.lineWidth = 2.4;
+    mctx.shadowColor = "#eab308";
+    mctx.shadowBlur = 4 + heat * 10;
+    mctx.stroke();
+    mctx.shadowBlur = 0;
+    mctx.strokeStyle = "#8b7a3a";
+    mctx.lineWidth = 6;
+    mctx.lineCap = "round";
+    mctx.beginPath();
+    mctx.arc(cx, 58, 46, Math.PI * 1.14, Math.PI * 1.86);
+    mctx.stroke();
+    for (const [bx, by] of [[cx - 114, 74], [cx + 114, 74], [cx - 114, 180], [cx + 114, 180]]) {
+      mctx.fillStyle = "#c7b26a";
+      mctx.beginPath();
+      mctx.arc(bx, by, 3.4, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.strokeStyle = "rgba(20,16,8,0.7)";
+      mctx.lineWidth = 1;
+      mctx.beginPath();
+      mctx.moveTo(bx - 2, by - 1);
+      mctx.lineTo(bx + 2, by + 1);
+      mctx.stroke();
+    }
+    for (const [ex, level, label] of [[cx - 58, shownL, "L"], [cx + 58, shownR, "R"]]) {
+      const ey = 112;
+      const R = 27;
+      mctx.fillStyle = "#0b0a07";
+      mctx.beginPath();
+      mctx.arc(ex, ey, R + 6, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.strokeStyle = "rgba(234,179,8,0.55)";
+      mctx.lineWidth = 2;
+      mctx.stroke();
+      const face = mctx.createRadialGradient(ex, ey - 6, 2, ex, ey, R);
+      face.addColorStop(0, "#fff7d6");
+      face.addColorStop(1, "#d8bd84");
+      mctx.fillStyle = face;
+      mctx.beginPath();
+      mctx.arc(ex, ey, R, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.strokeStyle = "rgba(60,42,16,0.75)";
+      mctx.lineWidth = 1.4;
+      mctx.beginPath();
+      mctx.arc(ex, ey + 4, R - 7, Math.PI * 1.16, Math.PI * 1.84);
+      mctx.stroke();
+      mctx.strokeStyle = "#c81e1e";
+      mctx.lineWidth = 2.2;
+      mctx.beginPath();
+      mctx.arc(ex, ey + 4, R - 7, Math.PI * 1.68, Math.PI * 1.84);
+      mctx.stroke();
+      const ang = Math.PI * 1.78 - clamp012(level * 1.08) * Math.PI * 0.62;
+      mctx.strokeStyle = "#1f1710";
+      mctx.lineWidth = 2.2;
+      mctx.lineCap = "round";
+      mctx.beginPath();
+      mctx.moveTo(ex, ey + 4);
+      mctx.lineTo(ex + Math.cos(ang) * (R - 4), ey + 4 + Math.sin(ang) * (R - 4));
+      mctx.stroke();
+      mctx.fillStyle = "#211911";
+      mctx.beginPath();
+      mctx.arc(ex, ey + 4, 3.4, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.strokeStyle = "#eab308";
+      mctx.lineWidth = 3.2;
+      mctx.beginPath();
+      mctx.moveTo(ex - 24, ey - 22 + heat * 2);
+      mctx.lineTo(ex + 24, ey - 25);
+      mctx.stroke();
+      mctx.font = '700 7px "JetBrains Mono", ui-monospace, monospace';
+      mctx.fillStyle = "#3a2a12";
+      mctx.textAlign = "center";
+      mctx.textBaseline = "middle";
+      mctx.fillText(label, ex, ey + 15);
+    }
+    const my = 170;
+    const mr = 29 + audio.level * 5 + audio.kick * 5;
+    mctx.fillStyle = "#090807";
+    mctx.beginPath();
+    mctx.arc(cx, my, mr + 6, 0, Math.PI * 2);
+    mctx.fill();
+    mctx.strokeStyle = `rgba(234,179,8,${0.5 + heat * 0.4})`;
+    mctx.lineWidth = 2.2;
+    mctx.stroke();
+    const cone = mctx.createRadialGradient(cx - 6, my - 6, 2, cx, my, mr);
+    cone.addColorStop(0, heat > 0.6 ? "#7f1d1d" : "#2a2518");
+    cone.addColorStop(0.55, "#15130d");
+    cone.addColorStop(1, "#070604");
+    mctx.fillStyle = cone;
+    mctx.beginPath();
+    mctx.arc(cx, my, mr, 0, Math.PI * 2);
+    mctx.fill();
+    for (let r = 1; r <= 3; r++) {
+      const vib = Math.sin(t * (24 + r * 6)) * (0.7 + audio.level * 2.4 + audio.kick * 2.6);
+      mctx.strokeStyle = `rgba(253,230,138,${0.34 - r * 0.07})`;
+      mctx.lineWidth = 1.4;
+      mctx.beginPath();
+      mctx.arc(cx, my, mr * (0.24 + r * 0.2) + vib, 0, Math.PI * 2);
+      mctx.stroke();
+    }
+    const dc = mr * (0.2 + audio.kick * 0.12);
+    mctx.fillStyle = heat > 0.6 ? "#fbbf24" : "#eab308";
+    mctx.shadowColor = "#f59e0b";
+    mctx.shadowBlur = 5 + audio.kick * 12;
+    mctx.beginPath();
+    mctx.arc(cx, my, dc, 0, Math.PI * 2);
+    mctx.fill();
+    mctx.shadowBlur = 0;
+    for (let i = -2; i <= 2; i++) {
+      const vib = Math.sin(t * 34 + i) * (audio.level * 2 + audio.kick * 3);
+      mctx.strokeStyle = "rgba(15,12,8,0.65)";
+      mctx.lineWidth = 1.8;
+      mctx.beginPath();
+      mctx.moveTo(cx + i * 10, my - mr * 0.85 + vib);
+      mctx.lineTo(cx + i * 10, my + mr * 0.85 + vib);
+      mctx.stroke();
+    }
+    if (sparkAmt > 0.12) {
+      mctx.save();
+      mctx.globalCompositeOperation = "lighter";
+      const bolts = 2 + Math.round(sparkAmt * 4);
+      for (let b = 0; b < bolts; b++) {
+        const seed = Math.sin(b * 13.7 + Math.floor(t * 18) * 3.1) * 43758.5;
+        const side = b % 2 === 0 ? -1 : 1;
+        const x0 = cx + side * (136 + Math.abs(seed) % 1 * 10);
+        const y0 = 74 + Math.abs(Math.sin(seed * 1.7)) % 1 * 108;
+        mctx.strokeStyle = b % 2 === 0 ? "#fde68a" : "#7dd3fc";
+        mctx.lineWidth = 1.4 + sparkAmt * 1.4;
+        mctx.shadowColor = b % 2 === 0 ? "#f59e0b" : "#38bdf8";
+        mctx.shadowBlur = 9;
+        mctx.beginPath();
+        mctx.moveTo(x0, y0);
+        let px = x0;
+        let py = y0;
+        for (let s = 0; s < 3; s++) {
+          px += side * (10 + Math.abs(Math.sin(seed * (s + 2.3))) % 1 * 14);
+          py += (Math.abs(Math.sin(seed * (s + 5.1) + t * 9)) % 1 - 0.5) * 22;
+          mctx.lineTo(px, py);
+        }
+        mctx.stroke();
+        mctx.fillStyle = "#fff7cc";
+        mctx.beginPath();
+        mctx.arc(x0, y0, 2 + sparkAmt * 2, 0, Math.PI * 2);
+        mctx.fill();
+      }
+      if (hotPunish) {
+        const plume = mctx.createRadialGradient(cx, 42, 2, cx, 42, 70);
+        plume.addColorStop(0, `rgba(251,146,60,${0.28 + audio.spring * 0.25})`);
+        plume.addColorStop(1, "rgba(251,146,60,0)");
+        mctx.fillStyle = plume;
+        mctx.fillRect(cx - 80, 4, 160, 86);
+      }
+      mctx.restore();
+    }
+    mctx.restore();
+    mctx.font = '700 9px "JetBrains Mono", ui-monospace, monospace';
+    mctx.textBaseline = "top";
+    mctx.textAlign = "left";
+    mctx.fillStyle = "#fde68a";
+    mctx.fillText("DECAP DRIVE \xB7 AMP-BOT", 12, 9);
+    mctx.textAlign = "right";
+    mctx.fillStyle = sparkAmt > 0.45 ? "#7dd3fc" : "rgba(253,230,138,0.8)";
+    mctx.fillText(`${hotPunish ? "PUNISH +20" : "DRIVE"} \xB7 SPARK ${Math.round(sparkAmt * 100)}%`, w - 12, 9);
+  };
   const draw = () => {
     if (!alive) return;
     t += 0.016;
     const meter = typeof node.getMeterState === "function" ? node.getMeterState() : { level: 0 };
+    const audio = getReactiveAudio(node);
     const level = clamp012(meter.level);
     const jitterL = Math.sin(t * 1.9) * 0.025;
     const jitterR = Math.cos(t * 2.3) * 0.025;
@@ -898,6 +1602,8 @@ async function createGui(plugin) {
     const targetR = clamp012(level * 0.98 + 0.05 + jitterR);
     shownL += (targetL - shownL) * 0.12;
     shownR += (targetR - shownR) * 0.12;
+    const driveAmt = clamp012(valueOf("drive", 0.45));
+    drawMascot(audio, driveAmt, curPunish === 1);
     const w = canvas.width;
     const h = canvas.height;
     if (!ctx) {
