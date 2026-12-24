@@ -65,12 +65,12 @@ function centeredText(text) {
 }
 var BASE_CSS = `
 .pp-wgk {
-  --wgk-ink: #e8eef7;
-  --wgk-ink-soft: #8c98ab;
-  --wgk-line: rgba(255, 255, 255, 0.09);
-  --wgk-inset: rgba(2, 5, 9, 0.38);
-  --wgk-value-bg: rgba(0, 0, 0, 0.36);
-  --wgk-accent: #22d3ee;
+  --wgk-ink: #fbf7ff;
+  --wgk-ink-soft: #e0cff7;
+  --wgk-line: rgba(255, 255, 255, 0.34);
+  --wgk-inset: rgba(24, 8, 52, 0.32);
+  --wgk-value-bg: rgba(20, 6, 44, 0.55);
+  --wgk-accent: #5ce1e6;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -264,17 +264,342 @@ var BASE_CSS = `
 .pp-wgk-ledmeter--vertical .pp-wgk-led { width: 100%; height: 4px; border-radius: 1px; }
 .pp-wgk-ledmeter--horizontal .pp-wgk-ledmeter-track { flex-direction: row; height: var(--wgk-led-h, 14px); }
 .pp-wgk-ledmeter--horizontal .pp-wgk-led { flex: 1 1 0; min-width: 2px; height: 100%; border-radius: 1px; }
+
+/* ---- Purple Frutiger Aero skin: frosted amethyst faceplates ---- */
+.pp-wgk.pp-wgk--obsidian:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--black:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--aluminum:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--silver:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--slate:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--glass:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--purple:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--console:not(.pp-wgk--borderless) {
+  --wgk-ink: #fbf7ff;
+  --wgk-ink-soft: #e0cff7;
+  --wgk-line: rgba(255, 255, 255, 0.38);
+  --wgk-inset: rgba(24, 8, 52, 0.34);
+  --wgk-value-bg: rgba(18, 5, 40, 0.6);
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(92, 225, 230, 0.24), transparent 52%),
+    radial-gradient(110% 90% at 92% 8%, rgba(255, 110, 199, 0.22), transparent 54%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0.03) 100%),
+    linear-gradient(160deg, #5a2aa0 0%, #3b1869 48%, #240f4a 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  color: var(--wgk-ink) !important;
+  box-shadow:
+    0 16px 36px rgba(12, 2, 30, 0.5),
+    0 0 26px rgba(199, 125, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -2px 10px rgba(20, 5, 44, 0.35) !important;
+}
+.pp-wgk::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 24%, transparent 46%),
+    radial-gradient(120% 80% at 14% 0%, rgba(92, 225, 230, 0.2), transparent 55%) !important;
+  opacity: 1;
+}
+.pp-wgk-screw {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #d9b8ff 52%, #7c3aed);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(199, 125, 255, 0.7), 0 1px 2px rgba(14, 3, 34, 0.55);
+  opacity: 0.95;
+}
+.pp-wgk-screw::after { background: rgba(60, 24, 120, 0.65); }
+.pp-wgk-kicker { color: #a9f4f7; text-shadow: 0 0 10px rgba(92, 225, 230, 0.6); }
+.pp-wgk-title { color: #ffffff; text-shadow: 0 1px 12px rgba(199, 125, 255, 0.65); }
+.pp-wgk-title-dot { width: 9px; height: 9px; box-shadow: 0 0 10px var(--wgk-accent), 0 0 22px rgba(199, 125, 255, 0.85); }
+.pp-wgk-subtitle { color: #a9f4f7; text-shadow: 0 0 10px rgba(92, 225, 230, 0.55); }
+.pp-wgk-tagline { color: #ecdfff; }
+.pp-wgk-section { color: #d6c3f5; }
+.pp-wgk-section::after { background: linear-gradient(90deg, rgba(92, 225, 230, 0.6), rgba(199, 125, 255, 0.3), transparent); }
+.pp-wgk-panel,
+.pp-wgk-panel--navy {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.02) 100%),
+    radial-gradient(120% 110% at 18% 0%, rgba(92, 225, 230, 0.22), transparent 56%),
+    rgba(28, 10, 60, 0.5);
+  color: #fbf7ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 6px rgba(14, 3, 34, 0.35), 0 4px 10px rgba(14, 3, 34, 0.25);
+}
+.pp-wgk-knob-label,
+.pp-wgk-fader-label,
+.pp-wgk-switch-label,
+.pp-wgk-ledmeter-label { color: #ecdfff; text-shadow: 0 1px 4px rgba(20, 5, 44, 0.55); }
+.pp-wgk-knob-stage { filter: drop-shadow(0 4px 6px rgba(10, 2, 28, 0.5)); }
+.pp-wgk-knob-stage.is-hot { filter: drop-shadow(0 4px 6px rgba(10, 2, 28, 0.5)) drop-shadow(0 0 calc(6px + var(--wgk-pulse, 0) * 14px) color-mix(in srgb, var(--wgk-accent) 80%, transparent)); }
+.pp-wgk-knob-value,
+.pp-wgk-fader-value {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.02)), rgba(18, 5, 40, 0.62);
+  color: #a9f4f7;
+  text-shadow: 0 0 8px rgba(92, 225, 230, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 2px 6px rgba(10, 2, 28, 0.35);
+}
+.pp-wgk-fader-stage {
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, rgba(16, 5, 38, 0.72), rgba(104, 54, 178, 0.55) 50%, rgba(16, 5, 38, 0.72));
+  box-shadow: inset 0 2px 7px rgba(8, 1, 24, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 14px rgba(12, 2, 30, 0.35);
+}
+.pp-wgk-fader-slot {
+  width: 7px;
+  margin-left: -3.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(8, 1, 24, 0.85), rgba(30, 10, 66, 0.75));
+  box-shadow: inset 0 1px 4px rgba(4, 0, 16, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.pp-wgk-fader-fill {
+  border-radius: 999px;
+  background: linear-gradient(0deg, var(--wgk-accent), #c77dff 55%, #ff6ec7 100%);
+  box-shadow: 0 0 12px var(--wgk-accent), 0 0 20px rgba(199, 125, 255, 0.55);
+  opacity: 1;
+}
+.pp-wgk-fader-ticks { opacity: 0.4; }
+.pp-wgk-fader-thumb {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #ffffff 0%, #f3e6ff 30%, #c79bff 46%, #7c3aed 54%, #a877ff 100%);
+  box-shadow: 0 4px 12px rgba(14, 3, 34, 0.55), 0 0 16px rgba(199, 125, 255, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.95), inset 0 -4px 6px rgba(70, 25, 130, 0.6);
+}
+.pp-wgk-fader-thumb::after {
+  top: 9px;
+  height: 3px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 9px var(--wgk-accent), 0 0 16px rgba(92, 225, 230, 0.8);
+}
+.pp-wgk-switch-btn {
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0.03) 100%),
+    linear-gradient(180deg, rgba(120, 68, 196, 0.6), rgba(60, 26, 122, 0.62));
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 10px rgba(14, 3, 34, 0.32);
+}
+.pp-wgk-switch-rail {
+  background: linear-gradient(180deg, rgba(10, 2, 28, 0.8), rgba(60, 26, 122, 0.7));
+  box-shadow: inset 0 2px 4px rgba(4, 0, 16, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+.pp-wgk-switch-knob {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #f0e2ff 55%, #c77dff);
+  box-shadow: 0 2px 5px rgba(14, 3, 34, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.pp-wgk-switch-btn[aria-checked="true"] .pp-wgk-switch-rail {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.02)),
+    linear-gradient(180deg, #8b5cf6, #3fc8d8);
+  box-shadow: inset 0 2px 4px rgba(14, 3, 34, 0.4), 0 0 14px rgba(92, 225, 230, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.pp-wgk-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.1) 46%, rgba(255, 255, 255, 0.04) 100%),
+    linear-gradient(180deg, rgba(130, 76, 204, 0.64), rgba(64, 28, 128, 0.66));
+  color: #fbf7ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 4px 10px rgba(14, 3, 34, 0.3);
+}
+.pp-wgk-btn:hover {
+  filter: brightness(1.14);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 0 16px rgba(199, 125, 255, 0.45), 0 0 10px rgba(92, 225, 230, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.pp-wgk-btns--push .pp-wgk-btn {
+  border-radius: 12px !important;
+  border-color: rgba(255, 255, 255, 0.46);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 44%, rgba(255, 255, 255, 0.04) 54%, rgba(255, 255, 255, 0.12) 100%),
+    linear-gradient(180deg, #8b5cf6 0%, #5b21b6 55%, #3b1869 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(14, 3, 34, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(24, 6, 52, 0.45);
+}
+.pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.16) 44%, rgba(255, 255, 255, 0.05) 54%, rgba(255, 255, 255, 0.16) 100%),
+    linear-gradient(180deg, #c77dff 0%, #7c3aed 46%, #3fc8d8 100%);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(92, 225, 230, 0.6), 0 0 26px rgba(199, 125, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] span { color: #ffffff; }
+.pp-wgk-ledmeter-track {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(14, 4, 34, 0.72), rgba(48, 20, 94, 0.55));
+  box-shadow: inset 0 2px 5px rgba(6, 1, 18, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.pp-wgk-ledmeter--vertical .pp-wgk-led,
+.pp-wgk-ledmeter--horizontal .pp-wgk-led { border-radius: 999px; }
+.pp-wgk-reactive-trail { mix-blend-mode: screen; opacity: calc(0.55 + var(--wgk-peak, 0) * 0.3); }
+
+/* ---- Built-in plugin preset bar (Purple Frutiger Aero) ---- */
+.pp-wgk-presetbar {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(255, 255, 255, 0.03) 100%),
+    linear-gradient(180deg, rgba(92, 225, 230, 0.22), rgba(59, 24, 105, 0.6));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 12px rgba(10, 2, 28, 0.35);
+}
+.pp-wgk-presetbar[hidden] { display: none; }
+.pp-wgk-preset-arrow {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  background:
+    radial-gradient(circle at 35% 26%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.18) 38%, transparent 60%),
+    linear-gradient(180deg, rgba(199, 125, 255, 0.92), rgba(92, 60, 168, 0.92) 52%, rgba(46, 18, 96, 0.95));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-shadow: 0 1px 3px rgba(20, 5, 44, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 2px 6px rgba(10, 2, 28, 0.42);
+}
+.pp-wgk-preset-arrow:hover,
+.pp-wgk-preset-save:hover,
+.pp-wgk-preset-confirm:hover,
+.pp-wgk-preset-cancel:hover { filter: brightness(1.14); }
+.pp-wgk-preset-arrow:focus-visible,
+.pp-wgk-preset-save:focus-visible,
+.pp-wgk-preset-confirm:focus-visible,
+.pp-wgk-preset-cancel:focus-visible,
+.pp-wgk-preset-select:focus-visible { outline: 2px solid var(--wgk-accent); outline-offset: 1px; }
+.pp-wgk-preset-pick { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+.pp-wgk-preset-select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 27px;
+  padding: 0 22px 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05) 52%, rgba(255, 255, 255, 0.02)),
+    rgba(18, 5, 40, 0.62);
+  color: #a9f4f7;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 2px rgba(8, 1, 24, 0.4);
+  text-shadow: 0 0 8px rgba(92, 225, 230, 0.55);
+}
+.pp-wgk-preset-select option,
+.pp-wgk-preset-select optgroup { background: #2a1150; color: #fbf7ff; font-weight: 600; }
+.pp-wgk-preset-pick::after {
+  content: "\\25BE";
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 9px;
+  color: #e9d5ff;
+  text-shadow: 0 0 6px rgba(199, 125, 255, 0.8);
+}
+.pp-wgk-preset-save {
+  flex: none;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0.03)),
+    linear-gradient(180deg, #ff8fd6 0%, #d946ef 46%, #7c3aed 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-shadow: 0 1px 3px rgba(70, 15, 100, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 8px rgba(14, 3, 34, 0.4), 0 0 12px rgba(255, 110, 199, 0.32);
+}
+.pp-wgk-preset-save[data-state="saved"] { filter: brightness(1.22); }
+.pp-wgk-preset-form { flex: 1 0 100%; display: flex; align-items: center; gap: 5px; min-width: 0; }
+.pp-wgk-preset-form[hidden] { display: none; }
+.pp-wgk-preset-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(18, 5, 40, 0.68);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(8, 1, 24, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.pp-wgk-preset-input::placeholder { color: rgba(224, 207, 247, 0.6); }
+.pp-wgk-preset-input:focus-visible { border-color: var(--wgk-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--wgk-accent) 45%, transparent), inset 0 2px 4px rgba(8, 1, 24, 0.5); }
+.pp-wgk-preset-confirm,
+.pp-wgk-preset-cancel {
+  flex: none;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  touch-action: manipulation;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05)),
+    linear-gradient(180deg, rgba(130, 76, 204, 0.8), rgba(64, 28, 128, 0.85));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px rgba(10, 2, 28, 0.4);
+}
+.pp-wgk-preset-confirm {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08)),
+    linear-gradient(180deg, #8b5cf6, #3fc8d8);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 330px) {
+  .pp-wgk-preset-save { padding: 0 8px; }
+}
 `;
 var CAP_STOPS = {
-  obsidian: ["#556174", "#1c232d", "#06090d"],
-  black: ["#3a3f47", "#171a1f", "#040506"],
-  bakelite: ["#6a4934", "#2c1a10", "#0c0704"],
-  aluminum: ["#ffffff", "#cdd2d8", "#767e88"],
-  red: ["#ffb0a1", "#b72820", "#490b08"],
-  blue: ["#a8ddff", "#2063b6", "#081d3f"],
-  green: ["#a5f4b8", "#1e8a49", "#073318"],
-  navy: ["#6a82b1", "#152646", "#060c19"],
-  cream: ["#fff9ea", "#ddcba8", "#7e6e55"]
+  obsidian: ["#f3e6ff", "#9d6bf0", "#4c1d95"],
+  black: ["#e9d5ff", "#7c3aed", "#2e1065"],
+  bakelite: ["#ffe4fb", "#c77dff", "#5b21b6"],
+  aluminum: ["#ffffff", "#e9d5ff", "#9d6bf0"],
+  red: ["#ffe0f0", "#ff6ec7", "#9d174d"],
+  blue: ["#e0fbff", "#5ce1e6", "#1d4ed8"],
+  green: ["#e6fffa", "#5ce1e6", "#0e7490"],
+  navy: ["#e6dcff", "#6d5bd0", "#2a1150"],
+  cream: ["#ffffff", "#f3e8ff", "#a78bfa"]
 };
 function polar(cx, cy, radius, deg) {
   const rad = (deg - 90) * Math.PI / 180;
@@ -298,7 +623,7 @@ function makeKnobSvg(cap, accent, pointerColor, uid) {
     const major = i % 2 === 0;
     const p0 = polar(50, 50, major ? 45.5 : 46.2, deg);
     const p1 = polar(50, 50, major ? 49 : 48.2, deg);
-    ticks.push(`<line x1="${p0.x.toFixed(2)}" y1="${p0.y.toFixed(2)}" x2="${p1.x.toFixed(2)}" y2="${p1.y.toFixed(2)}" stroke="rgba(160,175,195,${major ? 0.42 : 0.22})" stroke-width="${major ? 1.5 : 1}" stroke-linecap="round"/>`);
+    ticks.push(`<line x1="${p0.x.toFixed(2)}" y1="${p0.y.toFixed(2)}" x2="${p1.x.toFixed(2)}" y2="${p1.y.toFixed(2)}" stroke="rgba(243,230,255,${major ? 0.7 : 0.36})" stroke-width="${major ? 1.5 : 1}" stroke-linecap="round"/>`);
   }
   svg.innerHTML = `
     <defs>
@@ -312,21 +637,488 @@ function makeKnobSvg(cap, accent, pointerColor, uid) {
         <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
     </defs>
-    <circle cx="50" cy="50" r="41.5" fill="rgba(0,0,0,0.2)"/>
+    <circle cx="50" cy="50" r="41.5" fill="rgba(24,8,52,0.35)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
     <g>${ticks.join("")}</g>
-    <path d="${arcPath(50, 50, 41.5, -135, 135)}" fill="none" stroke="rgba(140,155,175,0.24)" stroke-width="4" stroke-linecap="round"/>
+    <path d="${arcPath(50, 50, 41.5, -135, 135)}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round"/>
     <path class="pp-wgk-knob-arc-glow" d="" fill="none" stroke="${accent}" stroke-width="5.2" stroke-linecap="round" filter="url(#wgk-glow-${uid})" opacity="0.72"/>
     <path class="pp-wgk-knob-arc" d="" fill="none" stroke="${accent}" stroke-width="2.8" stroke-linecap="round"/>
-    <circle cx="50" cy="50" r="29" fill="rgba(0,0,0,0.45)"/>
-    <circle cx="50" cy="50" r="27.5" fill="url(#wgk-body-${uid})" stroke="rgba(0,0,0,0.6)" stroke-width="1.2"/>
-    <circle cx="50" cy="50" r="27.5" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
-    <circle cx="50" cy="50" r="20.5" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="0.8"/>
+    <circle cx="50" cy="50" r="29" fill="rgba(14,4,34,0.55)"/>
+    <circle cx="50" cy="50" r="27.5" fill="url(#wgk-body-${uid})" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
+    <path d="M 27 50 A 23 23 0 0 1 50 27 A 23 23 0 0 1 73 50 A 23 23 0 0 0 50 38 A 23 23 0 0 0 27 50 Z" fill="rgba(255,255,255,0.3)"/>
+    <circle cx="50" cy="50" r="27.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+    <circle cx="50" cy="50" r="20.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.8"/>
     <g class="pp-wgk-knob-pointer" transform="rotate(-135 50 50)">
       <line x1="50" y1="25.5" x2="50" y2="36.5" stroke="${pointerColor}" stroke-width="3.2" stroke-linecap="round"/>
       <circle cx="50" cy="24.2" r="2.2" fill="${accent}"/>
     </g>
   `;
   return svg;
+}
+var PRESET_DB_NAME = "riffbox-studio";
+var PRESET_DB_VERSION = 3;
+var PRESET_STORE = "kv";
+var presetDbPromise = null;
+function openPresetDb() {
+  if (presetDbPromise) return presetDbPromise;
+  presetDbPromise = new Promise((resolve) => {
+    if (typeof indexedDB === "undefined") {
+      resolve(null);
+      return;
+    }
+    let settled = false;
+    const done = (db) => {
+      if (settled) return;
+      settled = true;
+      resolve(db);
+    };
+    try {
+      const request = indexedDB.open(PRESET_DB_NAME, PRESET_DB_VERSION);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+        if (!db.objectStoreNames.contains("covers")) db.createObjectStore("covers");
+        if (!db.objectStoreNames.contains("audioBlobs")) db.createObjectStore("audioBlobs");
+        if (!db.objectStoreNames.contains("downloadedWams")) db.createObjectStore("downloadedWams");
+      };
+      request.onsuccess = () => done(request.result);
+      request.onerror = () => done(null);
+      request.onblocked = () => done(null);
+      window.setTimeout(() => done(null), 3e3);
+    } catch {
+      done(null);
+    }
+  });
+  return presetDbPromise;
+}
+function pluginPresetStorageKey(pluginId) {
+  return `pluginUserPresets:${pluginId}`;
+}
+function sanitizePresetValues(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [key, value] of Object.entries(raw)) {
+    const num = Number(value);
+    if (key && Number.isFinite(num)) out[key] = num;
+  }
+  return out;
+}
+function sanitizeUserPresets(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (let i = 0; i < raw.length; i++) {
+    const item = raw[i];
+    if (!item || typeof item !== "object") continue;
+    const record = item;
+    const name = typeof record.name === "string" ? record.name.trim().slice(0, 32) : "";
+    if (!name) continue;
+    const baseId = typeof record.id === "string" && record.id ? record.id : `p${i}`;
+    let id = baseId;
+    let n = 1;
+    while (seen.has(id)) {
+      n += 1;
+      id = `${baseId}-${n}`;
+    }
+    seen.add(id);
+    const createdAt = Number.isFinite(Number(record.createdAt)) ? Number(record.createdAt) : Date.now();
+    out.push({ id, name, createdAt, values: sanitizePresetValues(record.values) });
+  }
+  return out;
+}
+function localPresetFallbackKey(pluginId) {
+  return `riffbox:${pluginPresetStorageKey(pluginId)}`;
+}
+function readLocalUserPresets(pluginId) {
+  try {
+    const raw = window.localStorage.getItem(localPresetFallbackKey(pluginId));
+    return raw ? sanitizeUserPresets(JSON.parse(raw)) : [];
+  } catch {
+    return [];
+  }
+}
+function writeLocalUserPresets(pluginId, presets) {
+  try {
+    window.localStorage.setItem(localPresetFallbackKey(pluginId), JSON.stringify(presets));
+    return true;
+  } catch {
+    return false;
+  }
+}
+async function loadPluginUserPresets(pluginId) {
+  const db = await openPresetDb();
+  if (!db) return readLocalUserPresets(pluginId);
+  return new Promise((resolve) => {
+    try {
+      const request = db.transaction(PRESET_STORE, "readonly").objectStore(PRESET_STORE).get(pluginPresetStorageKey(pluginId));
+      request.onsuccess = () => resolve(sanitizeUserPresets(request.result));
+      request.onerror = () => resolve(readLocalUserPresets(pluginId));
+    } catch {
+      resolve(readLocalUserPresets(pluginId));
+    }
+  });
+}
+async function savePluginUserPresets(pluginId, presets) {
+  const db = await openPresetDb();
+  if (!db) return writeLocalUserPresets(pluginId, presets);
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(PRESET_STORE, "readwrite");
+      tx.objectStore(PRESET_STORE).put(JSON.parse(JSON.stringify(presets)), pluginPresetStorageKey(pluginId));
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(writeLocalUserPresets(pluginId, presets));
+      tx.onabort = () => resolve(writeLocalUserPresets(pluginId, presets));
+    } catch {
+      resolve(writeLocalUserPresets(pluginId, presets));
+    }
+  });
+}
+var presetControllersByNode = /* @__PURE__ */ new WeakMap();
+var pendingPresetController = null;
+var presetUid = 0;
+function claimPresetController(node) {
+  if (!node || typeof node !== "object" && typeof node !== "function") return null;
+  const pending = pendingPresetController;
+  if (pending && !pending.node) {
+    pending.node = node;
+    presetControllersByNode.set(node, pending);
+    pendingPresetController = null;
+    return pending;
+  }
+  return presetControllersByNode.get(node) ?? null;
+}
+function registerPresetControl(node, control) {
+  if (!node) return;
+  const controller = claimPresetController(node);
+  if (controller) controller.addControl(control);
+}
+function normalizeFactoryPresets(presets) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of presets ?? []) {
+    if (!raw || typeof raw.name !== "string") continue;
+    const name = raw.name.trim().slice(0, 40) || "Preset";
+    const lower = name.toLowerCase();
+    if (seen.has(lower)) continue;
+    seen.add(lower);
+    out.push({ name, values: sanitizePresetValues(raw.values) });
+  }
+  if (!seen.has("init") && !seen.has("default")) out.unshift({ name: "Init", values: {} });
+  return out;
+}
+function buildPresetBar(root, header, options) {
+  const pluginId = (options.presetId || options.title || "plugin").trim() || "plugin";
+  root.dataset.ppPluginId = pluginId;
+  const factory = normalizeFactoryPresets(options.presets);
+  let user = [];
+  const controls = [];
+  let activeKey = "__custom";
+  let destroyed = false;
+  let applying = false;
+  let optionSignature = "";
+  const bar = document.createElement("div");
+  bar.className = "pp-wgk-presetbar";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Plugin presets");
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "pp-wgk-preset-arrow pp-wgk-preset-prev";
+  prevBtn.textContent = "\u25C0";
+  prevBtn.title = "Previous preset";
+  prevBtn.setAttribute("aria-label", "Previous preset");
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "pp-wgk-preset-arrow pp-wgk-preset-next";
+  nextBtn.textContent = "\u25B6";
+  nextBtn.title = "Next preset";
+  nextBtn.setAttribute("aria-label", "Next preset");
+  const pick = document.createElement("span");
+  pick.className = "pp-wgk-preset-pick";
+  const select = document.createElement("select");
+  select.className = "pp-wgk-preset-select";
+  select.setAttribute("aria-label", "Preset");
+  select.title = "Choose a factory or user preset";
+  pick.appendChild(select);
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "pp-wgk-preset-save";
+  saveBtn.textContent = "+ Save";
+  saveBtn.title = "Save the current knob positions as a custom preset";
+  saveBtn.setAttribute("aria-label", "Save current settings as a custom preset");
+  bar.append(prevBtn, pick, nextBtn, saveBtn);
+  const form = document.createElement("form");
+  form.className = "pp-wgk-preset-form";
+  form.hidden = true;
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "pp-wgk-preset-input";
+  input.maxLength = 32;
+  input.placeholder = "Preset name";
+  input.setAttribute("aria-label", "New preset name");
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  const confirmBtn = document.createElement("button");
+  confirmBtn.type = "submit";
+  confirmBtn.className = "pp-wgk-preset-confirm";
+  confirmBtn.textContent = "Save";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "pp-wgk-preset-cancel";
+  cancelBtn.textContent = "Cancel";
+  form.append(input, confirmBtn, cancelBtn);
+  header.append(bar, form);
+  const flatEntries = () => [
+    ...factory.map((preset, index) => ({
+      key: `f:${index}`,
+      kind: "factory",
+      name: preset.name,
+      values: preset.values
+    })),
+    ...user.map((preset) => ({
+      key: `u:${preset.id}`,
+      kind: "user",
+      name: preset.name,
+      values: preset.values
+    }))
+  ];
+  const uniqueControls = () => {
+    const seen = /* @__PURE__ */ new Set();
+    const out = [];
+    for (const control of controls) {
+      if (seen.has(control.paramId)) continue;
+      seen.add(control.paramId);
+      out.push(control);
+    }
+    return out;
+  };
+  const collectValues = () => {
+    const out = {};
+    for (const control of uniqueControls()) {
+      const value = control.getValue();
+      if (Number.isFinite(value)) out[control.paramId] = value;
+    }
+    return out;
+  };
+  const expectedValue = (values, control) => {
+    if (Object.prototype.hasOwnProperty.call(values, control.paramId) && Number.isFinite(values[control.paramId])) {
+      return values[control.paramId];
+    }
+    return control.defaultValue;
+  };
+  const matchesPreset = (entry) => {
+    const list = uniqueControls();
+    if (list.length === 0) return false;
+    for (const control of list) {
+      const actual = control.getValue();
+      const expected = expectedValue(entry.values, control);
+      if (!Number.isFinite(actual) || Math.abs(actual - expected) > Math.max(1e-4, Math.abs(expected) * 5e-4)) return false;
+    }
+    return true;
+  };
+  const paintSelect = () => {
+    const signature = JSON.stringify([factory.map((p) => p.name), user.map((p) => [p.id, p.name])]);
+    if (signature !== optionSignature) {
+      optionSignature = signature;
+      select.innerHTML = "";
+      const custom = document.createElement("option");
+      custom.value = "__custom";
+      custom.textContent = "Custom";
+      custom.disabled = true;
+      select.appendChild(custom);
+      const factoryGroup = document.createElement("optgroup");
+      factoryGroup.label = "Factory Presets";
+      factory.forEach((preset, index) => {
+        const option = document.createElement("option");
+        option.value = `f:${index}`;
+        option.textContent = preset.name;
+        factoryGroup.appendChild(option);
+      });
+      select.appendChild(factoryGroup);
+      const userGroup = document.createElement("optgroup");
+      userGroup.label = "User Saved Presets";
+      if (user.length === 0) {
+        const none = document.createElement("option");
+        none.value = "__none";
+        none.textContent = "No saved presets yet";
+        none.disabled = true;
+        userGroup.appendChild(none);
+      } else {
+        user.forEach((preset) => {
+          const option = document.createElement("option");
+          option.value = `u:${preset.id}`;
+          option.textContent = preset.name;
+          userGroup.appendChild(option);
+        });
+      }
+      select.appendChild(userGroup);
+    }
+    select.value = activeKey;
+    if (select.value !== activeKey) select.value = "__custom";
+  };
+  const detectActive = () => {
+    if (applying || destroyed) return;
+    const entries = flatEntries();
+    const match = entries.find((entry) => matchesPreset(entry));
+    activeKey = match ? match.key : "__custom";
+    paintSelect();
+  };
+  const notifyHost = (name, kind, values) => {
+    try {
+      root.dispatchEvent(
+        new CustomEvent("pp-wgk-preset", {
+          bubbles: true,
+          composed: true,
+          detail: { pluginId, presetName: name, presetKind: kind, values: { ...values } }
+        })
+      );
+    } catch {
+    }
+  };
+  const applyEntry = (entry) => {
+    applying = true;
+    try {
+      const targets = /* @__PURE__ */ new Map();
+      for (const control of uniqueControls()) targets.set(control.paramId, expectedValue(entry.values, control));
+      for (const control of controls) {
+        const target = targets.get(control.paramId);
+        if (target === void 0) continue;
+        try {
+          control.apply(target);
+        } catch {
+        }
+      }
+    } finally {
+      applying = false;
+    }
+    activeKey = entry.key;
+    paintSelect();
+    notifyHost(entry.name, entry.kind, collectValues());
+  };
+  const cycle = (direction) => {
+    const entries = flatEntries();
+    if (entries.length === 0) return;
+    const index = entries.findIndex((entry) => entry.key === activeKey);
+    const nextIndex = index < 0 ? direction > 0 ? 0 : entries.length - 1 : (index + direction + entries.length) % entries.length;
+    applyEntry(entries[nextIndex]);
+    const active = select.value;
+    select.value = active;
+  };
+  prevBtn.addEventListener("click", () => cycle(-1));
+  nextBtn.addEventListener("click", () => cycle(1));
+  select.addEventListener("change", () => {
+    const entry = flatEntries().find((item) => item.key === select.value);
+    if (entry) applyEntry(entry);
+    else paintSelect();
+  });
+  let defaultName = "";
+  const openForm = () => {
+    const current = flatEntries().find((entry) => entry.key === activeKey);
+    let candidate = `My Preset ${user.length + 1}`;
+    if (current && current.name.toLowerCase() !== "init") candidate = `${current.name} Custom`;
+    if (user.some((preset) => preset.name.toLowerCase() === candidate.toLowerCase())) candidate = `My Preset ${user.length + 1}`;
+    defaultName = candidate;
+    input.value = candidate;
+    form.hidden = false;
+    window.setTimeout(() => {
+      try {
+        input.focus({ preventScroll: true });
+        input.select();
+      } catch {
+      }
+    }, 0);
+  };
+  const closeForm = () => {
+    form.hidden = true;
+  };
+  const flashSave = (text, ok) => {
+    saveBtn.textContent = text;
+    saveBtn.dataset.state = ok ? "saved" : "error";
+    window.setTimeout(() => {
+      if (destroyed) return;
+      saveBtn.textContent = "+ Save";
+      delete saveBtn.dataset.state;
+    }, 1300);
+  };
+  const commitSave = async () => {
+    const name = input.value.trim().slice(0, 32) || defaultName || `My Preset ${user.length + 1}`;
+    const values = collectValues();
+    const existing = user.find((preset) => preset.name.toLowerCase() === name.toLowerCase());
+    let key = "";
+    if (existing) {
+      existing.values = values;
+      existing.createdAt = Date.now();
+      key = `u:${existing.id}`;
+    } else {
+      presetUid += 1;
+      const id = `p${Date.now().toString(36)}${presetUid.toString(36)}`;
+      user.push({ id, name, values, createdAt: Date.now() });
+      key = `u:${id}`;
+    }
+    const saved = await savePluginUserPresets(pluginId, user);
+    if (destroyed) return;
+    closeForm();
+    activeKey = key;
+    paintSelect();
+    flashSave(saved ? "Saved" : "Save failed", saved);
+    notifyHost(name, "user", values);
+  };
+  saveBtn.addEventListener("click", () => {
+    if (!form.hidden) {
+      closeForm();
+      return;
+    }
+    openForm();
+  });
+  cancelBtn.addEventListener("click", () => {
+    closeForm();
+    try {
+      saveBtn.focus({ preventScroll: true });
+    } catch {
+    }
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeForm();
+    }
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    void commitSave();
+  });
+  const scheduleDetect = () => {
+    window.setTimeout(detectActive, 0);
+  };
+  root.addEventListener("pointerup", scheduleDetect);
+  root.addEventListener("keyup", scheduleDetect);
+  root.addEventListener("wheel", () => window.setTimeout(detectActive, 30), { passive: true });
+  const controller = {
+    node: null,
+    element: bar,
+    addControl: (control) => {
+      controls.push(control);
+    }
+  };
+  pendingPresetController = controller;
+  paintSelect();
+  const reloadUserPresets = async () => {
+    const list = await loadPluginUserPresets(pluginId);
+    if (destroyed) return;
+    user = list;
+    const entries = flatEntries();
+    if (activeKey.startsWith("u:") && !entries.some((entry) => entry.key === activeKey)) activeKey = "__custom";
+    paintSelect();
+    detectActive();
+  };
+  void reloadUserPresets();
+  return {
+    element: bar,
+    destroy: () => {
+      destroyed = true;
+      if (pendingPresetController === controller) pendingPresetController = null;
+      root.removeEventListener("pointerup", scheduleDetect);
+      root.removeEventListener("keyup", scheduleDetect);
+    }
+  };
 }
 function createFaceplate(options) {
   ensureGuiStyles("pp-wgk-base", BASE_CSS);
@@ -367,6 +1159,7 @@ function createFaceplate(options) {
     subtitle.className = "pp-wgk-subtitle";
     header.appendChild(subtitle);
   }
+  const preset = buildPresetBar(root, header, options);
   root.appendChild(header);
   let taglineEl = null;
   if (options.tagline) {
@@ -378,7 +1171,7 @@ function createFaceplate(options) {
   const body = document.createElement("div");
   body.className = "pp-wgk-body";
   root.appendChild(body);
-  return { root, body, header, titleEl, taglineEl };
+  return { root, body, header, titleEl, taglineEl, presetBar: preset.element };
 }
 function createGrid(columns = 2, options = {}) {
   ensureGuiStyles("pp-wgk-base", BASE_CSS);
@@ -405,7 +1198,7 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
   };
   if (options.label) info.label = options.label;
   if (options.format) info.format = options.format;
-  const accent = options.accent || "#22d3ee";
+  const accent = options.accent || "#5ce1e6";
   const size = options.size || 70;
   const cap = options.cap || "obsidian";
   const pointerColor = options.pointerColor || (cap === "aluminum" || cap === "cream" ? "#1b2028" : "#f1f5fb");
@@ -531,6 +1324,14 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
     event.preventDefault();
     changeNorm(norm, true);
   });
+  if (node) {
+    registerPresetControl(node, {
+      paramId: info.id,
+      getValue: () => value,
+      apply: (next) => setValue(next, true),
+      defaultValue: def
+    });
+  }
   paint();
   return {
     el: wrap,
@@ -546,7 +1347,7 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
 }
 function createButtonRow(labels, initialIndex, options = {}) {
   ensureGuiStyles("pp-wgk-base", BASE_CSS);
-  const accent = options.accent || "#22d3ee";
+  const accent = options.accent || "#5ce1e6";
   const row = document.createElement("div");
   row.className = `pp-wgk-btns pp-wgk-btns--${options.variant || "segment"}`;
   row.style.setProperty("--wgk-accent", accent);
@@ -556,6 +1357,7 @@ function createButtonRow(labels, initialIndex, options = {}) {
   if (options.ariaLabel) row.setAttribute("aria-label", options.ariaLabel);
   const buttons = [];
   let index = clamp(Math.round(initialIndex), 0, Math.max(0, labels.length - 1));
+  const defaultIndex = clamp(Math.round(options.defaultIndex ?? initialIndex), 0, Math.max(0, labels.length - 1));
   const paint = () => {
     buttons.forEach((btn, i) => {
       const on = i === index;
@@ -587,14 +1389,34 @@ function createButtonRow(labels, initialIndex, options = {}) {
     buttons.push(btn);
     row.appendChild(btn);
   });
+  const setIndex = (next, fire = false) => {
+    const clamped = clamp(Math.round(next), 0, Math.max(0, labels.length - 1));
+    if (clamped === index) {
+      paint();
+      return;
+    }
+    index = clamped;
+    paint();
+    if (fire && options.onChange) options.onChange(index);
+  };
+  if (options.node && options.paramId) {
+    const paramId = options.paramId;
+    registerPresetControl(options.node, {
+      paramId,
+      getValue: () => index,
+      apply: (next) => {
+        const target = clamp(Math.round(next), 0, Math.max(0, labels.length - 1));
+        setIndex(target, true);
+        sendParameter(options.node, paramId, target);
+      },
+      defaultValue: defaultIndex
+    });
+  }
   paint();
   return {
     el: row,
     getIndex: () => index,
-    setIndex: (next) => {
-      index = clamp(Math.round(next), 0, Math.max(0, labels.length - 1));
-      paint();
-    }
+    setIndex
   };
 }
 var SPECTRUM_BINS = 32;
@@ -861,7 +1683,7 @@ function registerReactiveKnob(node, el, stage, glowEl, arcEl, accent) {
   startReactiveUi();
 }
 function parseAccent(accent) {
-  const value = (accent || "#22d3ee").trim();
+  const value = (accent || "#5ce1e6").trim();
   const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
   if (hex) {
     const raw = hex[1];
@@ -938,7 +1760,7 @@ function drawReactiveOverlay(item, state, now) {
   const peak = state.peak;
   const spring = Math.min(1.4, state.spring);
   const energy = clamp01(level * 0.62 + spring * 0.48 + peak * 0.18);
-  const accent = item.accent || "#22d3ee";
+  const accent = item.accent || "#5ce1e6";
   item.trails.pop();
   const fresh = new Float32Array(WAVE_POINTS);
   for (let i = 0; i < WAVE_POINTS; i++) {
@@ -1091,7 +1913,19 @@ async function createGui(plugin) {
     tagline: "Wavetable + granular sample cloud \xB7 dual filters \xB7 sub oscillator \xB7 granular particle engine.",
     accent: ACCENT,
     variant: "obsidian",
-    screws: true
+    screws: true,
+    presetId: DESCRIPTOR.identifier,
+    presets: [
+      { name: "Granular Cloud", values: { engine: 1, sampleSource: 0, stockBank: 2, wtWave: 0, wtPos: 0.35, wtLevel: 0.5, wtDetune: 8, grainLevel: 0.86, grainSize: 150, density: 24, position: 0.3, spray: 0.55, grainPitch: 0, grainSpread: 0.9, subLevel: 0.22, subWave: 0, subOct: 0, f1Type: 0, f1Cutoff: 3200, f1Res: 0.22, f2Type: 2, f2Cutoff: 7200, f2Res: 0.12, filterRoute: 1, filterMix: 0.5, ampA: 0.22, ampD: 0.5, ampS: 0.75, ampR: 0.68, modA: 0.2, modD: 0.45, modS: 0.4, modR: 0.45, envAmt: 0.38, master: 0.78 } },
+      { name: "FM Glass Keys", values: { engine: 2, sampleSource: 0, stockBank: 1, wtWave: 4, wtPos: 0.62, wtLevel: 0.55, wtDetune: 6, grainLevel: 0.7, grainSize: 70, density: 32, position: 0.08, spray: 0.15, grainPitch: 12, grainSpread: 0.65, subLevel: 0.12, subWave: 0, subOct: 0, f1Type: 0, f1Cutoff: 4800, f1Res: 0.28, f2Type: 2, f2Cutoff: 8200, f2Res: 0.15, filterRoute: 1, filterMix: 0.45, ampA: 4e-3, ampD: 0.24, ampS: 0.06, ampR: 0.42, modA: 4e-3, modD: 0.2, modS: 0.08, modR: 0.3, envAmt: 0.58, master: 0.8 } },
+      { name: "Ambient Tape Pad", values: { engine: 2, sampleSource: 0, stockBank: 0, wtWave: 0, wtPos: 0.3, wtLevel: 0.48, wtDetune: 14, grainLevel: 0.76, grainSize: 200, density: 14, position: 0.22, spray: 0.42, grainPitch: 0, grainSpread: 0.88, subLevel: 0.28, subWave: 1, subOct: 0, f1Type: 0, f1Cutoff: 1500, f1Res: 0.2, f2Type: 2, f2Cutoff: 6200, f2Res: 0.12, filterRoute: 1, filterMix: 0.5, ampA: 0.42, ampD: 0.5, ampS: 0.84, ampR: 0.72, modA: 0.32, modD: 0.45, modS: 0.45, modR: 0.45, envAmt: 0.28, master: 0.78 } },
+      { name: "Evolving Texture", values: { engine: 2, sampleSource: 0, stockBank: 3, wtWave: 1, wtPos: 0.5, wtLevel: 0.5, wtDetune: 18, grainLevel: 0.82, grainSize: 110, density: 20, position: 0.35, spray: 0.68, grainPitch: 0, grainSpread: 0.92, subLevel: 0.18, subWave: 0, subOct: 0, f1Type: 0, f1Cutoff: 2100, f1Res: 0.36, f2Type: 1, f2Cutoff: 3600, f2Res: 0.25, filterRoute: 0, filterMix: 0.35, ampA: 0.3, ampD: 0.5, ampS: 0.8, ampR: 0.62, modA: 0.26, modD: 0.5, modS: 0.35, modR: 0.4, envAmt: 0.6, master: 0.78 } },
+      { name: "Wavetable Pad", values: { engine: 0, sampleSource: 0, stockBank: 0, wtWave: 0, wtPos: 0.35, wtLevel: 0.74, wtDetune: 14, grainLevel: 0.1, grainSize: 110, density: 16, position: 0.2, spray: 0.35, grainPitch: 0, grainSpread: 0.7, subLevel: 0.35, subWave: 1, subOct: 0, f1Type: 0, f1Cutoff: 1500, f1Res: 0.22, f2Type: 2, f2Cutoff: 6800, f2Res: 0.12, filterRoute: 1, filterMix: 0.5, ampA: 0.38, ampD: 0.45, ampS: 0.82, ampR: 0.55, modA: 0.35, modD: 0.4, modS: 0.45, modR: 0.4, envAmt: 0.3, master: 0.78 } },
+      { name: "Deep Sub Bass", values: { engine: 0, sampleSource: 0, stockBank: 0, wtWave: 1, wtPos: 0.4, wtLevel: 0.7, wtDetune: 4, grainLevel: 0.1, grainSize: 110, density: 16, position: 0.2, spray: 0.3, grainPitch: 0, grainSpread: 0.6, subLevel: 0.82, subWave: 0, subOct: 1, f1Type: 0, f1Cutoff: 520, f1Res: 0.2, f2Type: 2, f2Cutoff: 3200, f2Res: 0.08, filterRoute: 0, filterMix: 0.35, ampA: 5e-3, ampD: 0.3, ampS: 0.85, ampR: 0.16, modA: 5e-3, modD: 0.2, modS: 0.25, modR: 0.2, envAmt: 0.35, master: 0.82 } },
+      { name: "Choir Grain Pad", values: { engine: 2, sampleSource: 0, stockBank: 2, wtWave: 0, wtPos: 0.3, wtLevel: 0.35, wtDetune: 9, grainLevel: 0.78, grainSize: 180, density: 18, position: 0.25, spray: 0.4, grainPitch: 0, grainSpread: 0.9, subLevel: 0.25, subWave: 0, subOct: 0, f1Type: 0, f1Cutoff: 2200, f1Res: 0.2, f2Type: 2, f2Cutoff: 6800, f2Res: 0.12, filterRoute: 1, filterMix: 0.5, ampA: 0.25, ampD: 0.5, ampS: 0.8, ampR: 0.6, modA: 0.2, modD: 0.4, modS: 0.45, modR: 0.4, envAmt: 0.35, master: 0.78 } },
+      { name: "Granular Pluck", values: { engine: 1, sampleSource: 0, stockBank: 1, wtWave: 0, wtPos: 0.3, wtLevel: 0.45, wtDetune: 6, grainLevel: 0.85, grainSize: 55, density: 34, position: 0.06, spray: 0.12, grainPitch: 12, grainSpread: 0.55, subLevel: 0.15, subWave: 0, subOct: 0, f1Type: 0, f1Cutoff: 3800, f1Res: 0.3, f2Type: 2, f2Cutoff: 7600, f2Res: 0.15, filterRoute: 1, filterMix: 0.45, ampA: 4e-3, ampD: 0.2, ampS: 0.05, ampR: 0.32, modA: 4e-3, modD: 0.16, modS: 0.06, modR: 0.24, envAmt: 0.55, master: 0.8 } },
+      { name: "Hollow Drone", values: { engine: 2, sampleSource: 0, stockBank: 3, wtWave: 3, wtPos: 0.42, wtLevel: 0.42, wtDetune: 11, grainLevel: 0.72, grainSize: 240, density: 10, position: 0.45, spray: 0.5, grainPitch: -12, grainSpread: 0.85, subLevel: 0.4, subWave: 0, subOct: 0, f1Type: 0, f1Cutoff: 900, f1Res: 0.3, f2Type: 3, f2Cutoff: 2400, f2Res: 0.2, filterRoute: 0, filterMix: 0.3, ampA: 0.35, ampD: 0.5, ampS: 0.85, ampR: 0.7, modA: 0.3, modD: 0.45, modS: 0.5, modR: 0.4, envAmt: 0.3, master: 0.76 } }
+    ]
   });
   const root = plate.root;
   const body = plate.body;
@@ -1167,6 +2001,9 @@ async function createGui(plugin) {
       variant,
       columns: cols,
       ariaLabel: info.label || label || id,
+      node,
+      paramId: id,
+      defaultIndex: Math.round(info.defaultValue ?? 0),
       onChange: (index) => send(id, index)
     });
     choiceRows.set(id, row);
