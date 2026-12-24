@@ -2086,11 +2086,12 @@ async function createGui(plugin) {
     readoutMain.textContent = `${Math.round(valueOf("tempo", 120))} BPM \xB7 ${CURVE_LABELS[curCurve]} \xB7 ${gates.reduce((a, b) => a + b, 0)}/16 OPEN`;
     readoutTag.textContent = activePreset >= 0 ? PRESETS[activePreset].name.toUpperCase() : "CUSTOM";
   };
+  const gateDefaults = [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0];
   for (let i = 0; i < 16; i++) {
     const idx = i;
     registerPluginPresetControl(node, {
       paramId: `g${idx}`,
-      defaultValue: Number(infos.get(`g${idx}`)?.defaultValue ?? DEFAULT_GATES[idx]),
+      defaultValue: Number(infos.get(`g${idx}`)?.defaultValue ?? gateDefaults[idx]),
       getValue: () => gates[idx],
       apply: (value) => {
         const next = value >= 0.5 ? 1 : 0;
