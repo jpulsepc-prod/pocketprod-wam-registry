@@ -589,18 +589,253 @@ var BASE_CSS = `
 @media (max-width: 330px) {
   .pp-wgk-preset-save { padding: 0 8px; }
 }
+
+/* ---- FL Studio skin: graphite faceplates, tangerine and lime LEDs ---- */
+.pp-wgk { --wgk-accent: #FF8800 !important; --wgk-lime: #4ADE80; }
+.pp-wgk input[type="range"] { accent-color: #FF8800; }
+.pp-wgk.pp-wgk--obsidian:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--black:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--aluminum:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--silver:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--slate:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--glass:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--purple:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--console:not(.pp-wgk--borderless) {
+  --wgk-ink: #E3E8EC;
+  --wgk-ink-soft: #9AA5AE;
+  --wgk-line: #111315;
+  --wgk-inset: #1F2326;
+  --wgk-value-bg: #15181A;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, #30363B 0%, #262B2F 44%, #23272B 46%, #1C2023 100%) !important;
+  border: 1px solid #111315 !important;
+  color: var(--wgk-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.55), 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+.pp-wgk .pp-wgk-body canvas,
+.pp-wgk canvas {
+  border: 1px solid #111315 !important;
+  border-radius: 3px !important;
+  background: #0B0D0E !important;
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+.pp-wgk .pp-wgk-reactive-wrap {
+  border-radius: 3px;
+  overflow: hidden;
+}
+.pp-wgk canvas.pp-wgk-reactive-trail {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.pp-wgk::before { background: none !important; opacity: 0 !important; }
+.pp-wgk-screw { display: none !important; }
+.pp-wgk-kicker { color: #FFB259 !important; text-shadow: none !important; letter-spacing: 0.16em; }
+.pp-wgk-title { color: #F2F5F7 !important; text-shadow: none !important; }
+.pp-wgk-title-dot { width: 8px !important; height: 8px !important; background: #4ADE80 !important; box-shadow: 0 0 8px rgba(74, 222, 128, 0.75) !important; }
+.pp-wgk-subtitle { color: #FFB259 !important; text-shadow: none !important; }
+.pp-wgk-tagline { color: #9AA5AE !important; }
+.pp-wgk-section { color: #A7B0B8 !important; text-shadow: none !important; }
+.pp-wgk-section::after { background: linear-gradient(90deg, #3A4147, transparent) !important; }
+.pp-wgk-panel,
+.pp-wgk-panel--navy {
+  border: 1px solid #111315 !important;
+  border-radius: 3px !important;
+  background: #15181A !important;
+  color: #E3E8EC !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6) !important;
+}
+.pp-wgk-knob-label,
+.pp-wgk-fader-label,
+.pp-wgk-switch-label,
+.pp-wgk-ledmeter-label { color: #A7B0B8 !important; text-shadow: none !important; }
+.pp-wgk-knob-stage { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)) !important; }
+.pp-wgk-knob-value,
+.pp-wgk-fader-value {
+  border: 1px solid #111315 !important;
+  border-radius: 2px !important;
+  background: #101214 !important;
+  color: #4ADE80 !important;
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.35) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+.pp-wgk-fader-stage {
+  border: 1px solid #111315 !important;
+  border-radius: 3px !important;
+  background: linear-gradient(90deg, #0B0D0E, #23282C 50%, #0B0D0E) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
+.pp-wgk-fader-slot {
+  border-radius: 2px !important;
+  background: #101214 !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+}
+.pp-wgk-fader-fill {
+  border-radius: 1px !important;
+  background: linear-gradient(0deg, #FF8800, #FFB259) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+.pp-wgk-fader-ticks { opacity: 0.35 !important; }
+.pp-wgk-fader-thumb {
+  border-radius: 2px !important;
+  border: 1px solid #0B0D0E !important;
+  background: linear-gradient(180deg, #79828B 0%, #4C555D 44%, #2B3035 52%, #3A4148 100%) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+.pp-wgk-fader-thumb::after {
+  top: 50% !important;
+  height: 2px !important;
+  margin-top: -1px;
+  border-radius: 1px !important;
+  background: #FF8800 !important;
+  box-shadow: 0 0 4px rgba(255, 136, 0, 0.7) !important;
+}
+.pp-wgk-switch-btn {
+  border: 1px solid #111315 !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, #3A4148, #2A2F34) !important;
+  color: #E3E8EC !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.pp-wgk-switch-rail {
+  border-radius: 2px !important;
+  background: #101214 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+.pp-wgk-switch-knob {
+  border-radius: 1px !important;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #b6bdc8 55%, #535c69) !important;
+}
+.pp-wgk-switch-btn[aria-checked="true"] .pp-wgk-switch-rail {
+  background: #4ADE80 !important;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6) !important;
+}
+.pp-wgk-btn {
+  border-radius: 3px !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #3E464D 0%, #32383E 50%, #2A2F34 100%) !important;
+  color: #DDE3E8 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+.pp-wgk-btn:hover {
+  filter: brightness(1.12) !important;
+  border-color: #111315 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+.pp-wgk-btns--push .pp-wgk-btn {
+  border-radius: 2px !important;
+  border-color: #111315 !important;
+  background: linear-gradient(180deg, #3E464D 0%, #32383E 50%, #2A2F34 100%) !important;
+  color: #E3E8EC !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+.pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #FFA033 0%, #FF8800 55%, #E07400 100%) !important;
+  border-color: #111315 !important;
+  color: #1B1205 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(255, 136, 0, 0.45) !important;
+}
+.pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] span { color: #1B1205 !important; }
+.pp-wgk-btns:not(.pp-wgk-btns--push) .pp-wgk-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #FFA033 0%, #FF8800 55%, #E07400 100%) !important;
+  border-color: #111315 !important;
+  color: #1B1205 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(255, 136, 0, 0.4) !important;
+}
+.pp-wgk-btns:not(.pp-wgk-btns--push) .pp-wgk-btn[aria-pressed="true"] span { color: #1B1205 !important; }
+.pp-wgk-ledmeter-track {
+  border: 1px solid #111315 !important;
+  border-radius: 2px !important;
+  background: #101214 !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
+.pp-wgk-ledmeter--vertical .pp-wgk-led,
+.pp-wgk-ledmeter--horizontal .pp-wgk-led { border-radius: 1px !important; }
+.pp-wgk-presetbar {
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  padding: 3px 4px !important;
+  background: linear-gradient(180deg, #2E3338 0%, #23272B 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+.pp-wgk-preset-arrow {
+  width: 25px !important;
+  height: 25px !important;
+  border-radius: 50% !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #3E454C, #2A2F34) !important;
+  color: #FFB259 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+.pp-wgk-preset-arrow:hover {
+  background: linear-gradient(180deg, #FFA033, #E07400) !important;
+  color: #1B1205 !important;
+}
+.pp-wgk-preset-select {
+  height: 25px !important;
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #171A1C, #101214) !important;
+  color: #E3E8EC !important;
+  padding: 0 22px 0 11px !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+.pp-wgk-preset-select:focus-visible {
+  outline: 2px solid #FF8800 !important;
+  outline-offset: 1px;
+}
+.pp-wgk-preset-pick { border-radius: 999px; overflow: hidden; }
+.pp-wgk-preset-select option,
+.pp-wgk-preset-select optgroup { background: #282D32 !important; color: #E3E8EC !important; }
+.pp-wgk-preset-pick::after { color: #FF8800 !important; text-shadow: none !important; }
+.pp-wgk-preset-save {
+  height: 25px !important;
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #FFA033 0%, #FF8800 52%, #E07400 100%) !important;
+  color: #1B1205 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(255, 136, 0, 0.3) !important;
+}
+.pp-wgk-preset-input {
+  height: 25px !important;
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  background: #101214 !important;
+  color: #ffffff !important;
+  padding: 0 11px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+.pp-wgk-preset-input::placeholder { color: #7B868E !important; }
+.pp-wgk-preset-confirm,
+.pp-wgk-preset-cancel {
+  height: 25px !important;
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #3E464D, #2A2F34) !important;
+  color: #E3E8EC !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+.pp-wgk-preset-confirm { background: linear-gradient(180deg, #FFA033, #E07400) !important; color: #1B1205 !important; }
 `;
 var CAP_STOPS = {
-  obsidian: ["#f3e6ff", "#9d6bf0", "#4c1d95"],
-  black: ["#e9d5ff", "#7c3aed", "#2e1065"],
-  bakelite: ["#ffe4fb", "#c77dff", "#5b21b6"],
-  aluminum: ["#ffffff", "#e9d5ff", "#9d6bf0"],
-  red: ["#ffe0f0", "#ff6ec7", "#9d174d"],
-  blue: ["#e0fbff", "#5ce1e6", "#1d4ed8"],
-  green: ["#e6fffa", "#5ce1e6", "#0e7490"],
-  navy: ["#e6dcff", "#6d5bd0", "#2a1150"],
-  cream: ["#ffffff", "#f3e8ff", "#a78bfa"]
+  obsidian: ["#6A737C", "#3A4148", "#15181A"],
+  black: ["#565E66", "#2C3237", "#0C0E10"],
+  bakelite: ["#FFB259", "#C96A00", "#4A2A04"],
+  aluminum: ["#F2F5F7", "#C9D0D6", "#7B868E"],
+  red: ["#FF9A8E", "#FF4D3D", "#7A1A12"],
+  blue: ["#B8E4FF", "#3D9AD9", "#143A5A"],
+  green: ["#B8F7CF", "#4ADE80", "#145A32"],
+  navy: ["#8E9AA6", "#3A4652", "#131A21"],
+  cream: ["#FFFFFF", "#E3E8EC", "#98A2AA"]
 };
+var WGK_ORANGE = "#FF8800";
+var WGK_ORANGE_LIGHT = "#FFB259";
+var WGK_GREEN = "#4ADE80";
 function polar(cx, cy, radius, deg) {
   const rad = (deg - 90) * Math.PI / 180;
   return { x: cx + Math.cos(rad) * radius, y: cy + Math.sin(rad) * radius };
@@ -611,19 +846,22 @@ function arcPath(cx, cy, radius, startDeg, endDeg) {
   const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
   return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${radius} ${radius} 0 ${large} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
-function makeKnobSvg(cap, accent, pointerColor, uid) {
+function makeKnobSvg(cap, _accent, pointerColor, uid, defaultNorm = 0) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 100 100");
   svg.setAttribute("class", "pp-wgk-knob-svg");
   svg.setAttribute("aria-hidden", "true");
   const stops = CAP_STOPS[cap] || CAP_STOPS.obsidian;
+  const defAngle = -135 + clamp01(defaultNorm) * 270;
+  const defA = polar(50, 50, 39.6, defAngle);
+  const defB = polar(50, 50, 45.2, defAngle);
   const ticks = [];
   for (let i = 0; i <= 12; i++) {
     const deg = -135 + 270 * i / 12;
     const major = i % 2 === 0;
     const p0 = polar(50, 50, major ? 45.5 : 46.2, deg);
     const p1 = polar(50, 50, major ? 49 : 48.2, deg);
-    ticks.push(`<line x1="${p0.x.toFixed(2)}" y1="${p0.y.toFixed(2)}" x2="${p1.x.toFixed(2)}" y2="${p1.y.toFixed(2)}" stroke="rgba(243,230,255,${major ? 0.7 : 0.36})" stroke-width="${major ? 1.5 : 1}" stroke-linecap="round"/>`);
+    ticks.push(`<line x1="${p0.x.toFixed(2)}" y1="${p0.y.toFixed(2)}" x2="${p1.x.toFixed(2)}" y2="${p1.y.toFixed(2)}" stroke="rgba(210,218,224,${major ? 0.7 : 0.36})" stroke-width="${major ? 1.5 : 1}" stroke-linecap="round"/>`);
   }
   svg.innerHTML = `
     <defs>
@@ -636,20 +874,26 @@ function makeKnobSvg(cap, accent, pointerColor, uid) {
         <feGaussianBlur stdDeviation="2.3" result="blur"/>
         <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
+      <linearGradient id="wgk-arc-${uid}" x1="10%" y1="90%" x2="90%" y2="10%">
+        <stop offset="0%" stop-color="${WGK_ORANGE}"/>
+        <stop offset="62%" stop-color="${WGK_ORANGE_LIGHT}"/>
+        <stop offset="100%" stop-color="${WGK_GREEN}"/>
+      </linearGradient>
     </defs>
-    <circle cx="50" cy="50" r="41.5" fill="rgba(24,8,52,0.35)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+    <circle cx="50" cy="50" r="41.5" fill="rgba(10,12,14,0.45)" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
     <g>${ticks.join("")}</g>
-    <path d="${arcPath(50, 50, 41.5, -135, 135)}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round"/>
-    <path class="pp-wgk-knob-arc-glow" d="" fill="none" stroke="${accent}" stroke-width="5.2" stroke-linecap="round" filter="url(#wgk-glow-${uid})" opacity="0.72"/>
-    <path class="pp-wgk-knob-arc" d="" fill="none" stroke="${accent}" stroke-width="2.8" stroke-linecap="round"/>
-    <circle cx="50" cy="50" r="29" fill="rgba(14,4,34,0.55)"/>
-    <circle cx="50" cy="50" r="27.5" fill="url(#wgk-body-${uid})" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
-    <path d="M 27 50 A 23 23 0 0 1 50 27 A 23 23 0 0 1 73 50 A 23 23 0 0 0 50 38 A 23 23 0 0 0 27 50 Z" fill="rgba(255,255,255,0.3)"/>
-    <circle cx="50" cy="50" r="27.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
-    <circle cx="50" cy="50" r="20.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.8"/>
+    <path d="${arcPath(50, 50, 41.5, -135, 135)}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-linecap="round"/>
+    <path class="pp-wgk-knob-arc-glow" d="" fill="none" stroke="url(#wgk-arc-${uid})" stroke-width="5.2" stroke-linecap="round" filter="url(#wgk-glow-${uid})" opacity="0.6"/>
+    <path class="pp-wgk-knob-arc" d="" fill="none" stroke="url(#wgk-arc-${uid})" stroke-width="2.8" stroke-linecap="round"/>
+    <line class="pp-wgk-knob-default" x1="${defA.x.toFixed(2)}" y1="${defA.y.toFixed(2)}" x2="${defB.x.toFixed(2)}" y2="${defB.y.toFixed(2)}" stroke="${WGK_GREEN}" stroke-width="2.1" stroke-linecap="round" filter="url(#wgk-glow-${uid})" opacity="0.95"/>
+    <circle cx="50" cy="50" r="29" fill="rgba(8,10,12,0.65)"/>
+    <circle cx="50" cy="50" r="27.5" fill="url(#wgk-body-${uid})" stroke="#0B0D0E" stroke-width="1.2"/>
+    <path d="M 27 50 A 23 23 0 0 1 50 27 A 23 23 0 0 1 73 50 A 23 23 0 0 0 50 38 A 23 23 0 0 0 27 50 Z" fill="rgba(255,255,255,0.16)"/>
+    <circle cx="50" cy="50" r="27.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+    <circle cx="50" cy="50" r="20.5" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.8"/>
     <g class="pp-wgk-knob-pointer" transform="rotate(-135 50 50)">
       <line x1="50" y1="25.5" x2="50" y2="36.5" stroke="${pointerColor}" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="50" cy="24.2" r="2.2" fill="${accent}"/>
+      <circle cx="50" cy="24.2" r="2.2" fill="${WGK_GREEN}"/>
     </g>
   `;
   return svg;
@@ -1180,6 +1424,25 @@ function createPanel(className = "") {
   return el;
 }
 var knobUid = 0;
+function bindHostParamSetter(el, paramId, apply) {
+  el.dataset.paramId = paramId;
+  el.addEventListener("pp-wgk-host-set", (event) => {
+    const value = event.detail?.value;
+    if (typeof value === "number" && Number.isFinite(value)) apply(value);
+  });
+}
+function notifyHostParameterInput(el, paramId, value) {
+  try {
+    el.dispatchEvent(
+      new CustomEvent("pp-wgk-input", {
+        bubbles: true,
+        composed: true,
+        detail: { paramId, value }
+      })
+    );
+  } catch {
+  }
+}
 function createKnob(node, rawInfo, initialValue, options = {}) {
   ensureGuiStyles("pp-wgk-base", BASE_CSS);
   knobUid += 1;
@@ -1192,10 +1455,10 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
   };
   if (options.label) info.label = options.label;
   if (options.format) info.format = options.format;
-  const accent = options.accent || "#5ce1e6";
+  const accent = options.accent || WGK_ORANGE;
   const size = options.size || 70;
   const cap = options.cap || "obsidian";
-  const pointerColor = options.pointerColor || (cap === "aluminum" || cap === "cream" ? "#1b2028" : "#f1f5fb");
+  const pointerColor = options.pointerColor || (cap === "aluminum" || cap === "cream" ? "#1b2028" : WGK_ORANGE_LIGHT);
   const label = info.label || info.id;
   const wrap = document.createElement("div");
   wrap.className = "pp-wgk-knob";
@@ -1212,7 +1475,8 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
   stage.tabIndex = 0;
   stage.setAttribute("role", "slider");
   stage.setAttribute("aria-label", label);
-  const svg = makeKnobSvg(cap, accent, pointerColor, knobUid);
+  const defaultNorm = normalizeParam(info, Number.isFinite(Number(info.defaultValue)) ? Number(info.defaultValue) : 0);
+  const svg = makeKnobSvg(cap, accent, pointerColor, knobUid, defaultNorm);
   stage.appendChild(svg);
   wrap.appendChild(stage);
   let valueEl = null;
@@ -1267,6 +1531,7 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
     if (write) {
       if (options.onInput) options.onInput(value);
       else sendParameter(node, info.id, value);
+      notifyHostParameterInput(wrap, info.id, value);
     }
   };
   const changeNorm = (norm, write = false) => setValue(denormalizeParam(info, clamp01(norm)), write);
@@ -1326,6 +1591,7 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
       defaultValue: def
     });
   }
+  bindHostParamSetter(wrap, info.id, (next) => setValue(next, false));
   paint();
   return {
     el: wrap,
@@ -1603,7 +1869,7 @@ function registerReactiveKnob(node, el, stage, glowEl, arcEl, accent) {
   startReactiveUi();
 }
 function parseAccent(accent) {
-  const value = (accent || "#5ce1e6").trim();
+  const value = (accent || WGK_ORANGE).trim();
   const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
   if (hex) {
     const raw = hex[1];
@@ -1612,7 +1878,7 @@ function parseAccent(accent) {
   }
   const rgb = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(value);
   if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
-  return [34, 211, 238];
+  return [255, 136, 0];
 }
 function rgba(accent, alpha) {
   const [r, g, b] = parseAccent(accent);
@@ -1680,7 +1946,7 @@ function drawReactiveOverlay(item, state, now) {
   const peak = state.peak;
   const spring = Math.min(1.4, state.spring);
   const energy = clamp01(level * 0.62 + spring * 0.48 + peak * 0.18);
-  const accent = item.accent || "#5ce1e6";
+  const accent = WGK_ORANGE;
   item.trails.pop();
   const fresh = new Float32Array(WAVE_POINTS);
   for (let i = 0; i < WAVE_POINTS; i++) {
@@ -1722,9 +1988,9 @@ function drawReactiveOverlay(item, state, now) {
     const bh = Math.max(1, shaped * maxBar);
     const x = i * (barW + gap);
     const grad = ctx.createLinearGradient(0, h, 0, h - bh);
-    grad.addColorStop(0, rgba(accent, 0.08 + energy * 0.18));
-    grad.addColorStop(0.65, rgba(accent, 0.25 + energy * 0.32));
-    grad.addColorStop(1, `rgba(255,255,255,${(0.12 + energy * 0.36).toFixed(3)})`);
+    grad.addColorStop(0, rgba(WGK_ORANGE, 0.08 + energy * 0.18));
+    grad.addColorStop(0.65, rgba(WGK_GREEN, 0.2 + energy * 0.3));
+    grad.addColorStop(1, `rgba(74,222,128,${(0.16 + energy * 0.42).toFixed(3)})`);
     ctx.fillStyle = grad;
     ctx.shadowColor = accent;
     ctx.shadowBlur = 2 + peak * 5;

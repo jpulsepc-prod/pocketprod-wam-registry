@@ -589,18 +589,253 @@ var BASE_CSS = `
 @media (max-width: 330px) {
   .pp-wgk-preset-save { padding: 0 8px; }
 }
+
+/* ---- FL Studio skin: graphite faceplates, tangerine and lime LEDs ---- */
+.pp-wgk { --wgk-accent: #FF8800 !important; --wgk-lime: #4ADE80; }
+.pp-wgk input[type="range"] { accent-color: #FF8800; }
+.pp-wgk.pp-wgk--obsidian:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--black:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--aluminum:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--silver:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--slate:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--glass:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--purple:not(.pp-wgk--borderless),
+.pp-wgk.pp-wgk--console:not(.pp-wgk--borderless) {
+  --wgk-ink: #E3E8EC;
+  --wgk-ink-soft: #9AA5AE;
+  --wgk-line: #111315;
+  --wgk-inset: #1F2326;
+  --wgk-value-bg: #15181A;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, #30363B 0%, #262B2F 44%, #23272B 46%, #1C2023 100%) !important;
+  border: 1px solid #111315 !important;
+  color: var(--wgk-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.55), 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+.pp-wgk .pp-wgk-body canvas,
+.pp-wgk canvas {
+  border: 1px solid #111315 !important;
+  border-radius: 3px !important;
+  background: #0B0D0E !important;
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+.pp-wgk .pp-wgk-reactive-wrap {
+  border-radius: 3px;
+  overflow: hidden;
+}
+.pp-wgk canvas.pp-wgk-reactive-trail {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.pp-wgk::before { background: none !important; opacity: 0 !important; }
+.pp-wgk-screw { display: none !important; }
+.pp-wgk-kicker { color: #FFB259 !important; text-shadow: none !important; letter-spacing: 0.16em; }
+.pp-wgk-title { color: #F2F5F7 !important; text-shadow: none !important; }
+.pp-wgk-title-dot { width: 8px !important; height: 8px !important; background: #4ADE80 !important; box-shadow: 0 0 8px rgba(74, 222, 128, 0.75) !important; }
+.pp-wgk-subtitle { color: #FFB259 !important; text-shadow: none !important; }
+.pp-wgk-tagline { color: #9AA5AE !important; }
+.pp-wgk-section { color: #A7B0B8 !important; text-shadow: none !important; }
+.pp-wgk-section::after { background: linear-gradient(90deg, #3A4147, transparent) !important; }
+.pp-wgk-panel,
+.pp-wgk-panel--navy {
+  border: 1px solid #111315 !important;
+  border-radius: 3px !important;
+  background: #15181A !important;
+  color: #E3E8EC !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6) !important;
+}
+.pp-wgk-knob-label,
+.pp-wgk-fader-label,
+.pp-wgk-switch-label,
+.pp-wgk-ledmeter-label { color: #A7B0B8 !important; text-shadow: none !important; }
+.pp-wgk-knob-stage { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)) !important; }
+.pp-wgk-knob-value,
+.pp-wgk-fader-value {
+  border: 1px solid #111315 !important;
+  border-radius: 2px !important;
+  background: #101214 !important;
+  color: #4ADE80 !important;
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.35) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+.pp-wgk-fader-stage {
+  border: 1px solid #111315 !important;
+  border-radius: 3px !important;
+  background: linear-gradient(90deg, #0B0D0E, #23282C 50%, #0B0D0E) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
+.pp-wgk-fader-slot {
+  border-radius: 2px !important;
+  background: #101214 !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+}
+.pp-wgk-fader-fill {
+  border-radius: 1px !important;
+  background: linear-gradient(0deg, #FF8800, #FFB259) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+.pp-wgk-fader-ticks { opacity: 0.35 !important; }
+.pp-wgk-fader-thumb {
+  border-radius: 2px !important;
+  border: 1px solid #0B0D0E !important;
+  background: linear-gradient(180deg, #79828B 0%, #4C555D 44%, #2B3035 52%, #3A4148 100%) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+.pp-wgk-fader-thumb::after {
+  top: 50% !important;
+  height: 2px !important;
+  margin-top: -1px;
+  border-radius: 1px !important;
+  background: #FF8800 !important;
+  box-shadow: 0 0 4px rgba(255, 136, 0, 0.7) !important;
+}
+.pp-wgk-switch-btn {
+  border: 1px solid #111315 !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, #3A4148, #2A2F34) !important;
+  color: #E3E8EC !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.pp-wgk-switch-rail {
+  border-radius: 2px !important;
+  background: #101214 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+.pp-wgk-switch-knob {
+  border-radius: 1px !important;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #b6bdc8 55%, #535c69) !important;
+}
+.pp-wgk-switch-btn[aria-checked="true"] .pp-wgk-switch-rail {
+  background: #4ADE80 !important;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6) !important;
+}
+.pp-wgk-btn {
+  border-radius: 3px !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #3E464D 0%, #32383E 50%, #2A2F34 100%) !important;
+  color: #DDE3E8 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+.pp-wgk-btn:hover {
+  filter: brightness(1.12) !important;
+  border-color: #111315 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+.pp-wgk-btns--push .pp-wgk-btn {
+  border-radius: 2px !important;
+  border-color: #111315 !important;
+  background: linear-gradient(180deg, #3E464D 0%, #32383E 50%, #2A2F34 100%) !important;
+  color: #E3E8EC !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+.pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #FFA033 0%, #FF8800 55%, #E07400 100%) !important;
+  border-color: #111315 !important;
+  color: #1B1205 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(255, 136, 0, 0.45) !important;
+}
+.pp-wgk-btns--push .pp-wgk-btn[aria-pressed="true"] span { color: #1B1205 !important; }
+.pp-wgk-btns:not(.pp-wgk-btns--push) .pp-wgk-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #FFA033 0%, #FF8800 55%, #E07400 100%) !important;
+  border-color: #111315 !important;
+  color: #1B1205 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(255, 136, 0, 0.4) !important;
+}
+.pp-wgk-btns:not(.pp-wgk-btns--push) .pp-wgk-btn[aria-pressed="true"] span { color: #1B1205 !important; }
+.pp-wgk-ledmeter-track {
+  border: 1px solid #111315 !important;
+  border-radius: 2px !important;
+  background: #101214 !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
+.pp-wgk-ledmeter--vertical .pp-wgk-led,
+.pp-wgk-ledmeter--horizontal .pp-wgk-led { border-radius: 1px !important; }
+.pp-wgk-presetbar {
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  padding: 3px 4px !important;
+  background: linear-gradient(180deg, #2E3338 0%, #23272B 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+.pp-wgk-preset-arrow {
+  width: 25px !important;
+  height: 25px !important;
+  border-radius: 50% !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #3E454C, #2A2F34) !important;
+  color: #FFB259 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+.pp-wgk-preset-arrow:hover {
+  background: linear-gradient(180deg, #FFA033, #E07400) !important;
+  color: #1B1205 !important;
+}
+.pp-wgk-preset-select {
+  height: 25px !important;
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #171A1C, #101214) !important;
+  color: #E3E8EC !important;
+  padding: 0 22px 0 11px !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+.pp-wgk-preset-select:focus-visible {
+  outline: 2px solid #FF8800 !important;
+  outline-offset: 1px;
+}
+.pp-wgk-preset-pick { border-radius: 999px; overflow: hidden; }
+.pp-wgk-preset-select option,
+.pp-wgk-preset-select optgroup { background: #282D32 !important; color: #E3E8EC !important; }
+.pp-wgk-preset-pick::after { color: #FF8800 !important; text-shadow: none !important; }
+.pp-wgk-preset-save {
+  height: 25px !important;
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #FFA033 0%, #FF8800 52%, #E07400 100%) !important;
+  color: #1B1205 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 8px rgba(255, 136, 0, 0.3) !important;
+}
+.pp-wgk-preset-input {
+  height: 25px !important;
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  background: #101214 !important;
+  color: #ffffff !important;
+  padding: 0 11px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+.pp-wgk-preset-input::placeholder { color: #7B868E !important; }
+.pp-wgk-preset-confirm,
+.pp-wgk-preset-cancel {
+  height: 25px !important;
+  border-radius: 999px !important;
+  border: 1px solid #111315 !important;
+  background: linear-gradient(180deg, #3E464D, #2A2F34) !important;
+  color: #E3E8EC !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+.pp-wgk-preset-confirm { background: linear-gradient(180deg, #FFA033, #E07400) !important; color: #1B1205 !important; }
 `;
 var CAP_STOPS = {
-  obsidian: ["#f3e6ff", "#9d6bf0", "#4c1d95"],
-  black: ["#e9d5ff", "#7c3aed", "#2e1065"],
-  bakelite: ["#ffe4fb", "#c77dff", "#5b21b6"],
-  aluminum: ["#ffffff", "#e9d5ff", "#9d6bf0"],
-  red: ["#ffe0f0", "#ff6ec7", "#9d174d"],
-  blue: ["#e0fbff", "#5ce1e6", "#1d4ed8"],
-  green: ["#e6fffa", "#5ce1e6", "#0e7490"],
-  navy: ["#e6dcff", "#6d5bd0", "#2a1150"],
-  cream: ["#ffffff", "#f3e8ff", "#a78bfa"]
+  obsidian: ["#6A737C", "#3A4148", "#15181A"],
+  black: ["#565E66", "#2C3237", "#0C0E10"],
+  bakelite: ["#FFB259", "#C96A00", "#4A2A04"],
+  aluminum: ["#F2F5F7", "#C9D0D6", "#7B868E"],
+  red: ["#FF9A8E", "#FF4D3D", "#7A1A12"],
+  blue: ["#B8E4FF", "#3D9AD9", "#143A5A"],
+  green: ["#B8F7CF", "#4ADE80", "#145A32"],
+  navy: ["#8E9AA6", "#3A4652", "#131A21"],
+  cream: ["#FFFFFF", "#E3E8EC", "#98A2AA"]
 };
+var WGK_ORANGE = "#FF8800";
+var WGK_ORANGE_LIGHT = "#FFB259";
+var WGK_GREEN = "#4ADE80";
 function polar(cx, cy, radius, deg) {
   const rad = (deg - 90) * Math.PI / 180;
   return { x: cx + Math.cos(rad) * radius, y: cy + Math.sin(rad) * radius };
@@ -611,19 +846,22 @@ function arcPath(cx, cy, radius, startDeg, endDeg) {
   const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
   return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${radius} ${radius} 0 ${large} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
-function makeKnobSvg(cap, accent, pointerColor, uid) {
+function makeKnobSvg(cap, _accent, pointerColor, uid, defaultNorm = 0) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 100 100");
   svg.setAttribute("class", "pp-wgk-knob-svg");
   svg.setAttribute("aria-hidden", "true");
   const stops = CAP_STOPS[cap] || CAP_STOPS.obsidian;
+  const defAngle = -135 + clamp01(defaultNorm) * 270;
+  const defA = polar(50, 50, 39.6, defAngle);
+  const defB = polar(50, 50, 45.2, defAngle);
   const ticks = [];
   for (let i = 0; i <= 12; i++) {
     const deg = -135 + 270 * i / 12;
     const major = i % 2 === 0;
     const p0 = polar(50, 50, major ? 45.5 : 46.2, deg);
     const p1 = polar(50, 50, major ? 49 : 48.2, deg);
-    ticks.push(`<line x1="${p0.x.toFixed(2)}" y1="${p0.y.toFixed(2)}" x2="${p1.x.toFixed(2)}" y2="${p1.y.toFixed(2)}" stroke="rgba(243,230,255,${major ? 0.7 : 0.36})" stroke-width="${major ? 1.5 : 1}" stroke-linecap="round"/>`);
+    ticks.push(`<line x1="${p0.x.toFixed(2)}" y1="${p0.y.toFixed(2)}" x2="${p1.x.toFixed(2)}" y2="${p1.y.toFixed(2)}" stroke="rgba(210,218,224,${major ? 0.7 : 0.36})" stroke-width="${major ? 1.5 : 1}" stroke-linecap="round"/>`);
   }
   svg.innerHTML = `
     <defs>
@@ -636,20 +874,26 @@ function makeKnobSvg(cap, accent, pointerColor, uid) {
         <feGaussianBlur stdDeviation="2.3" result="blur"/>
         <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
+      <linearGradient id="wgk-arc-${uid}" x1="10%" y1="90%" x2="90%" y2="10%">
+        <stop offset="0%" stop-color="${WGK_ORANGE}"/>
+        <stop offset="62%" stop-color="${WGK_ORANGE_LIGHT}"/>
+        <stop offset="100%" stop-color="${WGK_GREEN}"/>
+      </linearGradient>
     </defs>
-    <circle cx="50" cy="50" r="41.5" fill="rgba(24,8,52,0.35)" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+    <circle cx="50" cy="50" r="41.5" fill="rgba(10,12,14,0.45)" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
     <g>${ticks.join("")}</g>
-    <path d="${arcPath(50, 50, 41.5, -135, 135)}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round"/>
-    <path class="pp-wgk-knob-arc-glow" d="" fill="none" stroke="${accent}" stroke-width="5.2" stroke-linecap="round" filter="url(#wgk-glow-${uid})" opacity="0.72"/>
-    <path class="pp-wgk-knob-arc" d="" fill="none" stroke="${accent}" stroke-width="2.8" stroke-linecap="round"/>
-    <circle cx="50" cy="50" r="29" fill="rgba(14,4,34,0.55)"/>
-    <circle cx="50" cy="50" r="27.5" fill="url(#wgk-body-${uid})" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
-    <path d="M 27 50 A 23 23 0 0 1 50 27 A 23 23 0 0 1 73 50 A 23 23 0 0 0 50 38 A 23 23 0 0 0 27 50 Z" fill="rgba(255,255,255,0.3)"/>
-    <circle cx="50" cy="50" r="27.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
-    <circle cx="50" cy="50" r="20.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.8"/>
+    <path d="${arcPath(50, 50, 41.5, -135, 135)}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-linecap="round"/>
+    <path class="pp-wgk-knob-arc-glow" d="" fill="none" stroke="url(#wgk-arc-${uid})" stroke-width="5.2" stroke-linecap="round" filter="url(#wgk-glow-${uid})" opacity="0.6"/>
+    <path class="pp-wgk-knob-arc" d="" fill="none" stroke="url(#wgk-arc-${uid})" stroke-width="2.8" stroke-linecap="round"/>
+    <line class="pp-wgk-knob-default" x1="${defA.x.toFixed(2)}" y1="${defA.y.toFixed(2)}" x2="${defB.x.toFixed(2)}" y2="${defB.y.toFixed(2)}" stroke="${WGK_GREEN}" stroke-width="2.1" stroke-linecap="round" filter="url(#wgk-glow-${uid})" opacity="0.95"/>
+    <circle cx="50" cy="50" r="29" fill="rgba(8,10,12,0.65)"/>
+    <circle cx="50" cy="50" r="27.5" fill="url(#wgk-body-${uid})" stroke="#0B0D0E" stroke-width="1.2"/>
+    <path d="M 27 50 A 23 23 0 0 1 50 27 A 23 23 0 0 1 73 50 A 23 23 0 0 0 50 38 A 23 23 0 0 0 27 50 Z" fill="rgba(255,255,255,0.16)"/>
+    <circle cx="50" cy="50" r="27.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+    <circle cx="50" cy="50" r="20.5" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.8"/>
     <g class="pp-wgk-knob-pointer" transform="rotate(-135 50 50)">
       <line x1="50" y1="25.5" x2="50" y2="36.5" stroke="${pointerColor}" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="50" cy="24.2" r="2.2" fill="${accent}"/>
+      <circle cx="50" cy="24.2" r="2.2" fill="${WGK_GREEN}"/>
     </g>
   `;
   return svg;
@@ -1193,6 +1437,25 @@ function createSectionTitle(text) {
   return el;
 }
 var knobUid = 0;
+function bindHostParamSetter(el, paramId, apply) {
+  el.dataset.paramId = paramId;
+  el.addEventListener("pp-wgk-host-set", (event) => {
+    const value = event.detail?.value;
+    if (typeof value === "number" && Number.isFinite(value)) apply(value);
+  });
+}
+function notifyHostParameterInput(el, paramId, value) {
+  try {
+    el.dispatchEvent(
+      new CustomEvent("pp-wgk-input", {
+        bubbles: true,
+        composed: true,
+        detail: { paramId, value }
+      })
+    );
+  } catch {
+  }
+}
 function createKnob(node, rawInfo, initialValue, options = {}) {
   ensureGuiStyles("pp-wgk-base", BASE_CSS);
   knobUid += 1;
@@ -1205,10 +1468,10 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
   };
   if (options.label) info.label = options.label;
   if (options.format) info.format = options.format;
-  const accent = options.accent || "#5ce1e6";
+  const accent = options.accent || WGK_ORANGE;
   const size = options.size || 70;
   const cap = options.cap || "obsidian";
-  const pointerColor = options.pointerColor || (cap === "aluminum" || cap === "cream" ? "#1b2028" : "#f1f5fb");
+  const pointerColor = options.pointerColor || (cap === "aluminum" || cap === "cream" ? "#1b2028" : WGK_ORANGE_LIGHT);
   const label = info.label || info.id;
   const wrap = document.createElement("div");
   wrap.className = "pp-wgk-knob";
@@ -1225,7 +1488,8 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
   stage.tabIndex = 0;
   stage.setAttribute("role", "slider");
   stage.setAttribute("aria-label", label);
-  const svg = makeKnobSvg(cap, accent, pointerColor, knobUid);
+  const defaultNorm = normalizeParam(info, Number.isFinite(Number(info.defaultValue)) ? Number(info.defaultValue) : 0);
+  const svg = makeKnobSvg(cap, accent, pointerColor, knobUid, defaultNorm);
   stage.appendChild(svg);
   wrap.appendChild(stage);
   let valueEl = null;
@@ -1280,6 +1544,7 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
     if (write) {
       if (options.onInput) options.onInput(value);
       else sendParameter(node, info.id, value);
+      notifyHostParameterInput(wrap, info.id, value);
     }
   };
   const changeNorm = (norm, write = false) => setValue(denormalizeParam(info, clamp01(norm)), write);
@@ -1339,6 +1604,7 @@ function createKnob(node, rawInfo, initialValue, options = {}) {
       defaultValue: def
     });
   }
+  bindHostParamSetter(wrap, info.id, (next) => setValue(next, false));
   paint();
   return {
     el: wrap,
@@ -1616,7 +1882,7 @@ function registerReactiveKnob(node, el, stage, glowEl, arcEl, accent) {
   startReactiveUi();
 }
 function parseAccent(accent) {
-  const value = (accent || "#5ce1e6").trim();
+  const value = (accent || WGK_ORANGE).trim();
   const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
   if (hex) {
     const raw = hex[1];
@@ -1625,7 +1891,7 @@ function parseAccent(accent) {
   }
   const rgb = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(value);
   if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
-  return [34, 211, 238];
+  return [255, 136, 0];
 }
 function rgba(accent, alpha) {
   const [r, g, b] = parseAccent(accent);
@@ -1693,7 +1959,7 @@ function drawReactiveOverlay(item, state, now) {
   const peak = state.peak;
   const spring = Math.min(1.4, state.spring);
   const energy = clamp01(level * 0.62 + spring * 0.48 + peak * 0.18);
-  const accent = item.accent || "#5ce1e6";
+  const accent = WGK_ORANGE;
   item.trails.pop();
   const fresh = new Float32Array(WAVE_POINTS);
   for (let i = 0; i < WAVE_POINTS; i++) {
@@ -1735,9 +2001,9 @@ function drawReactiveOverlay(item, state, now) {
     const bh = Math.max(1, shaped * maxBar);
     const x = i * (barW + gap);
     const grad = ctx.createLinearGradient(0, h, 0, h - bh);
-    grad.addColorStop(0, rgba(accent, 0.08 + energy * 0.18));
-    grad.addColorStop(0.65, rgba(accent, 0.25 + energy * 0.32));
-    grad.addColorStop(1, `rgba(255,255,255,${(0.12 + energy * 0.36).toFixed(3)})`);
+    grad.addColorStop(0, rgba(WGK_ORANGE, 0.08 + energy * 0.18));
+    grad.addColorStop(0.65, rgba(WGK_GREEN, 0.2 + energy * 0.3));
+    grad.addColorStop(1, `rgba(74,222,128,${(0.16 + energy * 0.42).toFixed(3)})`);
     ctx.fillStyle = grad;
     ctx.shadowColor = accent;
     ctx.shadowBlur = 2 + peak * 5;
@@ -1867,11 +2133,11 @@ async function createGui(plugin) {
   root.style.borderColor = "rgba(244,114,182,0.32)";
   ensureGuiStyles(
     "pp-vhs-style",
-    `.pp-vhs-stripe{height:5px;border-radius:4px;background:repeating-linear-gradient(90deg, #f472b6 0 18%, #fde68a 18% 36%, #22d3ee 36% 54%, #a78bfa 54% 72%, #f472b6 72% 90%, #22d3ee 90% 100%);box-shadow:0 0 12px rgba(244,114,182,0.45), inset 0 1px 0 rgba(255,255,255,0.35);opacity:0.9;}
-.pp-vhs-canvas{display:block;width:100%;height:auto;border-radius:13px;border:1px solid rgba(244,114,182,0.28);background:#0a0714;box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 22px rgba(0,0,0,0.46);}
-.pp-vhs-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;min-width:0;padding:6px 9px;border-radius:9px;border:1px solid rgba(34,211,238,0.22);background:rgba(4,8,18,0.5);font-family:"JetBrains Mono",ui-monospace,monospace;}
-.pp-vhs-strip span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:700;color:#fce7f3;letter-spacing:0.04em;}
-.pp-vhs-strip span:last-child{flex:none;white-space:nowrap;font-size:8px;font-weight:700;color:#22d3ee;letter-spacing:0.08em;}`
+    `.pp-vhs-stripe{height:5px;border-radius:2px;background:repeating-linear-gradient(90deg, #FF8800 0 18%, #23272B 18% 36%, #4ADE80 36% 54%, #23272B 54% 72%, #FF8800 72% 90%, #4ADE80 90% 100%);box-shadow:0 0 10px rgba(255,136,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25);opacity:0.95;}
+.pp-vhs-canvas{display:block;width:100%;height:auto;border-radius:3px;border:1px solid #111315;background:#0B0D0E;box-shadow:inset 0 2px 7px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.05);}
+.pp-vhs-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;min-width:0;padding:6px 9px;border-radius:3px;border:1px solid #111315;background:#15181A;box-shadow:inset 0 1px 2px rgba(0,0,0,0.6);font-family:"JetBrains Mono",ui-monospace,monospace;}
+.pp-vhs-strip span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:700;color:#FFB259;letter-spacing:0.04em;}
+.pp-vhs-strip span:last-child{flex:none;white-space:nowrap;font-size:8px;font-weight:700;color:#4ADE80;letter-spacing:0.08em;}`
   );
   const stripe = document.createElement("div");
   stripe.className = "pp-vhs-stripe";
@@ -1954,9 +2220,9 @@ async function createGui(plugin) {
     ctx.translate(cx, cy);
     ctx.rotate(angle);
     const pack = ctx.createRadialGradient(0, 0, radius * 0.34, 0, 0, radius);
-    pack.addColorStop(0, "#2a1b2c");
-    pack.addColorStop(0.72, filled ? color : "#3d2b40");
-    pack.addColorStop(1, "#1a1020");
+    pack.addColorStop(0, "#2A2F33");
+    pack.addColorStop(0.72, filled ? color : "#3E444A");
+    pack.addColorStop(1, "#15181A");
     ctx.fillStyle = pack;
     ctx.beginPath();
     ctx.arc(0, 0, radius, 0, Math.PI * 2);
@@ -1968,11 +2234,11 @@ async function createGui(plugin) {
     ctx.arc(0, 0, radius, 0, Math.PI * 2);
     ctx.stroke();
     ctx.globalAlpha = 1;
-    ctx.fillStyle = "#f5f3f7";
+    ctx.fillStyle = "#E3E8EC";
     ctx.beginPath();
     ctx.arc(0, 0, radius * 0.42, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#1a1222";
+    ctx.fillStyle = "#15181A";
     ctx.beginPath();
     ctx.arc(0, 0, radius * 0.3, 0, Math.PI * 2);
     ctx.fill();
@@ -1985,14 +2251,14 @@ async function createGui(plugin) {
       ctx.lineTo(Math.cos(a) * radius * 0.68, Math.sin(a) * radius * 0.68);
       ctx.stroke();
     }
-    ctx.fillStyle = "#0f0a16";
+    ctx.fillStyle = "#0B0D0E";
     for (let i = 0; i < 6; i++) {
       const a = i * Math.PI * 2 / 6 + Math.PI / 6;
       ctx.beginPath();
       ctx.arc(Math.cos(a) * radius * 0.54, Math.sin(a) * radius * 0.54, radius * 0.07, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = "#f472b6";
+    ctx.fillStyle = "#FF8800";
     ctx.beginPath();
     ctx.arc(0, 0, radius * 0.12, 0, Math.PI * 2);
     ctx.fill();
@@ -2022,14 +2288,14 @@ async function createGui(plugin) {
     }
     ctx.clearRect(0, 0, w, h);
     const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, "#241338");
-    bg.addColorStop(0.48, "#0d0818");
-    bg.addColorStop(1, "#150d22");
+    bg.addColorStop(0, "#171A1D");
+    bg.addColorStop(0.48, "#0B0D0E");
+    bg.addColorStop(1, "#121517");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
     const glow = ctx.createRadialGradient(w * 0.5, h * 0.54, 6, w * 0.5, h * 0.54, w * 0.52);
-    glow.addColorStop(0, `rgba(244,114,182,${0.14 + wash * 0.2})`);
-    glow.addColorStop(0.45, `rgba(34,211,238,${0.06 + wash * 0.12})`);
+    glow.addColorStop(0, `rgba(255,136,0,${0.12 + wash * 0.18})`);
+    glow.addColorStop(0.45, `rgba(74,222,128,${0.05 + wash * 0.1})`);
     glow.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
@@ -2042,9 +2308,9 @@ async function createGui(plugin) {
     ctx.shadowBlur = 16;
     ctx.shadowOffsetY = 6;
     const shellGrad = ctx.createLinearGradient(0, shellY, 0, shellY + shellH);
-    shellGrad.addColorStop(0, "#3a2b52");
-    shellGrad.addColorStop(0.45, "#211733");
-    shellGrad.addColorStop(1, "#140d22");
+    shellGrad.addColorStop(0, "#343B41");
+    shellGrad.addColorStop(0.45, "#23272B");
+    shellGrad.addColorStop(1, "#1A1D20");
     ctx.fillStyle = shellGrad;
     if (ctx.roundRect) {
       ctx.beginPath();
@@ -2054,7 +2320,7 @@ async function createGui(plugin) {
       ctx.fillRect(shellX, shellY, shellW, shellH);
     }
     ctx.restore();
-    ctx.strokeStyle = "rgba(244,114,182,0.55)";
+    ctx.strokeStyle = "rgba(255,136,0,0.5)";
     ctx.lineWidth = 1.5;
     if (ctx.roundRect) {
       ctx.beginPath();
@@ -2067,7 +2333,7 @@ async function createGui(plugin) {
     const winY = h * 0.22;
     const winW = w * 0.72;
     const winH = h * 0.47;
-    ctx.fillStyle = "rgba(5,6,15,0.72)";
+    ctx.fillStyle = "rgba(11,13,14,0.85)";
     if (ctx.roundRect) {
       ctx.beginPath();
       ctx.roundRect(winX, winY, winW, winH, 11);
@@ -2075,7 +2341,7 @@ async function createGui(plugin) {
     } else {
       ctx.fillRect(winX, winY, winW, winH);
     }
-    ctx.strokeStyle = "rgba(34,211,238,0.28)";
+    ctx.strokeStyle = "rgba(74,222,128,0.26)";
     ctx.lineWidth = 1;
     if (ctx.roundRect) {
       ctx.beginPath();
@@ -2095,13 +2361,13 @@ async function createGui(plugin) {
     ctx.moveTo(leftX, ribbonY);
     ctx.lineTo(rightX, ribbonY);
     ctx.stroke();
-    ctx.strokeStyle = "rgba(244,114,182,0.25)";
+    ctx.strokeStyle = "rgba(255,136,0,0.25)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(leftX, ribbonY - 1.5);
     ctx.lineTo(rightX, ribbonY - 1.5);
     ctx.stroke();
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#A7B0B8";
     if (ctx.roundRect) {
       ctx.beginPath();
       ctx.roundRect(w * 0.5 - 24, ribbonY + 2, 48, 18, 4);
@@ -2109,17 +2375,17 @@ async function createGui(plugin) {
     } else {
       ctx.fillRect(w * 0.5 - 24, ribbonY + 2, 48, 18);
     }
-    ctx.fillStyle = "#0f0a16";
+    ctx.fillStyle = "#0B0D0E";
     ctx.fillRect(w * 0.5 - 14, ribbonY + 6, 8, 8);
     ctx.fillRect(w * 0.5 + 6, ribbonY + 6, 8, 8);
-    ctx.fillStyle = "#22d3ee";
+    ctx.fillStyle = "#4ADE80";
     ctx.beginPath();
     ctx.arc(w * 0.5, ribbonY + 10, 2.4, 0, Math.PI * 2);
     ctx.fill();
     if (audio.level > 0.02 || audio.spring > 0.05) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      for (const [gx, col] of [[leftX, "#f472b6"], [rightX, "#22d3ee"]]) {
+      for (const [gx, col] of [[leftX, "#FF8800"], [rightX, "#4ADE80"]]) {
         const halo = ctx.createRadialGradient(gx, cy, reelR * 0.5, gx, cy, reelR * 1.7);
         halo.addColorStop(0, `rgba(255,255,255,${0.08 + audio.level * 0.14})`);
         halo.addColorStop(0.5, col);
@@ -2132,25 +2398,25 @@ async function createGui(plugin) {
       }
       ctx.restore();
     }
-    drawReel(leftX, cy, reelR, leftAngle, "#f472b6", true);
-    drawReel(rightX, cy, reelR, rightAngle, "#22d3ee", false);
+    drawReel(leftX, cy, reelR, leftAngle, "#FF8800", true);
+    drawReel(rightX, cy, reelR, rightAngle, "#4ADE80", false);
     const labelY = winY + winH + 8;
-    ctx.fillStyle = "rgba(244,114,182,0.14)";
+    ctx.fillStyle = "rgba(255,136,0,0.12)";
     ctx.fillRect(w * 0.2, labelY, w * 0.6, 22);
-    ctx.strokeStyle = "rgba(244,114,182,0.38)";
+    ctx.strokeStyle = "rgba(255,136,0,0.36)";
     ctx.lineWidth = 1;
     ctx.strokeRect(w * 0.2 + 0.5, labelY + 0.5, w * 0.6 - 1, 21);
     ctx.font = '700 8px "JetBrains Mono", ui-monospace, monospace';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = "#fce7f3";
+    ctx.fillStyle = "#FFB259";
     ctx.fillText("VHS DREAM \xB7 120 MIN \xB7 STEREO", w * 0.5, labelY + 11.5);
     for (const [sx, sy] of [[shellX + 12, shellY + 12], [shellX + shellW - 12, shellY + 12], [shellX + 12, shellY + shellH - 12], [shellX + shellW - 12, shellY + shellH - 12]]) {
-      ctx.fillStyle = "#b8a6cf";
+      ctx.fillStyle = "#7B868E";
       ctx.beginPath();
       ctx.arc(sx, sy, 2.6, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "rgba(15,10,22,0.7)";
+      ctx.strokeStyle = "rgba(11,13,14,0.75)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(sx - 1.6, sy - 1);
@@ -2160,7 +2426,7 @@ async function createGui(plugin) {
     ctx.font = '700 11px "JetBrains Mono", ui-monospace, monospace';
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    ctx.fillStyle = "#22d3ee";
+    ctx.fillStyle = "#4ADE80";
     ctx.fillText("\u25B6 PLAY", 16, 10);
     ctx.textAlign = "right";
     ctx.fillStyle = "rgba(248,250,252,0.86)";
@@ -2168,7 +2434,7 @@ async function createGui(plugin) {
     const bandY = shellY + t * (42 + audio.level * 90 + audio.spring * 45) % shellH;
     ctx.fillStyle = `rgba(255,255,255,${0.035 + drift * 0.06 + audio.level * 0.06})`;
     ctx.fillRect(shellX, bandY, shellW, 6 + drift * 8);
-    ctx.fillStyle = `rgba(34,211,238,${0.14 + drift * 0.14 + audio.peak * 0.22})`;
+    ctx.fillStyle = `rgba(255,136,0,${0.14 + drift * 0.14 + audio.peak * 0.22})`;
     ctx.fillRect(shellX, bandY + 1, shellW, 1.4 + audio.peak * 1.8);
     const jitter = audio.kick > 0.2 ? Math.sin(t * 90) * audio.kick * 3 : 0;
     for (let y = shellY + 3; y < shellY + shellH; y += 5) {
@@ -2176,11 +2442,11 @@ async function createGui(plugin) {
       ctx.fillStyle = `rgba(0,0,0,${(0.12 + shimmer * 0.14).toFixed(3)})`;
       ctx.fillRect(shellX + 2, y, shellW - 4, 1.2);
       if (shimmer > 0.72) {
-        ctx.fillStyle = `rgba(34,211,238,${(0.05 + audio.level * 0.16 + audio.spring * 0.12).toFixed(3)})`;
+        ctx.fillStyle = `rgba(74,222,128,${(0.05 + audio.level * 0.16 + audio.spring * 0.12).toFixed(3)})`;
         ctx.fillRect(shellX + 2 + jitter, y + 1.2, shellW - 4, 1);
       }
     }
-    ctx.fillStyle = `rgba(244,114,182,${(0.015 + 0.02 * Math.sin(t * 8.7) + audio.level * 0.035).toFixed(3)})`;
+    ctx.fillStyle = `rgba(255,136,0,${(0.012 + 0.016 * Math.sin(t * 8.7) + audio.level * 0.03).toFixed(3)})`;
     ctx.fillRect(0, 0, w, h);
     const rollY = t * 26 % h;
     const roll = ctx.createLinearGradient(0, rollY - 10, 0, rollY + 10);
@@ -2199,10 +2465,10 @@ async function createGui(plugin) {
     ctx.font = '700 8px "JetBrains Mono", ui-monospace, monospace';
     ctx.textBaseline = "bottom";
     ctx.textAlign = "left";
-    ctx.fillStyle = "#f472b6";
+    ctx.fillStyle = "#FFB259";
     ctx.fillText(`DRIFT ${Math.round(drift * 100)}% \xB7 MAGIC ${Math.round(magic * 100)}%`, 16, h - 8);
     ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(34,211,238,0.88)";
+    ctx.fillStyle = "rgba(74,222,128,0.9)";
     ctx.fillText(`WASH ${Math.round(wash * 100)}% \xB7 HEAT ${Math.round(heat * 100)}%`, w - 16, h - 8);
     raf = requestAnimationFrame(draw);
   };
